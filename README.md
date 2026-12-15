@@ -15,6 +15,8 @@ sources/     исходные материалы Project Pack
 scripts/next_page.py   выбирает следующую страницу из таблицы запросов
 NEXT-PAGES.md          очередь: коммерческие запросы по приоритету
 ROUTE-3SET-TECH.md     полный маршрут работы в SEOMEAT
+plugins/suk-catalogs/  СУК Каталоги 0.2.4 (отдельный плагин для каталогов),
+                       установка для OpenCode описана в INSTALL-OPENCODE.md
 ```
 
 ## Как продолжить на другом компьютере
