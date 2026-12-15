@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "business": {
+    "editorial_intents": [
+      {
+        "id": "bar-only-seo-source",
+        "instruction": "Использовать XLSX-отчёт БАР как единственное SEO-ТЗ для материалов 3set.tech; SEO-ТЗ из seomeat.app не применять. Если отчёта БАР нет, запросить его до старта производства.",
+        "intent_type": "other",
+        "execution_policy": "adapt_flexibly",
+        "evidence_policy": "verify_factual_payload_only",
+        "blocking_policy": "facts_safety_or_impossibility_only",
+        "status": "active",
+        "scope": {
+          "operations": ["create", "optimize"],
+          "routes": ["bar", "bar-optimize"]
+        },
+        "notes": "Отчёт БАР регистрируется через --source /abs/task-report.xlsx; маршрут bar для новой страницы, bar-optimize для дожима с --baseline."
+      }
+    ],
+    "inferences": [
+      "3set.tech будет копией white.3set.online по структуре и содержанию (заявление пользователя)",
+      "Домен 3set.tech принадлежит тому же сервису 3set, поэтому факты о тарифах, протоколах и поддержке переносятся с white.3set.online",
+      "Личный кабинет и оплата остаются на dash.3set.online (решение пользователя 2026-12-11)",
+      "Тарифы переносятся как на white.3set.online без изменения цен (решение пользователя 2026-12-11)",
+      "Первая версия 3set.tech включает все ключевые страницы референса: главная, устройства, протоколы, блог-хаб, о проекте, политики (решение пользователя 2026-12-11)",
+      "Единственный SEO-источник заданий для 3set.tech — отчёт БАР, а не SEO-ТЗ seomeat.app (решение пользователя 2026-12-11)"
+    ]
+  }
+}

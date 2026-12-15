@@ -1,0 +1,431 @@
+{
+  "style_core": {
+    "context": [
+      {
+        "rule_id": "ctx-practical-reader",
+        "instruction": "Писать для русскоязычного читателя, который решает практическую задачу с VPN.",
+        "description": "Материал объясняет задачу и даёт применимые шаги; теория и термины служат только объяснению решения.",
+        "applies_to": [
+          "ru_vpn_users"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "preferred",
+        "evidence_refs": [
+          "ev-home-lead",
+          "ev-diag-lead"
+        ],
+        "origin": "reference_pattern",
+        "check": "Понятно ли из первого абзаца, какую задачу читателя решает материал?",
+        "replaces_rule_ids": []
+      }
+    ],
+    "voice": [
+      {
+        "rule_id": "voice-calm-expert",
+        "instruction": "Держать спокойный экспертный тон: уверенность без хайпа и восклицаний.",
+        "description": "Автор говорит как инженер поддержки: коротко объясняет причину, называет границы применимости и не продаёт любой ценой.",
+        "applies_to": [
+          "all_materials"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "preferred",
+        "evidence_refs": [
+          "ev-home-lead",
+          "ev-diag-lead"
+        ],
+        "origin": "reference_pattern",
+        "check": "Нет ли рекламного давления, обещаний и восклицаний ради эмоции?",
+        "replaces_rule_ids": []
+      },
+      {
+        "rule_id": "voice-honest-limits",
+        "instruction": "Честно называть ограничения и не обещать невозможного.",
+        "description": "Вместо гарантий обхода блокировок или полной анонимности автор пишет, что проверено, а что зависит от сети и клиента.",
+        "applies_to": [
+          "all_materials"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "preferred",
+        "evidence_refs": [
+          "ev-ed-limits",
+          "ev-diag-limits"
+        ],
+        "origin": "reference_pattern",
+        "check": "Названо ли, когда совет не работает и что остаётся за пределами проверки?",
+        "replaces_rule_ids": []
+      },
+      {
+        "rule_id": "voice-task-first",
+        "instruction": "Отвечать на задачу пользователя, а не пересказывать ключевые фразы.",
+        "description": "Ключевые слова встраиваются в ответ по смыслу; текст не превращается в набор запросов.",
+        "applies_to": [
+          "all_materials"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "preferred",
+        "evidence_refs": [
+          "ev-ed-task",
+          "ev-diag-lead"
+        ],
+        "origin": "reference_pattern",
+        "check": "Можно ли убрать ключевую фразу без потери ответа? Если нет, она встроена не по смыслу.",
+        "replaces_rule_ids": []
+      }
+    ],
+    "language_rules": [
+      {
+        "rule_id": "lang-plain-terms",
+        "instruction": "Объяснять термины простыми словами и называть протоколы точно.",
+        "description": "Названия протоколов и клиентов остаются точными, а механизм объясняется бытовым языком рядом.",
+        "applies_to": [
+          "technical_materials"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "situational",
+        "evidence_refs": [
+          "ev-home-lead"
+        ],
+        "origin": "reference_pattern",
+        "check": "Поймёт ли термин читатель без технического бэкграунда?",
+        "replaces_rule_ids": []
+      },
+      {
+        "rule_id": "lang-fact-vs-hypothesis",
+        "instruction": "Отделять факт, интерпретацию и гипотезу и не выдумывать доказательства.",
+        "description": "Числовое утверждение либо подтверждено, либо явно помечено как предположение; вымышленные примеры и замеры не приводятся.",
+        "applies_to": [
+          "all_materials"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "situational",
+        "evidence_refs": [
+          "ev-ed-fact",
+          "ev-ed-no-invent"
+        ],
+        "origin": "reference_pattern",
+        "check": "Каждое числовое утверждение подтверждено или помечено как предположение?",
+        "replaces_rule_ids": []
+      }
+    ],
+    "sentence_rules": [
+      {
+        "rule_id": "sent-short-action",
+        "instruction": "В инструкциях использовать короткие императивные предложения.",
+        "description": "Один шаг на предложение: сначала действие, затем при необходимости пояснение в отдельной фразе.",
+        "applies_to": [
+          "instructions",
+          "troubleshooting"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "preferred",
+        "evidence_refs": [
+          "ev-diag-steps",
+          "ev-home-support"
+        ],
+        "origin": "reference_pattern",
+        "check": "Можно ли выполнить шаг сразу, не разбирая длинную конструкцию?",
+        "replaces_rule_ids": []
+      }
+    ],
+    "paragraph_patterns": [
+      {
+        "rule_id": "para-answer-first",
+        "instruction": "Начинать абзац с ответа или симптома, детали давать после.",
+        "description": "Лид называет проблему словами читателя и сразу показывает, что будет дальше; предыстория не откладывает решение.",
+        "applies_to": [
+          "blog_article",
+          "landing_page"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "situational",
+        "evidence_refs": [
+          "ev-diag-lead"
+        ],
+        "origin": "reference_pattern",
+        "check": "Первый абзац уже отвечает или только подводит к ответу?",
+        "replaces_rule_ids": []
+      }
+    ],
+    "article_patterns": [
+      {
+        "rule_id": "art-problem-to-fix",
+        "instruction": "Строить диагностический материал как «симптом → проверка → что делать → когда в поддержку → FAQ → ограничения».",
+        "description": "Каждый раздел отвечает на один вопрос читателя; переходы связаны с предыдущим шагом проверки.",
+        "applies_to": [
+          "blog_article"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "situational",
+        "evidence_refs": [
+          "ev-diag-lead",
+          "ev-diag-limits"
+        ],
+        "origin": "reference_pattern",
+        "check": "Можно ли по структуре восстановить последовательность действий читателя?",
+        "replaces_rule_ids": []
+      },
+      {
+        "rule_id": "art-faq-close",
+        "instruction": "Завершать материал FAQ и явным блоком ограничений.",
+        "description": "FAQ снимает типовые сомнения, а блок ограничений честно говорит, что материал не проверил.",
+        "applies_to": [
+          "blog_article",
+          "editorial_policy"
+        ],
+        "exceptions": [],
+        "pattern_steps": [],
+        "strength": "preferred",
+        "evidence_refs": [
+          "ev-diag-limits",
+          "ev-ed-limits"
+        ],
+        "origin": "reference_pattern",
+        "check": "Есть ли после FAQ честный блок ограничений?",
+        "replaces_rule_ids": []
+      }
+    ],
+    "good_examples": [
+      {
+        "example_id": "gex-diag-lead",
+        "text": "Подписка не добавляется, серверы красные, подключено без интернета? Определите симптом и почините.",
+        "function": "Лид диагностики: называет симптомы словами читателя и обещает конкретное действие",
+        "evidence_ref": "ev-diag-lead",
+        "supports_rule_ids": [
+          "para-answer-first",
+          "art-problem-to-fix"
+        ]
+      },
+      {
+        "example_id": "gex-home-offer",
+        "text": "Серверы держат до 1 Гбит/с, а ключ выдаётся автоматически через 1 минуту после оплаты",
+        "function": "Оффер с измеримыми преимуществами вместо оценочных прилагательных",
+        "evidence_ref": "ev-home-offer",
+        "supports_rule_ids": [
+          "voice-calm-expert",
+          "lang-fact-vs-hypothesis"
+        ]
+      }
+    ],
+    "anti_patterns": [
+      {
+        "anti_pattern_id": "anti-hype-promises",
+        "description": "Обещания обхода любых блокировок, полной анонимности или гарантированных позиций вместо проверяемых утверждений.",
+        "repair": "Заменить обещание на проверяемый факт и явно назвать ограничение.",
+        "origin": "derived_from_positive_rule",
+        "rule_refs": [
+          "voice-honest-limits"
+        ],
+        "evidence_refs": [
+          "ev-ed-limits",
+          "ev-diag-limits"
+        ]
+      },
+      {
+        "anti_pattern_id": "anti-keyword-retelling",
+        "description": "Пересказ ключевых фраз вместо ответа на задачу читателя.",
+        "repair": "Сформулировать ответ на вопрос, затем встроить ключевые слова по смыслу.",
+        "origin": "derived_from_positive_rule",
+        "rule_refs": [
+          "voice-task-first"
+        ],
+        "evidence_refs": [
+          "ev-ed-task",
+          "ev-diag-lead"
+        ]
+      }
+    ],
+    "quality_checks": [
+      {
+        "check_id": "qc-limits",
+        "question": "Названы ли ограничения совета: когда он не работает?",
+        "repair": "Добавить честную границу применимости рядом с советом.",
+        "severity": "advisory",
+        "rule_refs": [
+          "voice-honest-limits"
+        ]
+      },
+      {
+        "check_id": "qc-facts",
+        "question": "Все цифры и утверждения проверяемы и отделены от гипотез?",
+        "repair": "Убрать выдуманные тесты и показатели, пометить предположения.",
+        "severity": "advisory",
+        "rule_refs": [
+          "lang-fact-vs-hypothesis"
+        ]
+      },
+      {
+        "check_id": "qc-task-first",
+        "question": "Первый абзац отвечает на задачу читателя?",
+        "repair": "Переписать лид от симптома к обещанному решению.",
+        "severity": "advisory",
+        "rule_refs": [
+          "para-answer-first",
+          "voice-task-first"
+        ]
+      }
+    ]
+  },
+  "format_overlays": [],
+  "sources": [
+    {
+      "source_id": "src-home",
+      "source_ref": "training/style-sources/bcec5b59a048fb072838fedddb149756ce0e3eaba527a722968f9e64c2bef5bd.txt",
+      "source_type": "reference_text",
+      "content_sha256": "bcec5b59a048fb072838fedddb149756ce0e3eaba527a722968f9e64c2bef5bd",
+      "role": "Лендинг VPN-сервиса: оффер, тарифы, FAQ, тон бренда",
+      "contexts": {
+        "formats": [
+          "landing_page"
+        ],
+        "channels": [
+          "website"
+        ],
+        "platforms": [
+          "web"
+        ],
+        "audiences": [
+          "ru_vpn_users"
+        ],
+        "authors": [
+          "3set_editorial"
+        ]
+      }
+    },
+    {
+      "source_id": "src-diagnostic",
+      "source_ref": "training/style-sources/1a1b03d42ad842393d45872e320da92063976cdabd16969ae710b16db116d0e2.txt",
+      "source_type": "reference_text",
+      "content_sha256": "1a1b03d42ad842393d45872e320da92063976cdabd16969ae710b16db116d0e2",
+      "role": "Статья-диагностика: структура решения проблемы и ограничения",
+      "contexts": {
+        "formats": [
+          "blog_article"
+        ],
+        "channels": [
+          "website"
+        ],
+        "platforms": [
+          "web"
+        ],
+        "audiences": [
+          "ru_vpn_users"
+        ],
+        "authors": [
+          "3set_editorial"
+        ]
+      }
+    },
+    {
+      "source_id": "src-editorial",
+      "source_ref": "training/style-sources/8c0364027956c5b464661fdf234f5b31a38dc063971a4ce19b2b1680dd1db21f.txt",
+      "source_type": "reference_text",
+      "content_sha256": "8c0364027956c5b464661fdf234f5b31a38dc063971a4ce19b2b1680dd1db21f",
+      "role": "Редакционная политика: правила фактов, ограничений и запретов",
+      "contexts": {
+        "formats": [
+          "editorial_policy"
+        ],
+        "channels": [
+          "website"
+        ],
+        "platforms": [
+          "web"
+        ],
+        "audiences": [
+          "ru_vpn_users"
+        ],
+        "authors": [
+          "3set_editorial"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-home-lead",
+      "source_id": "src-home",
+      "excerpt": "Приватный и стабильный доступ. Виртуальная частная сеть нового поколения: VLESS Reality, Shadowsocks, WireGuard",
+      "locator": "home.txt:13",
+      "excerpt_sha256": "e49084dddd954d9de745d06c0be0e0c111383670a2c7fd0a34d0be20a03bb6fc"
+    },
+    {
+      "evidence_id": "ev-home-offer",
+      "source_id": "src-home",
+      "excerpt": "Серверы держат до 1 Гбит/с, а ключ выдаётся автоматически через 1 минуту после оплаты",
+      "locator": "home.txt:13",
+      "excerpt_sha256": "b18b97138cbde28b201c759e5f902f8da5b9aaf9ef929d0c2ce80c79bf09a43a"
+    },
+    {
+      "evidence_id": "ev-home-support",
+      "source_id": "src-home",
+      "excerpt": "Отвечаем в Telegram и в чате на сайте за ~5 минут.",
+      "locator": "home.txt:54",
+      "excerpt_sha256": "15bca2d07e844f07100722d488045059ee15e6cb8092f205cd6a7a38674491b7"
+    },
+    {
+      "evidence_id": "ev-diag-lead",
+      "source_id": "src-diagnostic",
+      "excerpt": "Подписка не добавляется, серверы красные, подключено без интернета? Определите симптом и почините.",
+      "locator": "blog-vpn-ne-rabotaet.txt:23",
+      "excerpt_sha256": "68887285b1e0e935fb05ed6faeba21e40a8a4ceffed1b3fb8bcbf836ca25145b"
+    },
+    {
+      "evidence_id": "ev-diag-limits",
+      "source_id": "src-diagnostic",
+      "excerpt": "Диагностика основана на типовых ошибках клиентов и сообщениях пользователей.",
+      "locator": "blog-vpn-ne-rabotaet.txt:122",
+      "excerpt_sha256": "b6625a9ca489b27f610bc82e07880f6d3ba13fba5ce7013989447ec61a212fbd"
+    },
+    {
+      "evidence_id": "ev-diag-steps",
+      "source_id": "src-diagnostic",
+      "excerpt": "Отключите второй VPN или прокси.",
+      "locator": "blog-vpn-ne-rabotaet.txt:42",
+      "excerpt_sha256": "55f8f55104c63a2b543c262589116c7632f3494eff73ee0431735df280d2b4f3"
+    },
+    {
+      "evidence_id": "ev-ed-limits",
+      "source_id": "src-editorial",
+      "excerpt": "Указывать ограничения: когда совет не работает.",
+      "locator": "editorial-policy.txt:16",
+      "excerpt_sha256": "4a61ab728fe82b1e4263e41b5846d93e31f2c006785c6950e70e861a03cbfb47"
+    },
+    {
+      "evidence_id": "ev-ed-task",
+      "source_id": "src-editorial",
+      "excerpt": "Отвечать на задачу пользователя, а не пересказывать ключевые фразы.",
+      "locator": "editorial-policy.txt:15",
+      "excerpt_sha256": "96d214b37c78c435a19bf858c376062e1751ebc5bf41064bc6697c492a84457e"
+    },
+    {
+      "evidence_id": "ev-ed-fact",
+      "source_id": "src-editorial",
+      "excerpt": "Отделять факт, интерпретацию и гипотезу.",
+      "locator": "editorial-policy.txt:18",
+      "excerpt_sha256": "941c1d9704738c068e0e23ea8538e487a3275d0e1fa7e9a67c30488a67fd56b4"
+    },
+    {
+      "evidence_id": "ev-ed-no-invent",
+      "source_id": "src-editorial",
+      "excerpt": "Не выдумывать цитаты, тесты, частотность и результаты.",
+      "locator": "editorial-policy.txt:17",
+      "excerpt_sha256": "498bdcdebf8441f8758ca5cadfdec0e989e2c97adf8525d7d3b4daf7219e3b1f"
+    },
+    {
+      "evidence_id": "ev-ed-no-promises",
+      "source_id": "src-editorial",
+      "excerpt": "Не обещать позиции, трафик, обход всех блокировок или полную анонимность.",
+      "locator": "editorial-policy.txt:19",
+      "excerpt_sha256": "a4d665ffe322b27fc4f74d98e12013968d31bcd3fed565cdd4b03076e8212280"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "artifact_type": "project_learning_intake",
+  "intake_id": "learning-intake-431cc5d47593d496840a",
+  "status": "review_passed",
+  "training_scope": "visuals",
+  "producer_id": "seomeat-director-3set-tech",
+  "feedback": {
+    "kind": "user_feedback",
+    "text": "Плотно обучить проект 3set.tech на всех этапах: визуальный стиль копии white.3set.online — тёмно-зелёная база, лаймовый акцент, бирюзовые метрики.",
+    "content_sha256": "e7ad334694a84d15451443e70fdae2b85fc15fa61036f469b309b4c4f5a6f94e"
+  },
+  "target_file": "profiles/visual/default.yaml",
+  "field": "palette",
+  "target_profile_sha256": "87bf61c32ae306f84d8be713753a9a4d1e83761acf545b79869b2eb53ba24345",
+  "candidate_sha256": "f65ffc8092fefb64c6444f38026ef044add3d0d6be72324d2a7102d2b87fe465",
+  "source_bindings": [
+    {
+      "source_type": "user_feedback",
+      "source_ref": "training/intakes/visuals/learning-intake-431cc5d47593d496840a.json#feedback",
+      "content_sha256": "e7ad334694a84d15451443e70fdae2b85fc15fa61036f469b309b4c4f5a6f94e",
+      "size_bytes": 245
+    }
+  ],
+  "review_bindings": {
+    "training_scope": "visuals",
+    "producer_id": "seomeat-director-3set-tech",
+    "candidate_sha256": "f65ffc8092fefb64c6444f38026ef044add3d0d6be72324d2a7102d2b87fe465",
+    "source_sha256s": [
+      "e7ad334694a84d15451443e70fdae2b85fc15fa61036f469b309b4c4f5a6f94e"
+    ],
+    "profile_sha256": "87bf61c32ae306f84d8be713753a9a4d1e83761acf545b79869b2eb53ba24345",
+    "proposal_sha256": "becf786f95ac99760d5f597d24555b6610d5630ed8ec1c960efffcc215e2883c"
+  },
+  "proposal": {
+    "schema_version": 3,
+    "proposal_id": "change-8172680ee6390c027bf5",
+    "status": "awaiting_consent",
+    "target_file": "profiles/visual/default.yaml",
+    "field": "palette",
+    "field_class": "project_trainable",
+    "training_scope": "visuals",
+    "field_policy_rule_id": "train-visual-palette",
+    "field_policy_sha256": "a1d2cd87e934c0740f8dedf7ef1245f26aabefd93ce362f6db9bfd0967330c27",
+    "changed_leaf_fields": [
+      "palette"
+    ],
+    "target_profile_sha256": "87bf61c32ae306f84d8be713753a9a4d1e83761acf545b79869b2eb53ba24345",
+    "profile_version_before": 1,
+    "profile_version_after": 2,
+    "old_value": [],
+    "new_value": [
+      "#b7ff45 — основной акцент: кнопки действий, ключевые цифры, активные элементы",
+      "#0e1512 — основной тёмный фон страницы",
+      "#101a05 — фон верхних секций и консольных блоков",
+      "#18231d — фон карточек и вложенных панелей",
+      "#0c4f36 — глубокий зелёный для подложек и границ",
+      "#63d7c8 — вторичный акцент (метрики, статусы)",
+      "#6b7b70 — приглушённый текст и подписи",
+      "#d4ff85 — светлый оттенок акцента для hover/выделения",
+      "#ffd166 — предупреждения",
+      "#ff7a6b — ошибки и критичные статусы"
+    ],
+    "behavior_preview": {
+      "task": "Оформить иллюстрацию и блок метрик для страницы тарифов",
+      "before": "нейтральная палитра без бренда",
+      "after": "тёмно-зелёная база с лаймовым акцентом, бирюзовые метрики, жёлтый для предупреждений и красный для ошибок",
+      "unchanged": [
+        "содержание",
+        "структура",
+        "типографика по умолчанию"
+      ],
+      "subjective_change": true
+    },
+    "impact": {
+      "rule_id": "visual-profile",
+      "registry_sha256": "f5b9e08a4ee15ad7777659659ef10fb6b2bf8b9d75e0a02a6de10c8cdb555297",
+      "root_steps": [
+        "plan-content-visuals"
+      ],
+      "invalidated_steps": [
+        "plan-content-visuals",
+        "select-visual-format",
+        "generate-raster-visuals",
+        "create-svg-or-chart",
+        "verify-content-visuals",
+        "final-quality-check",
+        "build-material-report",
+        "reflect-on-run",
+        "propose-improvement"
+      ],
+      "affected_skills": [
+        "content-visuals",
+        "content-quality-control",
+        "content-reporting-learning"
+      ],
+      "source": "registry_dependency_closure"
+    },
+    "affected_skills": [
+      "content-visuals",
+      "content-quality-control",
+      "content-reporting-learning"
+    ],
+    "invalidated_steps": [
+      "plan-content-visuals",
+      "select-visual-format",
+      "generate-raster-visuals",
+      "create-svg-or-chart",
+      "verify-content-visuals",
+      "final-quality-check",
+      "build-material-report",
+      "reflect-on-run",
+      "propose-improvement"
+    ],
+    "rerun_options": [
+      "none",
+      "step",
+      "downstream",
+      "full"
+    ],
+    "rollback": {
+      "available": true,
+      "strategy": "new_version_restoring_previous_value"
+    },
+    "optional_ab_recommended": true,
+    "created_at": "2026-12-11T05:51:55+00:00",
+    "proposal_sha256": "becf786f95ac99760d5f597d24555b6610d5630ed8ec1c960efffcc215e2883c"
+  },
+  "activation_policy": {
+    "automatic_activation": false,
+    "independent_pass_required": true,
+    "explicit_consent_required": true,
+    "apply_surface": "apply_project_correction"
+  },
+  "expected_manifest_sha256": "84600832dec234aed272d5601e90ae8f9447b4f003fa8429b3aed8e5ee8f99c3",
+  "created_at": "2026-12-11T05:51:55+00:00",
+  "intake_sha256": "15cb1df3ec33d2197873b3fb3c8549feae28290db52040deccd1e1b283a0f0f3"
+}

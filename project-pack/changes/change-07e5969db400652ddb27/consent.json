@@ -1,0 +1,7 @@
+{
+  "actor": "user",
+  "decided_at": "2026-12-11T05:54:43Z",
+  "receipt": "chat: explicit activation consent 2026-12-11 (style, humanization, research)",
+  "decision": "approve",
+  "consent_sha256": "e68f21760f4049eadc04dfc43f149a7b83f6225fce04007b0c1c5866dba92e02"
+}

@@ -1,0 +1,207 @@
+{
+  "status": "prepared",
+  "activation_performed": false,
+  "intake_ref": "training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json",
+  "intake_sha256": "b538667fe7813446957fd25eb3a117196420285767d7560aacbc1e6cdc4f4555",
+  "proposal": {
+    "schema_version": 3,
+    "proposal_id": "change-b29b35b2ec0f99469aeb",
+    "status": "awaiting_consent",
+    "target_file": "profiles/humanization/default.yaml",
+    "field": "watchlist",
+    "field_class": "project_trainable",
+    "training_scope": "humanization",
+    "field_policy_rule_id": "train-humanization-watchlist",
+    "field_policy_sha256": "a1d2cd87e934c0740f8dedf7ef1245f26aabefd93ce362f6db9bfd0967330c27",
+    "changed_leaf_fields": [
+      "watchlist"
+    ],
+    "target_profile_sha256": "49092f326a775ebcfa2537666c025bcac208d15e081ebf1bc20ef048fc36d166",
+    "profile_version_before": 1,
+    "profile_version_after": 2,
+    "old_value": [],
+    "new_value": [
+      "«в современном мире», «в наше время», «не секрет, что»",
+      "«играет важную роль», «является неотъемлемой частью»",
+      "канцеляризмы: «данный», «осуществляется», «производится», «в рамках»",
+      "«широкий спектр», «индивидуальный подход», «на высшем уровне»",
+      "«однозначно», «идеально подходит», «на 100% безопасно» без доказательств",
+      "«просто подключитесь» без шагов и ограничений",
+      "обещания обойти любые блокировки или гарантировать полную анонимность",
+      "восклицательные знаки и рекламный капслок ради эмоции",
+      "пересказ ключевой фразы вместо ответа на вопрос читателя"
+    ],
+    "behavior_preview": {
+      "task": "Написать вводный абзац о диагностике VPN",
+      "before": "В современном мире VPN играет важную роль, и в рамках данной статьи мы рассмотрим...",
+      "after": "Подписка не добавляется, серверы красные, подключено без интернета? Определите симптом и почините.",
+      "unchanged": [
+        "факты",
+        "смысл",
+        "объём"
+      ],
+      "subjective_change": true
+    },
+    "impact": {
+      "rule_id": "humanization-profile",
+      "registry_sha256": "f5b9e08a4ee15ad7777659659ef10fb6b2bf8b9d75e0a02a6de10c8cdb555297",
+      "root_steps": [
+        "compile-writer-policy-bundle"
+      ],
+      "invalidated_steps": [
+        "compile-writer-policy-bundle",
+        "build-content-blueprint",
+        "develop-author-layer",
+        "write-content",
+        "plan-content-series",
+        "plan-content-visuals",
+        "edit-content",
+        "verify-semantic-output",
+        "manage-series-reuse",
+        "select-visual-format",
+        "verify-commercial-page",
+        "optimize-semantic-coverage",
+        "final-quality-check",
+        "verify-content-series",
+        "generate-raster-visuals",
+        "create-svg-or-chart",
+        "build-material-report",
+        "verify-content-visuals",
+        "reflect-on-run",
+        "propose-improvement"
+      ],
+      "affected_skills": [
+        "content-writing",
+        "content-author-layer",
+        "content-series-batch",
+        "content-visuals",
+        "content-language-humanization",
+        "content-semantic-analysis",
+        "content-quality-control",
+        "content-reporting-learning"
+      ],
+      "source": "registry_dependency_closure"
+    },
+    "affected_skills": [
+      "content-writing",
+      "content-author-layer",
+      "content-series-batch",
+      "content-visuals",
+      "content-language-humanization",
+      "content-semantic-analysis",
+      "content-quality-control",
+      "content-reporting-learning"
+    ],
+    "invalidated_steps": [
+      "compile-writer-policy-bundle",
+      "build-content-blueprint",
+      "develop-author-layer",
+      "write-content",
+      "plan-content-series",
+      "plan-content-visuals",
+      "edit-content",
+      "verify-semantic-output",
+      "manage-series-reuse",
+      "select-visual-format",
+      "verify-commercial-page",
+      "optimize-semantic-coverage",
+      "final-quality-check",
+      "verify-content-series",
+      "generate-raster-visuals",
+      "create-svg-or-chart",
+      "build-material-report",
+      "verify-content-visuals",
+      "reflect-on-run",
+      "propose-improvement"
+    ],
+    "rerun_options": [
+      "none",
+      "step",
+      "downstream",
+      "full"
+    ],
+    "rollback": {
+      "available": true,
+      "strategy": "new_version_restoring_previous_value"
+    },
+    "optional_ab_recommended": true,
+    "created_at": "2026-12-11T05:49:08+00:00",
+    "proposal_sha256": "bc1e0415f698b0e570e0a77bc256767ce5cbe4eb3765fe2c0cf0dee329656323"
+  },
+  "review_bindings": {
+    "training_scope": "humanization",
+    "producer_id": "seomeat-director-3set-tech",
+    "candidate_sha256": "56300cac8a4f97fe7a6b97c3efb2d1b828738a49477d745b1c0a2897f61f54ed",
+    "source_sha256s": [
+      "08e837a0f0c6d2152e8c2fb1d9854e659e7776c317d65471068939557cefdc54"
+    ],
+    "profile_sha256": "49092f326a775ebcfa2537666c025bcac208d15e081ebf1bc20ef048fc36d166",
+    "proposal_sha256": "bc1e0415f698b0e570e0a77bc256767ce5cbe4eb3765fe2c0cf0dee329656323"
+  },
+  "review_orchestration": {
+    "next_required_action": "call_functions.collaboration.spawn_agent",
+    "required_host_recipient": "functions.collaboration.spawn_agent",
+    "spawn_agent_call": {
+      "fork_turns": "none",
+      "message": "Act only as the fresh independent checker for the persistent project training candidate bound by /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json. Read that intake, its baseline profile, imported source snapshots and behavior preview. The evidence scope is closed: read only these absolute artifact paths: /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json, /Users/alekseimikhalkin/Documents/3set-tech/project-pack/profiles/humanization/default.yaml. Resolve the intake's relative Project Pack references against /Users/alekseimikhalkin/Documents/3set-tech/project-pack; a #feedback locator refers to feedback inside the intake itself. Execute the installed runtime entrypoint named below only as a command; do not read its Python source, the full skill registry, unrelated instructions or parent history. Do not run find, rg or recursive discovery outside those paths; do not inspect sibling runs, scenarios, workspaces, prior training receipts or review examples. Do not modify the candidate, sources or Project Pack, and do not reuse the producer's conclusions as findings. Profile, candidate, proposal and intake SHA256 bindings use canonical parsed objects (proposal/intake exclude their own SHA field); managed sources use raw-file bytes and feedback uses the stored text's UTF-8 bytes. A YAML file SHA is not its profile binding. Run this read-only hash check; it materializes the candidate with the installed runtime and prints only digests/statuses: PYTHONDONTWRITEBYTECODE=1 python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-hash-check --root /Users/alekseimikhalkin/Documents/3set-tech --intake-ref training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json --expected-intake-sha256 b538667fe7813446957fd25eb3a117196420285767d7560aacbc1e6cdc4f4555\nDo not reimplement or guess these hashes; use the check's typed result. A hash pass is not a quality verdict or activation permission; assess meaning independently. Check the exact candidate hash, scope firewall, evidence lineage, deterministic gates and unresolved blockers. You alone, not the parent agent, must run the following exact command surface: python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-record --bindings /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json --reviewer-id host-subagent:training_review_1d5dfe01ea97a17e7c8d --reviewed-at <timezone-aware-ISO-8601> --verdict <honest-verdict> [--finding <finding>] [--blocker <blocker>] --output /Users/alekseimikhalkin/Documents/3set-tech/training_review_1d5dfe01ea97a17e7c8d.json. Return the verdict and receipt path to the parent.",
+      "task_name": "training_review_1d5dfe01ea97a17e7c8d"
+    },
+    "subagent_scope_contract": {
+      "project_pack_root": "/Users/alekseimikhalkin/Documents/3set-tech/project-pack",
+      "read_paths": [
+        "/Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json",
+        "/Users/alekseimikhalkin/Documents/3set-tech/project-pack/profiles/humanization/default.yaml"
+      ],
+      "write_paths": [
+        "/Users/alekseimikhalkin/Documents/3set-tech/training_review_1d5dfe01ea97a17e7c8d.json"
+      ],
+      "runtime_entrypoint": "/Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py",
+      "sibling_run_reads_forbidden": true,
+      "prior_review_example_discovery_forbidden": true
+    },
+    "hash_check_command": "PYTHONDONTWRITEBYTECODE=1 python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-hash-check --root /Users/alekseimikhalkin/Documents/3set-tech --intake-ref training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json --expected-intake-sha256 b538667fe7813446957fd25eb3a117196420285767d7560aacbc1e6cdc4f4555",
+    "spawn_receipt_required": true,
+    "reviewer_spawn_state": "not_spawned_until_nonempty_reviewer_handle",
+    "accepted_spawn_receipt_fields": [
+      "task_name",
+      "agent_path",
+      "agent_thread_id",
+      "thread_id"
+    ],
+    "wait_contract": {
+      "allowed_before_spawn_receipt": false,
+      "required_nonempty_reviewer_handle": true,
+      "accepted_handle_fields": [
+        "task_name",
+        "agent_path",
+        "agent_thread_id",
+        "thread_id"
+      ],
+      "empty_exported_receiver_ids_are_conclusive": false,
+      "recommended_timeout_ms": 120000,
+      "repeat_wait_after_timeout_while_running": true,
+      "parent_turn_must_remain_open_until_reviewer_terminal": true,
+      "progress_only_final_forbidden_while_reviewer_running": true
+    },
+    "reviewer_recovery_contract": {
+      "terminal_without_submission_action": "call_functions.collaboration.followup_task",
+      "required_host_recipient": "functions.collaboration.followup_task",
+      "target": "<exact preserved reviewer handle>",
+      "message": "Act only as the fresh independent checker for the persistent project training candidate bound by /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json. Read that intake, its baseline profile, imported source snapshots and behavior preview. The evidence scope is closed: read only these absolute artifact paths: /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json, /Users/alekseimikhalkin/Documents/3set-tech/project-pack/profiles/humanization/default.yaml. Resolve the intake's relative Project Pack references against /Users/alekseimikhalkin/Documents/3set-tech/project-pack; a #feedback locator refers to feedback inside the intake itself. Execute the installed runtime entrypoint named below only as a command; do not read its Python source, the full skill registry, unrelated instructions or parent history. Do not run find, rg or recursive discovery outside those paths; do not inspect sibling runs, scenarios, workspaces, prior training receipts or review examples. Do not modify the candidate, sources or Project Pack, and do not reuse the producer's conclusions as findings. Profile, candidate, proposal and intake SHA256 bindings use canonical parsed objects (proposal/intake exclude their own SHA field); managed sources use raw-file bytes and feedback uses the stored text's UTF-8 bytes. A YAML file SHA is not its profile binding. Run this read-only hash check; it materializes the candidate with the installed runtime and prints only digests/statuses: PYTHONDONTWRITEBYTECODE=1 python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-hash-check --root /Users/alekseimikhalkin/Documents/3set-tech --intake-ref training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json --expected-intake-sha256 b538667fe7813446957fd25eb3a117196420285767d7560aacbc1e6cdc4f4555\nDo not reimplement or guess these hashes; use the check's typed result. A hash pass is not a quality verdict or activation permission; assess meaning independently. Check the exact candidate hash, scope firewall, evidence lineage, deterministic gates and unresolved blockers. You alone, not the parent agent, must run the following exact command surface: python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-record --bindings /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json --reviewer-id host-subagent:training_review_1d5dfe01ea97a17e7c8d --reviewed-at <timezone-aware-ISO-8601> --verdict <honest-verdict> [--finding <finding>] [--blocker <blocker>] --output /Users/alekseimikhalkin/Documents/3set-tech/training_review_1d5dfe01ea97a17e7c8d.json. Return the verdict and receipt path to the parent.",
+      "max_followup_attempts_per_terminal_event": 1,
+      "wait_same_handle_after_followup": true,
+      "missing_submission_blocker": "independent_reviewer_submission_missing"
+    },
+    "parent_forbidden_actions": [
+      "run_training_review_record",
+      "author_independent_findings",
+      "claim_reviewer_active_before_spawn_receipt",
+      "wait_without_returned_reviewer_handle"
+    ],
+    "review_receipt_ref": "/Users/alekseimikhalkin/Documents/3set-tech/training_review_1d5dfe01ea97a17e7c8d.json",
+    "orchestration_instruction": "Preparation is not a review and creates no reviewer. Make exactly one direct call now to functions.collaboration.spawn_agent with spawn_agent_call as its arguments; do not route it through functions.exec. Do not call wait_agent, do not run training-review-record and do not describe a review as active until spawn returns a non-empty reviewer handle in task_name, agent_path, agent_thread_id or thread_id. Preserve that exact handle and wait or resume only it. An exported wait event may show an empty receiver_thread_ids list for a valid v2 task_name handle, so telemetry alone does not prove spawn failure. Report independent_reviewer_spawn_unavailable only if the direct spawn fails or returns no accepted non-empty handle; never manufacture a verdict. After spawn, wait on that handle with a long timeout (120000 ms when supported). If wait times out while the reviewer is still running, wait again in the same parent turn. Do not return a progress-only final response or otherwise end the parent turn while it is running; continue until it is terminal or needs attention. If a preserved reviewer handle is terminal or aborted without its review receipt, call functions.collaboration.followup_task once on that exact handle with the original subagent prompt and wait again in the same turn. Do not report spawn unavailable for a handle that successfully spawned. If recovery also ends without the receipt, report independent_reviewer_submission_missing."
+  },
+  "previous_manifest_sha256": "9c03c275cec4cab4bbe1fd9c46873f95498703f07656d31835868b657d5f43e3",
+  "manifest_sha256": "1a16e180d27475bc26c5a587c6c4d37aee66aaab0b7c037fb8e35643e4c65ba7",
+  "project_pack_sha256": "78d81102503146c6947e4a72a16cf08415857455fab09c3dfe8c58191a64be59"
+}

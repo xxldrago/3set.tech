@@ -1,0 +1,176 @@
+{
+  "status": "prepared",
+  "activation_performed": false,
+  "intake_ref": "training/intakes/visuals/learning-intake-431cc5d47593d496840a.json",
+  "intake_sha256": "d3e7f9d5ba93769de956e512b898b1a357b235a4957bb3922eed70e24da1c403",
+  "proposal": {
+    "schema_version": 3,
+    "proposal_id": "change-8172680ee6390c027bf5",
+    "status": "awaiting_consent",
+    "target_file": "profiles/visual/default.yaml",
+    "field": "palette",
+    "field_class": "project_trainable",
+    "training_scope": "visuals",
+    "field_policy_rule_id": "train-visual-palette",
+    "field_policy_sha256": "a1d2cd87e934c0740f8dedf7ef1245f26aabefd93ce362f6db9bfd0967330c27",
+    "changed_leaf_fields": [
+      "palette"
+    ],
+    "target_profile_sha256": "87bf61c32ae306f84d8be713753a9a4d1e83761acf545b79869b2eb53ba24345",
+    "profile_version_before": 1,
+    "profile_version_after": 2,
+    "old_value": [],
+    "new_value": [
+      "#b7ff45 — основной акцент: кнопки действий, ключевые цифры, активные элементы",
+      "#0e1512 — основной тёмный фон страницы",
+      "#101a05 — фон верхних секций и консольных блоков",
+      "#18231d — фон карточек и вложенных панелей",
+      "#0c4f36 — глубокий зелёный для подложек и границ",
+      "#63d7c8 — вторичный акцент (метрики, статусы)",
+      "#6b7b70 — приглушённый текст и подписи",
+      "#d4ff85 — светлый оттенок акцента для hover/выделения",
+      "#ffd166 — предупреждения",
+      "#ff7a6b — ошибки и критичные статусы"
+    ],
+    "behavior_preview": {
+      "task": "Оформить иллюстрацию и блок метрик для страницы тарифов",
+      "before": "нейтральная палитра без бренда",
+      "after": "тёмно-зелёная база с лаймовым акцентом, бирюзовые метрики, жёлтый для предупреждений и красный для ошибок",
+      "unchanged": [
+        "содержание",
+        "структура",
+        "типографика по умолчанию"
+      ],
+      "subjective_change": true
+    },
+    "impact": {
+      "rule_id": "visual-profile",
+      "registry_sha256": "f5b9e08a4ee15ad7777659659ef10fb6b2bf8b9d75e0a02a6de10c8cdb555297",
+      "root_steps": [
+        "plan-content-visuals"
+      ],
+      "invalidated_steps": [
+        "plan-content-visuals",
+        "select-visual-format",
+        "generate-raster-visuals",
+        "create-svg-or-chart",
+        "verify-content-visuals",
+        "final-quality-check",
+        "build-material-report",
+        "reflect-on-run",
+        "propose-improvement"
+      ],
+      "affected_skills": [
+        "content-visuals",
+        "content-quality-control",
+        "content-reporting-learning"
+      ],
+      "source": "registry_dependency_closure"
+    },
+    "affected_skills": [
+      "content-visuals",
+      "content-quality-control",
+      "content-reporting-learning"
+    ],
+    "invalidated_steps": [
+      "plan-content-visuals",
+      "select-visual-format",
+      "generate-raster-visuals",
+      "create-svg-or-chart",
+      "verify-content-visuals",
+      "final-quality-check",
+      "build-material-report",
+      "reflect-on-run",
+      "propose-improvement"
+    ],
+    "rerun_options": [
+      "none",
+      "step",
+      "downstream",
+      "full"
+    ],
+    "rollback": {
+      "available": true,
+      "strategy": "new_version_restoring_previous_value"
+    },
+    "optional_ab_recommended": true,
+    "created_at": "2026-12-11T05:51:55+00:00",
+    "proposal_sha256": "becf786f95ac99760d5f597d24555b6610d5630ed8ec1c960efffcc215e2883c"
+  },
+  "review_bindings": {
+    "training_scope": "visuals",
+    "producer_id": "seomeat-director-3set-tech",
+    "candidate_sha256": "f65ffc8092fefb64c6444f38026ef044add3d0d6be72324d2a7102d2b87fe465",
+    "source_sha256s": [
+      "e7ad334694a84d15451443e70fdae2b85fc15fa61036f469b309b4c4f5a6f94e"
+    ],
+    "profile_sha256": "87bf61c32ae306f84d8be713753a9a4d1e83761acf545b79869b2eb53ba24345",
+    "proposal_sha256": "becf786f95ac99760d5f597d24555b6610d5630ed8ec1c960efffcc215e2883c"
+  },
+  "review_orchestration": {
+    "next_required_action": "call_functions.collaboration.spawn_agent",
+    "required_host_recipient": "functions.collaboration.spawn_agent",
+    "spawn_agent_call": {
+      "fork_turns": "none",
+      "message": "Act only as the fresh independent checker for the persistent project training candidate bound by /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/visuals/learning-intake-431cc5d47593d496840a.json. Read that intake, its baseline profile, imported source snapshots and behavior preview. The evidence scope is closed: read only these absolute artifact paths: /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/visuals/learning-intake-431cc5d47593d496840a.json, /Users/alekseimikhalkin/Documents/3set-tech/project-pack/profiles/visual/default.yaml. Resolve the intake's relative Project Pack references against /Users/alekseimikhalkin/Documents/3set-tech/project-pack; a #feedback locator refers to feedback inside the intake itself. Execute the installed runtime entrypoint named below only as a command; do not read its Python source, the full skill registry, unrelated instructions or parent history. Do not run find, rg or recursive discovery outside those paths; do not inspect sibling runs, scenarios, workspaces, prior training receipts or review examples. Do not modify the candidate, sources or Project Pack, and do not reuse the producer's conclusions as findings. Profile, candidate, proposal and intake SHA256 bindings use canonical parsed objects (proposal/intake exclude their own SHA field); managed sources use raw-file bytes and feedback uses the stored text's UTF-8 bytes. A YAML file SHA is not its profile binding. Run this read-only hash check; it materializes the candidate with the installed runtime and prints only digests/statuses: PYTHONDONTWRITEBYTECODE=1 python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-hash-check --root /Users/alekseimikhalkin/Documents/3set-tech --intake-ref training/intakes/visuals/learning-intake-431cc5d47593d496840a.json --expected-intake-sha256 d3e7f9d5ba93769de956e512b898b1a357b235a4957bb3922eed70e24da1c403\nDo not reimplement or guess these hashes; use the check's typed result. A hash pass is not a quality verdict or activation permission; assess meaning independently. Check the exact candidate hash, scope firewall, evidence lineage, deterministic gates and unresolved blockers. You alone, not the parent agent, must run the following exact command surface: python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-record --bindings /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/visuals/learning-intake-431cc5d47593d496840a.json --reviewer-id host-subagent:training_review_431cc5d47593d496840a --reviewed-at <timezone-aware-ISO-8601> --verdict <honest-verdict> [--finding <finding>] [--blocker <blocker>] --output /Users/alekseimikhalkin/Documents/3set-tech/training_review_431cc5d47593d496840a.json. Return the verdict and receipt path to the parent.",
+      "task_name": "training_review_431cc5d47593d496840a"
+    },
+    "subagent_scope_contract": {
+      "project_pack_root": "/Users/alekseimikhalkin/Documents/3set-tech/project-pack",
+      "read_paths": [
+        "/Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/visuals/learning-intake-431cc5d47593d496840a.json",
+        "/Users/alekseimikhalkin/Documents/3set-tech/project-pack/profiles/visual/default.yaml"
+      ],
+      "write_paths": [
+        "/Users/alekseimikhalkin/Documents/3set-tech/training_review_431cc5d47593d496840a.json"
+      ],
+      "runtime_entrypoint": "/Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py",
+      "sibling_run_reads_forbidden": true,
+      "prior_review_example_discovery_forbidden": true
+    },
+    "hash_check_command": "PYTHONDONTWRITEBYTECODE=1 python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-hash-check --root /Users/alekseimikhalkin/Documents/3set-tech --intake-ref training/intakes/visuals/learning-intake-431cc5d47593d496840a.json --expected-intake-sha256 d3e7f9d5ba93769de956e512b898b1a357b235a4957bb3922eed70e24da1c403",
+    "spawn_receipt_required": true,
+    "reviewer_spawn_state": "not_spawned_until_nonempty_reviewer_handle",
+    "accepted_spawn_receipt_fields": [
+      "task_name",
+      "agent_path",
+      "agent_thread_id",
+      "thread_id"
+    ],
+    "wait_contract": {
+      "allowed_before_spawn_receipt": false,
+      "required_nonempty_reviewer_handle": true,
+      "accepted_handle_fields": [
+        "task_name",
+        "agent_path",
+        "agent_thread_id",
+        "thread_id"
+      ],
+      "empty_exported_receiver_ids_are_conclusive": false,
+      "recommended_timeout_ms": 120000,
+      "repeat_wait_after_timeout_while_running": true,
+      "parent_turn_must_remain_open_until_reviewer_terminal": true,
+      "progress_only_final_forbidden_while_reviewer_running": true
+    },
+    "reviewer_recovery_contract": {
+      "terminal_without_submission_action": "call_functions.collaboration.followup_task",
+      "required_host_recipient": "functions.collaboration.followup_task",
+      "target": "<exact preserved reviewer handle>",
+      "message": "Act only as the fresh independent checker for the persistent project training candidate bound by /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/visuals/learning-intake-431cc5d47593d496840a.json. Read that intake, its baseline profile, imported source snapshots and behavior preview. The evidence scope is closed: read only these absolute artifact paths: /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/visuals/learning-intake-431cc5d47593d496840a.json, /Users/alekseimikhalkin/Documents/3set-tech/project-pack/profiles/visual/default.yaml. Resolve the intake's relative Project Pack references against /Users/alekseimikhalkin/Documents/3set-tech/project-pack; a #feedback locator refers to feedback inside the intake itself. Execute the installed runtime entrypoint named below only as a command; do not read its Python source, the full skill registry, unrelated instructions or parent history. Do not run find, rg or recursive discovery outside those paths; do not inspect sibling runs, scenarios, workspaces, prior training receipts or review examples. Do not modify the candidate, sources or Project Pack, and do not reuse the producer's conclusions as findings. Profile, candidate, proposal and intake SHA256 bindings use canonical parsed objects (proposal/intake exclude their own SHA field); managed sources use raw-file bytes and feedback uses the stored text's UTF-8 bytes. A YAML file SHA is not its profile binding. Run this read-only hash check; it materializes the candidate with the installed runtime and prints only digests/statuses: PYTHONDONTWRITEBYTECODE=1 python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-hash-check --root /Users/alekseimikhalkin/Documents/3set-tech --intake-ref training/intakes/visuals/learning-intake-431cc5d47593d496840a.json --expected-intake-sha256 d3e7f9d5ba93769de956e512b898b1a357b235a4957bb3922eed70e24da1c403\nDo not reimplement or guess these hashes; use the check's typed result. A hash pass is not a quality verdict or activation permission; assess meaning independently. Check the exact candidate hash, scope firewall, evidence lineage, deterministic gates and unresolved blockers. You alone, not the parent agent, must run the following exact command surface: python3 /Users/alekseimikhalkin/.config/opencode/seomeat-killer-copywriters/skills/content-system-router/scripts/super_uk_content_cli.py training-review-record --bindings /Users/alekseimikhalkin/Documents/3set-tech/project-pack/training/intakes/visuals/learning-intake-431cc5d47593d496840a.json --reviewer-id host-subagent:training_review_431cc5d47593d496840a --reviewed-at <timezone-aware-ISO-8601> --verdict <honest-verdict> [--finding <finding>] [--blocker <blocker>] --output /Users/alekseimikhalkin/Documents/3set-tech/training_review_431cc5d47593d496840a.json. Return the verdict and receipt path to the parent.",
+      "max_followup_attempts_per_terminal_event": 1,
+      "wait_same_handle_after_followup": true,
+      "missing_submission_blocker": "independent_reviewer_submission_missing"
+    },
+    "parent_forbidden_actions": [
+      "run_training_review_record",
+      "author_independent_findings",
+      "claim_reviewer_active_before_spawn_receipt",
+      "wait_without_returned_reviewer_handle"
+    ],
+    "review_receipt_ref": "/Users/alekseimikhalkin/Documents/3set-tech/training_review_431cc5d47593d496840a.json",
+    "orchestration_instruction": "Preparation is not a review and creates no reviewer. Make exactly one direct call now to functions.collaboration.spawn_agent with spawn_agent_call as its arguments; do not route it through functions.exec. Do not call wait_agent, do not run training-review-record and do not describe a review as active until spawn returns a non-empty reviewer handle in task_name, agent_path, agent_thread_id or thread_id. Preserve that exact handle and wait or resume only it. An exported wait event may show an empty receiver_thread_ids list for a valid v2 task_name handle, so telemetry alone does not prove spawn failure. Report independent_reviewer_spawn_unavailable only if the direct spawn fails or returns no accepted non-empty handle; never manufacture a verdict. After spawn, wait on that handle with a long timeout (120000 ms when supported). If wait times out while the reviewer is still running, wait again in the same parent turn. Do not return a progress-only final response or otherwise end the parent turn while it is running; continue until it is terminal or needs attention. If a preserved reviewer handle is terminal or aborted without its review receipt, call functions.collaboration.followup_task once on that exact handle with the original subagent prompt and wait again in the same turn. Do not report spawn unavailable for a handle that successfully spawned. If recovery also ends without the receipt, report independent_reviewer_submission_missing."
+  },
+  "previous_manifest_sha256": "84600832dec234aed272d5601e90ae8f9447b4f003fa8429b3aed8e5ee8f99c3",
+  "manifest_sha256": "93ca895b336667e1562cc63b132cd91921844ecb50a390e99b1b5f636a48fc5c",
+  "project_pack_sha256": "0423c370e3810de8296da907d03563b660e552d65b4e16087eec086172c50ea7"
+}

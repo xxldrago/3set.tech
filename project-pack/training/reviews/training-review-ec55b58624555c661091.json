@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "artifact_type": "training_review_receipt",
+  "receipt_id": "training-review-ec55b58624555c661091",
+  "training_scope": "style",
+  "producer_id": "seomeat-director-3set-tech",
+  "reviewer_id": "host-subagent:training_review_cd03fb0927378a249535",
+  "independent_review": true,
+  "reviewed_at": "2026-12-11T15:47:52+10:00",
+  "verdict": "pass",
+  "candidate_sha256": "254c367fa1eed111f0494e0b63a4bfd297863d32a473ff21ca552f511f8056dd",
+  "source_sha256s": [
+    "1a1b03d42ad842393d45872e320da92063976cdabd16969ae710b16db116d0e2",
+    "8c0364027956c5b464661fdf234f5b31a38dc063971a4ce19b2b1680dd1db21f",
+    "bcec5b59a048fb072838fedddb149756ce0e3eaba527a722968f9e64c2bef5bd",
+    "bf0bc53e44002b03c0da797f600defb275051f1b93167673def2e0c3543a9361"
+  ],
+  "profile_sha256": "0df6ff6bae7c5676fd97d064c03ea2f899d415e4116ec1f46c5779deec7d01fa",
+  "proposal_sha256": "01cd658ea48c4ae3ee2ca1349f41ab6924714e5aeaa6a5b6a33298dfff92a98c",
+  "blockers": [],
+  "findings": [
+    "Advisory: ev-ed-no-promises is declared in evidence but referenced by no rule or anti-pattern; anti-hype-promises cites ev-ed-limits/ev-diag-limits instead. Unused evidence, not a defect.",
+    "Advisory: voice-calm-expert cites ev-home-lead from the marketing landing page, which itself contains hype-style claims (e.g. 'полная анонимность', 'ВЫБОР 78% ПОЛЬЗОВАТЕЛЕЙ'); the calm-expert norm is better grounded in the diagnostic article and editorial policy. Grounding remains valid, but this rule's evidence base is mixed.",
+    "Advisory: intake.expected_manifest_sha256 is not covered by the runtime hash check's typed output and remains unverified; all other profile/candidate/proposal/source/feedback bindings passed."
+  ],
+  "receipt_sha256": "b31dc0879989ac856cdb7483474b559e4c2d4c15abf160cf0b9c05e823ee02bb"
+}

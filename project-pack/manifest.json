@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11T12:27:32+00:00",
+  "state_model": "project-pack",
+  "files": [
+    {
+      "path": "PROJECT_BRIEF.md",
+      "sha256": "d5600842bec798fd753ced91613d59045a5efd3b022f5ba431df1be1a261815c",
+      "size": 19315
+    },
+    {
+      "path": "authors.yaml",
+      "sha256": "7785a2c79df829e663df49334a32c4f0cab3ed07e16ade90dc40274db46c8c87",
+      "size": 160
+    },
+    {
+      "path": "brief-history/revision-0000.yaml",
+      "sha256": "65cfc34e05183be9a9cfa78048635e4bf6ac931695c731b0fb2022613a4a5cfd",
+      "size": 1716
+    },
+    {
+      "path": "brief-history/revision-0001.yaml",
+      "sha256": "9365811a6e75ca282091b05ef9fd18a0a68aab80cb0354661485afa7feced259",
+      "size": 6920
+    },
+    {
+      "path": "brief-history/revision-0002.yaml",
+      "sha256": "21cf75602f81ead716069125537f53070a8e659e58c680ad5d1bfbf5d1d549fa",
+      "size": 7090
+    },
+    {
+      "path": "brief-history/revision-0003.yaml",
+      "sha256": "e2ccd70b86a94bb69b243ed4c4faf8a7312875800d282f7594bc22e83b7719da",
+      "size": 7260
+    },
+    {
+      "path": "brief-history/revision-0004.yaml",
+      "sha256": "9bf67c453ab56fa3423f30d73d424328c5cabe7b35e7fe58a3e3c31a27a9513c",
+      "size": 7430
+    },
+    {
+      "path": "brief-history/revision-0005.yaml",
+      "sha256": "af4a7a16595b4600468321d3d767ca09f964691d133734a4186ec3d23553b2ac",
+      "size": 7600
+    },
+    {
+      "path": "brief-history/revision-0006.yaml",
+      "sha256": "5ea12533a6a13f669d924d155ddc166c15e1aa6b7230f7ee9e60d1428b11a0e1",
+      "size": 7770
+    },
+    {
+      "path": "brief-history/revision-0007.yaml",
+      "sha256": "7e95db93f9cb03aadc56a1f77dc30c1b3006a656969ca8925029b190c84c6ab2",
+      "size": 7940
+    },
+    {
+      "path": "brief-history/revision-0008.yaml",
+      "sha256": "16c82589a1376976fefbdefcbc4aa7ac4a381cc7971888b4c62ab586d0298421",
+      "size": 8395
+    },
+    {
+      "path": "brief-history/revision-0009.yaml",
+      "sha256": "8e2b04d1fb1e474f88bc3758b7e9acc0bef4e7d8daf058f7aac67f29022400c2",
+      "size": 8565
+    },
+    {
+      "path": "brief-index.yaml",
+      "sha256": "f7e1128b3ef340dfdde5426e07999f8538c0fe7fcf40ed0acfaf849f92d2400d",
+      "size": 629
+    },
+    {
+      "path": "business-profile.yaml",
+      "sha256": "14643a108c66f6d0763f37aabb818dd36b4147b31c506d1dcaae0b68a96eab72",
+      "size": 8390
+    },
+    {
+      "path": "changes/change-07e5969db400652ddb27/after.yaml",
+      "sha256": "6cbf876149b94c8f8c70ee73b61585336d6de70b79d973fba6fa30d4212c0ee8",
+      "size": 16447
+    },
+    {
+      "path": "changes/change-07e5969db400652ddb27/before.yaml",
+      "sha256": "5c7b392a5801618a7fe1e5dff92d224252e7abcab406d0a9c097b379ecbdeae5",
+      "size": 385
+    },
+    {
+      "path": "changes/change-07e5969db400652ddb27/consent.json",
+      "sha256": "2fb2f1faa2abaebfafb72254cef8d3fd4d97440f0a24467f705dc89fc55e8f27",
+      "size": 268
+    },
+    {
+      "path": "changes/change-07e5969db400652ddb27/learning-intake.json",
+      "sha256": "d8a9d1981a8df80d1990960156b160052403e7ab31de82190c5c696c4cfbcf8c",
+      "size": 28538
+    },
+    {
+      "path": "changes/change-07e5969db400652ddb27/proposal.json",
+      "sha256": "74ba9e7fdb908bbd1cbe751d9dd47e594030f8631fc6e2b2d20fb1d33b9131b8",
+      "size": 23978
+    },
+    {
+      "path": "changes/change-07e5969db400652ddb27/training-review.json",
+      "sha256": "c975adc814f1f46d4c224da99c83a9d4ca3ee026f05875a272bcde8d66d2e980",
+      "size": 1844
+    },
+    {
+      "path": "changes/change-3ff119b18c99e95a2683/after.yaml",
+      "sha256": "794cc1d07dac56f34870c5b734509d820f8f0ca67988c8576c4f9fa6cdf4f5ca",
+      "size": 298
+    },
+    {
+      "path": "changes/change-3ff119b18c99e95a2683/before.yaml",
+      "sha256": "945e1964add3e9a10896eaae9a4ba2510928331d9ba3bfbbe1a17868908420b4",
+      "size": 299
+    },
+    {
+      "path": "changes/change-3ff119b18c99e95a2683/consent.json",
+      "sha256": "c1839f771d85bce225b9b5621aaca307102b1b24894bb4c05f080ce0c65450e8",
+      "size": 244
+    },
+    {
+      "path": "changes/change-3ff119b18c99e95a2683/proposal.json",
+      "sha256": "e9a7170865f31927659cee4ba5ce1f992188eca0860aa9b94b049a6bdd53a728",
+      "size": 3421
+    },
+    {
+      "path": "changes/change-8172680ee6390c027bf5/after.yaml",
+      "sha256": "4fb5bc098004ff4a43fcc1b1377adfc4437cb6db20780167f2cc90b9ec95d42e",
+      "size": 1581
+    },
+    {
+      "path": "changes/change-8172680ee6390c027bf5/before.yaml",
+      "sha256": "ca782dc3753beb4e7fd08fd51f689585dc835a9668c7196c406c2eea80bd696a",
+      "size": 160
+    },
+    {
+      "path": "changes/change-8172680ee6390c027bf5/consent.json",
+      "sha256": "8cc2071f00c3fa17d9ddef99c4658ce04e43be473b00b3de3937eed0dda2db10",
+      "size": 259
+    },
+    {
+      "path": "changes/change-8172680ee6390c027bf5/learning-intake.json",
+      "sha256": "dfbcf79fa7b66218534151b9421d0635b5242894990cdeabda37ca67cab951eb",
+      "size": 5782
+    },
+    {
+      "path": "changes/change-8172680ee6390c027bf5/proposal.json",
+      "sha256": "b69abfde2a8eb6fac4104c729923b03366510509925d4462c09b29c482d360f9",
+      "size": 3491
+    },
+    {
+      "path": "changes/change-8172680ee6390c027bf5/training-review.json",
+      "sha256": "636a5268d41b72357ae7b16fea65be6b11fd93924306dced54d20b5a3b646dcf",
+      "size": 1303
+    },
+    {
+      "path": "changes/change-ab1ef59832cf65f98654/after.yaml",
+      "sha256": "6e55789da45ad5b52084acb8f72faebb29613b1b29b9aa2d67bc86a7a66f3345",
+      "size": 1433
+    },
+    {
+      "path": "changes/change-ab1ef59832cf65f98654/before.yaml",
+      "sha256": "7913c66894ae210a75603ff23d29d2d98cf0b7b3e30eb6877771193ba2181212",
+      "size": 1182
+    },
+    {
+      "path": "changes/change-ab1ef59832cf65f98654/consent.json",
+      "sha256": "45e1506fde45ab495402247e223ffd9babbf327ee38f17840ce4add75cb6eb42",
+      "size": 268
+    },
+    {
+      "path": "changes/change-ab1ef59832cf65f98654/learning-intake.json",
+      "sha256": "8c1b75b4d86a3b2546f1ce958cc8f9c8b9d4ff5fba14b7ccaa2926ba6dd52a13",
+      "size": 6739
+    },
+    {
+      "path": "changes/change-ab1ef59832cf65f98654/proposal.json",
+      "sha256": "67ead3970cc718c39b7448d4f21145ca26112820d6e357ce3b15ed29f0060a27",
+      "size": 4250
+    },
+    {
+      "path": "changes/change-ab1ef59832cf65f98654/training-review.json",
+      "sha256": "919d08a4585a1f741086f80c755e01385c17891efd07e6ac28a947bfe5831618",
+      "size": 1233
+    },
+    {
+      "path": "changes/change-b29b35b2ec0f99469aeb/after.yaml",
+      "sha256": "f0c677d548a124eb3edd0dd637d5644a16023bc9a32a420eb5cb2f67bfa835d5",
+      "size": 1923
+    },
+    {
+      "path": "changes/change-b29b35b2ec0f99469aeb/before.yaml",
+      "sha256": "2e9c923be4433a122657b9c9fcbbe2a7d63a90abba7df8fa60b56f4ba5a91038",
+      "size": 310
+    },
+    {
+      "path": "changes/change-b29b35b2ec0f99469aeb/consent.json",
+      "sha256": "45e1506fde45ab495402247e223ffd9babbf327ee38f17840ce4add75cb6eb42",
+      "size": 268
+    },
+    {
+      "path": "changes/change-b29b35b2ec0f99469aeb/learning-intake.json",
+      "sha256": "4f6f9de896d7e526168a6d28c394e89208e35dec0cb48b144eafa1190ad0a49d",
+      "size": 7081
+    },
+    {
+      "path": "changes/change-b29b35b2ec0f99469aeb/proposal.json",
+      "sha256": "fc43c953e9ea1a8de69f0d4e08eb69c3287f2f57c02a6217a73541f207d0be22",
+      "size": 4688
+    },
+    {
+      "path": "changes/change-b29b35b2ec0f99469aeb/training-review.json",
+      "sha256": "cf4cc9d5fc0afd8d0f00dd51d7ac52f6c9ea7ff85041483b435f352e1c945104",
+      "size": 1317
+    },
+    {
+      "path": "changes/change-ba5b2deeb46a8fa548ee/after.yaml",
+      "sha256": "75b1f3da60de8c3224be1144a04348dcab8c715852774f00727560f28fec0311",
+      "size": 1167
+    },
+    {
+      "path": "changes/change-ba5b2deeb46a8fa548ee/before.yaml",
+      "sha256": "66622ee0f17e081e8eabeb6598c20481937448783df4022f6afbec07f44ae0e1",
+      "size": 1151
+    },
+    {
+      "path": "changes/change-ba5b2deeb46a8fa548ee/consent.json",
+      "sha256": "88b6cc2c69c0aeb070b1346d9a033d4ab629aea45932359115109ef378559ac7",
+      "size": 244
+    },
+    {
+      "path": "changes/change-ba5b2deeb46a8fa548ee/proposal.json",
+      "sha256": "3bd5387c4c362ed3e7c9c4df115aad5d1c4433d1a09f1f878b56a5a9f38d6709",
+      "size": 2634
+    },
+    {
+      "path": "changes/change-f686fa2d9de2f431a30a/after.yaml",
+      "sha256": "7913c66894ae210a75603ff23d29d2d98cf0b7b3e30eb6877771193ba2181212",
+      "size": 1182
+    },
+    {
+      "path": "changes/change-f686fa2d9de2f431a30a/before.yaml",
+      "sha256": "75b1f3da60de8c3224be1144a04348dcab8c715852774f00727560f28fec0311",
+      "size": 1167
+    },
+    {
+      "path": "changes/change-f686fa2d9de2f431a30a/consent.json",
+      "sha256": "1ee0ecf130ecb12a5592423a974a51ab5c8c7d8b8c7ae8178e8bbcafe94304d6",
+      "size": 238
+    },
+    {
+      "path": "changes/change-f686fa2d9de2f431a30a/proposal.json",
+      "sha256": "27c52648adfbfd2cf0743ccbabe910ba3d9e363fa0dba5e769b55d8ecfb0b299",
+      "size": 3575
+    },
+    {
+      "path": "changes/change-log.jsonl",
+      "sha256": "a76c1a7a480bbc6b7ea58943614a6fc38879a05dcb21171b4a1919424e520a3d",
+      "size": 9289
+    },
+    {
+      "path": "knowledge/index.json",
+      "sha256": "c2c05185579092bca9a70e8c014d8ae5b53770ebe8084bcacfbf96291ccb42f0",
+      "size": 5341
+    },
+    {
+      "path": "knowledge/sources/white-about.html",
+      "sha256": "92eed21c1640a4ad0165944c01d07191b3b5b5725461ad47afb7fea217d512c3",
+      "size": 24385
+    },
+    {
+      "path": "knowledge/sources/white-blog-free-vs-paid.html",
+      "sha256": "4d498fe0c3619c04fd80b17430f8ca78480a9a43e2937c7cfd2cf149ddf19505",
+      "size": 72014
+    },
+    {
+      "path": "knowledge/sources/white-blog-skolko-stoit-vpn.html",
+      "sha256": "336131741a2719454559d55c79ba39177368ab443f1759dc6be8b61a188104d6",
+      "size": 70560
+    },
+    {
+      "path": "knowledge/sources/white-blog-vpn-ne-rabotaet.html",
+      "sha256": "6b3f54f8bb01673fd0184727b060070c749cc8cf154940a0af8b4d7439bda260",
+      "size": 67699
+    },
+    {
+      "path": "knowledge/sources/white-editorial-policy.html",
+      "sha256": "d61f12936080974df6a5d219a6d3c7fa4d78661fe14348cb526ae441f654c095",
+      "size": 25509
+    },
+    {
+      "path": "knowledge/sources/white-home.html",
+      "sha256": "38a1dc088bd8d180947d78f2fa3b77eb56070abd4bdeaafe66924bd5233594b1",
+      "size": 110529
+    },
+    {
+      "path": "knowledge/sources/white-methodology.html",
+      "sha256": "086aa503116ae01c79940c1d727b4c824694d08b888bea6fb3d6ab27ffb71f16",
+      "size": 26264
+    },
+    {
+      "path": "knowledge/sources/white-vless-reality.html",
+      "sha256": "b978cb5d82e63b80e66bae7ed5558917602f86ed3234d7355c727c9c9be71eb0",
+      "size": 64922
+    },
+    {
+      "path": "onboarding.yaml",
+      "sha256": "096cbfcde912fbb654b15eda77382eb497da234ebd13e625e647fb0770e33e00",
+      "size": 326
+    },
+    {
+      "path": "profiles/humanization/default.yaml",
+      "sha256": "f0c677d548a124eb3edd0dd637d5644a16023bc9a32a420eb5cb2f67bfa835d5",
+      "size": 1923
+    },
+    {
+      "path": "profiles/language/default.yaml",
+      "sha256": "794cc1d07dac56f34870c5b734509d820f8f0ca67988c8576c4f9fa6cdf4f5ca",
+      "size": 298
+    },
+    {
+      "path": "profiles/research/default.yaml",
+      "sha256": "6e55789da45ad5b52084acb8f72faebb29613b1b29b9aa2d67bc86a7a66f3345",
+      "size": 1433
+    },
+    {
+      "path": "profiles/routes/default.yaml",
+      "sha256": "68408d8b77b4c68e702135b0314a3759ee48fe077a41ff5d097bf33a58d3dcdc",
+      "size": 133
+    },
+    {
+      "path": "profiles/style/default.yaml",
+      "sha256": "6cbf876149b94c8f8c70ee73b61585336d6de70b79d973fba6fa30d4212c0ee8",
+      "size": 16447
+    },
+    {
+      "path": "profiles/visual/default.yaml",
+      "sha256": "4fb5bc098004ff4a43fcc1b1377adfc4437cb6db20780167f2cc90b9ec95d42e",
+      "size": 1581
+    },
+    {
+      "path": "project.yaml",
+      "sha256": "69fd7c5cc1d799ad76be9b902942a8317b44e06b46b5fc722391a3ecce1a647a",
+      "size": 350
+    },
+    {
+      "path": "series/index.yaml",
+      "sha256": "c94fea217ebac58081b369a138c3c7807014a527a568ac60ea40325adc999515",
+      "size": 29
+    },
+    {
+      "path": "storage.yaml",
+      "sha256": "c2b051aad7fe196088f1a395c0f578d1e4711d939ec72a623228891f7959a2d6",
+      "size": 409
+    },
+    {
+      "path": "training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json",
+      "sha256": "4f6f9de896d7e526168a6d28c394e89208e35dec0cb48b144eafa1190ad0a49d",
+      "size": 7081
+    },
+    {
+      "path": "training/intakes/research_citations/learning-intake-9e277df0f92455b7bbd0.json",
+      "sha256": "8c1b75b4d86a3b2546f1ce958cc8f9c8b9d4ff5fba14b7ccaa2926ba6dd52a13",
+      "size": 6739
+    },
+    {
+      "path": "training/intakes/style/learning-intake-cd03fb0927378a249535.json",
+      "sha256": "d8a9d1981a8df80d1990960156b160052403e7ab31de82190c5c696c4cfbcf8c",
+      "size": 28538
+    },
+    {
+      "path": "training/intakes/visuals/learning-intake-431cc5d47593d496840a.json",
+      "sha256": "dfbcf79fa7b66218534151b9421d0635b5242894990cdeabda37ca67cab951eb",
+      "size": 5782
+    },
+    {
+      "path": "training/reviews/training-review-74e7bdbff7e5c0945c59.json",
+      "sha256": "cf4cc9d5fc0afd8d0f00dd51d7ac52f6c9ea7ff85041483b435f352e1c945104",
+      "size": 1317
+    },
+    {
+      "path": "training/reviews/training-review-b849267aff2c96035328.json",
+      "sha256": "919d08a4585a1f741086f80c755e01385c17891efd07e6ac28a947bfe5831618",
+      "size": 1233
+    },
+    {
+      "path": "training/reviews/training-review-e56dc784c10a61aba234.json",
+      "sha256": "636a5268d41b72357ae7b16fea65be6b11fd93924306dced54d20b5a3b646dcf",
+      "size": 1303
+    },
+    {
+      "path": "training/reviews/training-review-ec55b58624555c661091.json",
+      "sha256": "c975adc814f1f46d4c224da99c83a9d4ca3ee026f05875a272bcde8d66d2e980",
+      "size": 1844
+    },
+    {
+      "path": "training/style-sources/1a1b03d42ad842393d45872e320da92063976cdabd16969ae710b16db116d0e2.txt",
+      "sha256": "1a1b03d42ad842393d45872e320da92063976cdabd16969ae710b16db116d0e2",
+      "size": 10198
+    },
+    {
+      "path": "training/style-sources/8c0364027956c5b464661fdf234f5b31a38dc063971a4ce19b2b1680dd1db21f.txt",
+      "sha256": "8c0364027956c5b464661fdf234f5b31a38dc063971a4ce19b2b1680dd1db21f",
+      "size": 3532
+    },
+    {
+      "path": "training/style-sources/bcec5b59a048fb072838fedddb149756ce0e3eaba527a722968f9e64c2bef5bd.txt",
+      "sha256": "bcec5b59a048fb072838fedddb149756ce0e3eaba527a722968f9e64c2bef5bd",
+      "size": 15431
+    }
+  ],
+  "pack_sha256": "08e7bd145d43f0b16c302ad7aad8b3a4b9e9e17d1a34de66719b4e710bb52dea"
+}

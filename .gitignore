@@ -1,0 +1,14 @@
+# SEOMEAT Run Pack machine state (kept locally, final outputs are in materials/)
+.seomeat-director/
+**/.seomeat-director/
+pilot-*/
+runs/
+
+# OS and editor noise
+.DS_Store
+*.log
+.super-uk-brief.lock
+
+# Local caches
+__pycache__/
+*.pyc

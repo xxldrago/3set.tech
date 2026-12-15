@@ -1,0 +1,12 @@
+schema_version: 1
+profile_version: 1
+language: ru
+approved_foreign_terms: []
+approved_brands: []
+unwanted_anglicisms: []
+calque_watchlist: []
+typography_policy_id: ru-minimal-dash-quotes-v1
+agent_native_review_required: true
+punctuation_usage:
+  mode: strict
+  selection_status: default_recommended

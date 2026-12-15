@@ -1,0 +1,20 @@
+schema_version: 2
+semantic_migration_epoch: 1
+profile_version: 1
+status: neutral
+language: ru
+activation: null
+style_policy:
+  style_core:
+    context: []
+    voice: []
+    language_rules: []
+    sentence_rules: []
+    paragraph_patterns: []
+    article_patterns: []
+    good_examples: []
+    anti_patterns: []
+    quality_checks: []
+  format_overlays: []
+  sources: []
+  evidence: []

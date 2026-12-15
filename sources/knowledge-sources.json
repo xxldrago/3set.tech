@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/home.html",
+    "source_id": "white-home",
+    "title": "white.3set.online — главная (лендинг VPN-сервиса)",
+    "source_scope": "official",
+    "tags": ["reference-site", "landing", "style-sample", "product-facts"]
+  },
+  {
+    "path": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/about.html",
+    "source_id": "white-about",
+    "title": "white.3set.online — о проекте и контакты",
+    "source_scope": "official",
+    "tags": ["reference-site", "company-facts", "style-sample"]
+  },
+  {
+    "path": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/vless-reality.html",
+    "source_id": "white-vless-reality",
+    "title": "white.3set.online — VLESS Reality",
+    "source_scope": "official",
+    "tags": ["reference-site", "protocol", "style-sample"]
+  },
+  {
+    "path": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/blog-vpn-ne-rabotaet.html",
+    "source_id": "white-blog-vpn-ne-rabotaet",
+    "title": "white.3set.online — диагностика: VPN не работает",
+    "source_scope": "official",
+    "tags": ["reference-site", "blog", "troubleshooting", "style-sample"]
+  },
+  {
+    "path": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/blog-free-vs-paid.html",
+    "source_id": "white-blog-free-vs-paid",
+    "title": "white.3set.online — бесплатный vs платный VPN",
+    "source_scope": "official",
+    "tags": ["reference-site", "blog", "comparison", "style-sample"]
+  },
+  {
+    "path": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/blog-skolko-stoit-vpn.html",
+    "source_id": "white-blog-skolko-stoit-vpn",
+    "title": "white.3set.online — сколько стоит VPN",
+    "source_scope": "official",
+    "tags": ["reference-site", "blog", "pricing", "style-sample"]
+  },
+  {
+    "path": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/editorial-policy.html",
+    "source_id": "white-editorial-policy",
+    "title": "white.3set.online — редакционная политика",
+    "source_scope": "official",
+    "tags": ["reference-site", "policy", "style-sample"]
+  },
+  {
+    "path": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/methodology.html",
+    "source_id": "white-methodology",
+    "title": "white.3set.online — методология проверки",
+    "source_scope": "official",
+    "tags": ["reference-site", "methodology", "style-sample"]
+  }
+]

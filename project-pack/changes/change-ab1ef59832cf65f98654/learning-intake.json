@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "artifact_type": "project_learning_intake",
+  "intake_id": "learning-intake-9e277df0f92455b7bbd0",
+  "status": "review_passed",
+  "training_scope": "research_citations",
+  "producer_id": "seomeat-director-3set-tech",
+  "feedback": {
+    "kind": "user_feedback",
+    "text": "Плотно обучить проект 3set.tech на всех этапах: при research отдавать приоритет первичным источникам по VPN-протоколам, клиентам, производителям роутеров и регуляторам.",
+    "content_sha256": "cf816baf07350a123bf8f20a0d69a6638390b569d0ba0c5db9df434abc2cd0d6"
+  },
+  "target_file": "profiles/research/default.yaml",
+  "field": "project_preferences.preferred_domains",
+  "target_profile_sha256": "f96519112298ca664e2c8cab07011b66ef2a412b77369136774f6e5aaab8c0fe",
+  "candidate_sha256": "dc935cd5595935b7e2ff382aa0803c41387c67d9d4d29e5411a61861b2f7ed70",
+  "source_bindings": [
+    {
+      "source_type": "user_feedback",
+      "source_ref": "training/intakes/research_citations/learning-intake-9e277df0f92455b7bbd0.json#feedback",
+      "content_sha256": "cf816baf07350a123bf8f20a0d69a6638390b569d0ba0c5db9df434abc2cd0d6",
+      "size_bytes": 292
+    }
+  ],
+  "review_bindings": {
+    "training_scope": "research_citations",
+    "producer_id": "seomeat-director-3set-tech",
+    "candidate_sha256": "dc935cd5595935b7e2ff382aa0803c41387c67d9d4d29e5411a61861b2f7ed70",
+    "source_sha256s": [
+      "cf816baf07350a123bf8f20a0d69a6638390b569d0ba0c5db9df434abc2cd0d6"
+    ],
+    "profile_sha256": "f96519112298ca664e2c8cab07011b66ef2a412b77369136774f6e5aaab8c0fe",
+    "proposal_sha256": "7df19e896b2e8556f850bf0e7245782722304ba13f535a624529d708dfcfe72a"
+  },
+  "proposal": {
+    "schema_version": 3,
+    "proposal_id": "change-ab1ef59832cf65f98654",
+    "status": "awaiting_consent",
+    "target_file": "profiles/research/default.yaml",
+    "field": "project_preferences.preferred_domains",
+    "field_class": "project_trainable",
+    "training_scope": "research_citations",
+    "field_policy_rule_id": "train-research-preferred-domains",
+    "field_policy_sha256": "a1d2cd87e934c0740f8dedf7ef1245f26aabefd93ce362f6db9bfd0967330c27",
+    "changed_leaf_fields": [
+      "project_preferences.preferred_domains"
+    ],
+    "target_profile_sha256": "f96519112298ca664e2c8cab07011b66ef2a412b77369136774f6e5aaab8c0fe",
+    "profile_version_before": 3,
+    "profile_version_after": 4,
+    "old_value": [],
+    "new_value": [
+      "www.wireguard.com",
+      "github.com",
+      "xtls.github.io",
+      "shadowsocks.org",
+      "datatracker.ietf.org",
+      "support.apple.com",
+      "developer.android.com",
+      "support.microsoft.com",
+      "openwrt.org",
+      "keenetic.com",
+      "mikrotik.com",
+      "rkn.gov.ru",
+      "gosuslugi.ru"
+    ],
+    "behavior_preview": {
+      "task": "Подобрать источники для статьи о протоколе VLESS Reality",
+      "before": "Поиск без приоритетов доменов",
+      "after": "Сначала официальная документация XTLS/Xray, WireGuard, Shadowsocks, RFC и сайты производителей клиентов; агрегаторы и партнёрские обзоры ниже",
+      "unchanged": [
+        "обязательные research-гейты",
+        "факт-чекинг",
+        "две поисковые полосы"
+      ],
+      "subjective_change": false
+    },
+    "impact": {
+      "rule_id": "research-profile",
+      "registry_sha256": "f5b9e08a4ee15ad7777659659ef10fb6b2bf8b9d75e0a02a6de10c8cdb555297",
+      "root_steps": [
+        "research-evidence"
+      ],
+      "invalidated_steps": [
+        "research-evidence",
+        "fact-check-claims",
+        "calculate-and-verify-rating",
+        "compile-writer-policy-bundle",
+        "build-content-blueprint",
+        "develop-author-layer",
+        "write-content",
+        "plan-content-series",
+        "plan-content-visuals",
+        "edit-content",
+        "verify-semantic-output",
+        "manage-series-reuse",
+        "select-visual-format",
+        "verify-commercial-page",
+        "optimize-semantic-coverage",
+        "final-quality-check",
+        "verify-content-series",
+        "generate-raster-visuals",
+        "create-svg-or-chart",
+        "build-material-report",
+        "verify-content-visuals",
+        "reflect-on-run",
+        "propose-improvement"
+      ],
+      "affected_skills": [
+        "content-research",
+        "content-writing",
+        "content-author-layer",
+        "content-series-batch",
+        "content-visuals",
+        "content-language-humanization",
+        "content-semantic-analysis",
+        "content-quality-control",
+        "content-reporting-learning"
+      ],
+      "source": "registry_dependency_closure"
+    },
+    "affected_skills": [
+      "content-research",
+      "content-writing",
+      "content-author-layer",
+      "content-series-batch",
+      "content-visuals",
+      "content-language-humanization",
+      "content-semantic-analysis",
+      "content-quality-control",
+      "content-reporting-learning"
+    ],
+    "invalidated_steps": [
+      "research-evidence",
+      "fact-check-claims",
+      "calculate-and-verify-rating",
+      "compile-writer-policy-bundle",
+      "build-content-blueprint",
+      "develop-author-layer",
+      "write-content",
+      "plan-content-series",
+      "plan-content-visuals",
+      "edit-content",
+      "verify-semantic-output",
+      "manage-series-reuse",
+      "select-visual-format",
+      "verify-commercial-page",
+      "optimize-semantic-coverage",
+      "final-quality-check",
+      "verify-content-series",
+      "generate-raster-visuals",
+      "create-svg-or-chart",
+      "build-material-report",
+      "verify-content-visuals",
+      "reflect-on-run",
+      "propose-improvement"
+    ],
+    "rerun_options": [
+      "none",
+      "step",
+      "downstream",
+      "full"
+    ],
+    "rollback": {
+      "available": true,
+      "strategy": "new_version_restoring_previous_value"
+    },
+    "optional_ab_recommended": false,
+    "created_at": "2026-12-11T05:50:36+00:00",
+    "proposal_sha256": "7df19e896b2e8556f850bf0e7245782722304ba13f535a624529d708dfcfe72a"
+  },
+  "activation_policy": {
+    "automatic_activation": false,
+    "independent_pass_required": true,
+    "explicit_consent_required": true,
+    "apply_surface": "apply_project_correction"
+  },
+  "expected_manifest_sha256": "c305ed08061f16cd1e3f455768d65004a51d9595ec511605324f034bcb7ae02f",
+  "created_at": "2026-12-11T05:50:36+00:00",
+  "intake_sha256": "a2e8a3d59f939af41ae2cb82aadf7d007da222c5cfe0335089a24c5e8b6374f5"
+}

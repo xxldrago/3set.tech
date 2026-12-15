@@ -1,0 +1,7 @@
+{
+  "actor": "user",
+  "decided_at": "2026-12-11T05:41:08Z",
+  "receipt": "chat: explicit answer 2026-12-11 (public_projection)",
+  "decision": "approve",
+  "consent_sha256": "6bc136beb2536882133d66b8f44036680adee408d02acde015a0699800f2945d"
+}

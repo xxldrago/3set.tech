@@ -1,0 +1,137 @@
+{
+  "schema_version": 3,
+  "proposal_id": "change-ab1ef59832cf65f98654",
+  "status": "awaiting_consent",
+  "target_file": "profiles/research/default.yaml",
+  "field": "project_preferences.preferred_domains",
+  "field_class": "project_trainable",
+  "training_scope": "research_citations",
+  "field_policy_rule_id": "train-research-preferred-domains",
+  "field_policy_sha256": "a1d2cd87e934c0740f8dedf7ef1245f26aabefd93ce362f6db9bfd0967330c27",
+  "changed_leaf_fields": [
+    "project_preferences.preferred_domains"
+  ],
+  "target_profile_sha256": "f96519112298ca664e2c8cab07011b66ef2a412b77369136774f6e5aaab8c0fe",
+  "profile_version_before": 3,
+  "profile_version_after": 4,
+  "old_value": [],
+  "new_value": [
+    "www.wireguard.com",
+    "github.com",
+    "xtls.github.io",
+    "shadowsocks.org",
+    "datatracker.ietf.org",
+    "support.apple.com",
+    "developer.android.com",
+    "support.microsoft.com",
+    "openwrt.org",
+    "keenetic.com",
+    "mikrotik.com",
+    "rkn.gov.ru",
+    "gosuslugi.ru"
+  ],
+  "behavior_preview": {
+    "task": "Подобрать источники для статьи о протоколе VLESS Reality",
+    "before": "Поиск без приоритетов доменов",
+    "after": "Сначала официальная документация XTLS/Xray, WireGuard, Shadowsocks, RFC и сайты производителей клиентов; агрегаторы и партнёрские обзоры ниже",
+    "unchanged": [
+      "обязательные research-гейты",
+      "факт-чекинг",
+      "две поисковые полосы"
+    ],
+    "subjective_change": false
+  },
+  "impact": {
+    "rule_id": "research-profile",
+    "registry_sha256": "f5b9e08a4ee15ad7777659659ef10fb6b2bf8b9d75e0a02a6de10c8cdb555297",
+    "root_steps": [
+      "research-evidence"
+    ],
+    "invalidated_steps": [
+      "research-evidence",
+      "fact-check-claims",
+      "calculate-and-verify-rating",
+      "compile-writer-policy-bundle",
+      "build-content-blueprint",
+      "develop-author-layer",
+      "write-content",
+      "plan-content-series",
+      "plan-content-visuals",
+      "edit-content",
+      "verify-semantic-output",
+      "manage-series-reuse",
+      "select-visual-format",
+      "verify-commercial-page",
+      "optimize-semantic-coverage",
+      "final-quality-check",
+      "verify-content-series",
+      "generate-raster-visuals",
+      "create-svg-or-chart",
+      "build-material-report",
+      "verify-content-visuals",
+      "reflect-on-run",
+      "propose-improvement"
+    ],
+    "affected_skills": [
+      "content-research",
+      "content-writing",
+      "content-author-layer",
+      "content-series-batch",
+      "content-visuals",
+      "content-language-humanization",
+      "content-semantic-analysis",
+      "content-quality-control",
+      "content-reporting-learning"
+    ],
+    "source": "registry_dependency_closure"
+  },
+  "affected_skills": [
+    "content-research",
+    "content-writing",
+    "content-author-layer",
+    "content-series-batch",
+    "content-visuals",
+    "content-language-humanization",
+    "content-semantic-analysis",
+    "content-quality-control",
+    "content-reporting-learning"
+  ],
+  "invalidated_steps": [
+    "research-evidence",
+    "fact-check-claims",
+    "calculate-and-verify-rating",
+    "compile-writer-policy-bundle",
+    "build-content-blueprint",
+    "develop-author-layer",
+    "write-content",
+    "plan-content-series",
+    "plan-content-visuals",
+    "edit-content",
+    "verify-semantic-output",
+    "manage-series-reuse",
+    "select-visual-format",
+    "verify-commercial-page",
+    "optimize-semantic-coverage",
+    "final-quality-check",
+    "verify-content-series",
+    "generate-raster-visuals",
+    "create-svg-or-chart",
+    "build-material-report",
+    "verify-content-visuals",
+    "reflect-on-run",
+    "propose-improvement"
+  ],
+  "rerun_options": [
+    "none",
+    "step",
+    "downstream",
+    "full"
+  ],
+  "rollback": {
+    "available": true,
+    "strategy": "new_version_restoring_previous_value"
+  },
+  "optional_ab_recommended": false,
+  "created_at": "2026-12-11T05:50:36+00:00",
+  "proposal_sha256": "7df19e896b2e8556f850bf0e7245782722304ba13f535a624529d708dfcfe72a"
+}

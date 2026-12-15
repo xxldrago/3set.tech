@@ -1,0 +1,40 @@
+schema_version: 1
+profile_version: 2
+status: trained
+language: ru
+blind_first_review: true
+preserve:
+- facts
+- semantics
+- structure
+- citations
+- genre
+forbidden_inventions:
+- clients
+- tests
+- studies
+- personal_events
+- results
+- quotes
+watchlist:
+- «в современном мире», «в наше время», «не секрет, что»
+- «играет важную роль», «является неотъемлемой частью»
+- 'канцеляризмы: «данный», «осуществляется», «производится», «в рамках»'
+- «широкий спектр», «индивидуальный подход», «на высшем уровне»
+- «однозначно», «идеально подходит», «на 100% безопасно» без доказательств
+- «просто подключитесь» без шагов и ограничений
+- обещания обойти любые блокировки или гарантировать полную анонимность
+- восклицательные знаки и рекламный капслок ради эмоции
+- пересказ ключевой фразы вместо ответа на вопрос читателя
+good_examples: []
+bad_examples: []
+training_sources:
+- source_type: user_feedback
+  source_ref: training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json#feedback
+  content_sha256: 08e837a0f0c6d2152e8c2fb1d9854e659e7776c317d65471068939557cefdc54
+  size_bytes: 262
+  learning_intake_ref: training/intakes/humanization/learning-intake-1d5dfe01ea97a17e7c8d.json
+  learning_intake_sha256: 6b91db788ed6d2f6faad6ee5d2b44ab4f1638f48fbf4e48998d275884d46dea9
+  review_receipt_id: training-review-74e7bdbff7e5c0945c59
+  review_receipt_sha256: 7e39db3881bd87162f7c2af021ffb58963c1e8f4e7f8e14574155e4679345047
+  reviewed_at: '2026-12-11T15:49:56+10:00'

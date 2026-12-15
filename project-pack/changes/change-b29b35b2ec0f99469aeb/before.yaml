@@ -1,0 +1,22 @@
+schema_version: 1
+profile_version: 1
+status: neutral
+language: ru
+blind_first_review: true
+preserve:
+- facts
+- semantics
+- structure
+- citations
+- genre
+forbidden_inventions:
+- clients
+- tests
+- studies
+- personal_events
+- results
+- quotes
+watchlist: []
+good_examples: []
+bad_examples: []
+training_sources: []

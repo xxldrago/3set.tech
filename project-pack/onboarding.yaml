@@ -1,0 +1,11 @@
+schema_version: 1
+artifact_type: project_onboarding_state
+status: in_progress
+checkpoint_revision: 0
+facts: []
+pending_question_groups: []
+blocking_unknown_ids: []
+last_completed_batch: null
+paused_reason: null
+production_readiness: needs_context
+state_sha256: 4febc09fd8048ee7dc1d3e8931e74ff9b5d7bf2838a12e5d21d1ae15b743e576

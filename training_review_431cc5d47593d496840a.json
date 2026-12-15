@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "artifact_type": "training_review_receipt",
+  "receipt_id": "training-review-e56dc784c10a61aba234",
+  "training_scope": "visuals",
+  "producer_id": "seomeat-director-3set-tech",
+  "reviewer_id": "host-subagent:training_review_431cc5d47593d496840a",
+  "independent_review": true,
+  "reviewed_at": "2026-12-11T05:52:47Z",
+  "verdict": "pass",
+  "candidate_sha256": "f65ffc8092fefb64c6444f38026ef044add3d0d6be72324d2a7102d2b87fe465",
+  "source_sha256s": [
+    "e7ad334694a84d15451443e70fdae2b85fc15fa61036f469b309b4c4f5a6f94e"
+  ],
+  "profile_sha256": "87bf61c32ae306f84d8be713753a9a4d1e83761acf545b79869b2eb53ba24345",
+  "proposal_sha256": "becf786f95ac99760d5f597d24555b6610d5630ed8ec1c960efffcc215e2883c",
+  "blockers": [],
+  "findings": [
+    "Palette entries are annotated strings ('#hex - prose') rather than bare hex tokens; the baseline schema defines no item format, so downstream machine parsing is unverified. expected_manifest_sha256 is declared in the intake but is not covered by the closed-scope hash check, so it remains unverified. Warning/error/muted/hover colors extend beyond the three hues named in the feedback, though they are consistent with the stated style."
+  ],
+  "receipt_sha256": "c420ff79e929b1231113138bbaa3a0fca51e3ceac3d56182a673000fb473d532"
+}

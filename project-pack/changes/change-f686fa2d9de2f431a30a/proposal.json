@@ -1,0 +1,123 @@
+{
+  "schema_version": 3,
+  "proposal_id": "change-f686fa2d9de2f431a30a",
+  "status": "awaiting_consent",
+  "target_file": "profiles/research/default.yaml",
+  "field": "pdf_sources",
+  "field_class": "configurable",
+  "training_scope": null,
+  "field_policy_rule_id": "configure-research-pdf-sources-descendants",
+  "field_policy_sha256": "a1d2cd87e934c0740f8dedf7ef1245f26aabefd93ce362f6db9bfd0967330c27",
+  "changed_leaf_fields": [
+    "pdf_sources.mode",
+    "pdf_sources.selection_status"
+  ],
+  "target_profile_sha256": "60ee47dedbcbe8ff2df2d88fe654ae3d7b199918b5a79b9bbbe97138099cf3d5",
+  "profile_version_before": 2,
+  "profile_version_after": 3,
+  "old_value": {
+    "mode": "ask",
+    "selection_status": "default"
+  },
+  "new_value": {
+    "mode": "allow",
+    "selection_status": "explicit_user_choice"
+  },
+  "behavior_preview": {
+    "pdf": "читать только нужные страницы при необходимости",
+    "ocr": "не включён"
+  },
+  "impact": {
+    "rule_id": "research-profile",
+    "registry_sha256": "f5b9e08a4ee15ad7777659659ef10fb6b2bf8b9d75e0a02a6de10c8cdb555297",
+    "root_steps": [
+      "research-evidence"
+    ],
+    "invalidated_steps": [
+      "research-evidence",
+      "fact-check-claims",
+      "calculate-and-verify-rating",
+      "compile-writer-policy-bundle",
+      "build-content-blueprint",
+      "develop-author-layer",
+      "write-content",
+      "plan-content-series",
+      "plan-content-visuals",
+      "edit-content",
+      "verify-semantic-output",
+      "manage-series-reuse",
+      "select-visual-format",
+      "verify-commercial-page",
+      "optimize-semantic-coverage",
+      "final-quality-check",
+      "verify-content-series",
+      "generate-raster-visuals",
+      "create-svg-or-chart",
+      "build-material-report",
+      "verify-content-visuals",
+      "reflect-on-run",
+      "propose-improvement"
+    ],
+    "affected_skills": [
+      "content-research",
+      "content-writing",
+      "content-author-layer",
+      "content-series-batch",
+      "content-visuals",
+      "content-language-humanization",
+      "content-semantic-analysis",
+      "content-quality-control",
+      "content-reporting-learning"
+    ],
+    "source": "registry_dependency_closure"
+  },
+  "affected_skills": [
+    "content-research",
+    "content-writing",
+    "content-author-layer",
+    "content-series-batch",
+    "content-visuals",
+    "content-language-humanization",
+    "content-semantic-analysis",
+    "content-quality-control",
+    "content-reporting-learning"
+  ],
+  "invalidated_steps": [
+    "research-evidence",
+    "fact-check-claims",
+    "calculate-and-verify-rating",
+    "compile-writer-policy-bundle",
+    "build-content-blueprint",
+    "develop-author-layer",
+    "write-content",
+    "plan-content-series",
+    "plan-content-visuals",
+    "edit-content",
+    "verify-semantic-output",
+    "manage-series-reuse",
+    "select-visual-format",
+    "verify-commercial-page",
+    "optimize-semantic-coverage",
+    "final-quality-check",
+    "verify-content-series",
+    "generate-raster-visuals",
+    "create-svg-or-chart",
+    "build-material-report",
+    "verify-content-visuals",
+    "reflect-on-run",
+    "propose-improvement"
+  ],
+  "rerun_options": [
+    "none",
+    "step",
+    "downstream",
+    "full"
+  ],
+  "rollback": {
+    "available": true,
+    "strategy": "new_version_restoring_previous_value"
+  },
+  "optional_ab_recommended": false,
+  "created_at": "2026-12-11T05:41:18+00:00",
+  "proposal_sha256": "7d44758df0cd1aeb06d2664e8c712eb39187cc31bb0f4a2d79004c981e6abcda"
+}

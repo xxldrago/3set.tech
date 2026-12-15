@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "artifact_type": "training_reference_import",
+  "status": "imported",
+  "training_scope": "style",
+  "source_ref": "training/style-sources/8c0364027956c5b464661fdf234f5b31a38dc063971a4ce19b2b1680dd1db21f.txt",
+  "content_sha256": "8c0364027956c5b464661fdf234f5b31a38dc063971a4ce19b2b1680dd1db21f",
+  "size_bytes": 3532,
+  "manifest_ref": "project-pack/manifest.json",
+  "manifest_entry_sha256": "85436f00e102bb7e3c4c4b721a4881f64b3384ce7f20ee07fc63737a364e8fbf",
+  "previous_manifest_sha256": "7be11f48399179534e8567e5c1d7e92180c504df2d1fdf2acefb2a6670480ddc",
+  "manifest_sha256": "9f1144a39f1e4fe323093fa2ea2cc6fcc16bed275e33aced46b66748e435df86",
+  "project_pack_sha256": "eb32f9a72fa43bccb9bae66ed4561d07f024768c8e395b100b772bac02af2fe4",
+  "imported_at": "2026-12-11T05:41:28+00:00",
+  "import_sha256": "6895e87b71a931a9efaf3a5339a1cd1b818e888fe692b6ac7b206628821fe578"
+}

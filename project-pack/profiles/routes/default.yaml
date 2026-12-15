@@ -1,0 +1,6 @@
+schema_version: 1
+profile_version: 1
+active_mode: standard
+max_step_executions: 3
+publication: handoff_only
+ab_tests: optional_offer

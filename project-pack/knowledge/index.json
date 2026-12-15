@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "artifact_type": "project_knowledge_index",
+  "entries": [
+    {
+      "source_id": "white-about",
+      "title": "white.3set.online — о проекте и контакты",
+      "source_scope": "official",
+      "snapshot_ref": "knowledge/sources/white-about.html",
+      "original_ref": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/about.html",
+      "sha256": "92eed21c1640a4ad0165944c01d07191b3b5b5725461ad47afb7fea217d512c3",
+      "size_bytes": 24385,
+      "format": "html",
+      "tags": [
+        "company-facts",
+        "reference-site",
+        "style-sample"
+      ],
+      "indexed_at": "2026-12-11T05:38:27.444329+00:00"
+    },
+    {
+      "source_id": "white-blog-free-vs-paid",
+      "title": "white.3set.online — бесплатный vs платный VPN",
+      "source_scope": "official",
+      "snapshot_ref": "knowledge/sources/white-blog-free-vs-paid.html",
+      "original_ref": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/blog-free-vs-paid.html",
+      "sha256": "4d498fe0c3619c04fd80b17430f8ca78480a9a43e2937c7cfd2cf149ddf19505",
+      "size_bytes": 72014,
+      "format": "html",
+      "tags": [
+        "blog",
+        "comparison",
+        "reference-site",
+        "style-sample"
+      ],
+      "indexed_at": "2026-12-11T05:38:27.444329+00:00"
+    },
+    {
+      "source_id": "white-blog-skolko-stoit-vpn",
+      "title": "white.3set.online — сколько стоит VPN",
+      "source_scope": "official",
+      "snapshot_ref": "knowledge/sources/white-blog-skolko-stoit-vpn.html",
+      "original_ref": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/blog-skolko-stoit-vpn.html",
+      "sha256": "336131741a2719454559d55c79ba39177368ab443f1759dc6be8b61a188104d6",
+      "size_bytes": 70560,
+      "format": "html",
+      "tags": [
+        "blog",
+        "pricing",
+        "reference-site",
+        "style-sample"
+      ],
+      "indexed_at": "2026-12-11T05:38:27.444329+00:00"
+    },
+    {
+      "source_id": "white-blog-vpn-ne-rabotaet",
+      "title": "white.3set.online — диагностика: VPN не работает",
+      "source_scope": "official",
+      "snapshot_ref": "knowledge/sources/white-blog-vpn-ne-rabotaet.html",
+      "original_ref": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/blog-vpn-ne-rabotaet.html",
+      "sha256": "6b3f54f8bb01673fd0184727b060070c749cc8cf154940a0af8b4d7439bda260",
+      "size_bytes": 67699,
+      "format": "html",
+      "tags": [
+        "blog",
+        "reference-site",
+        "style-sample",
+        "troubleshooting"
+      ],
+      "indexed_at": "2026-12-11T05:38:27.444329+00:00"
+    },
+    {
+      "source_id": "white-editorial-policy",
+      "title": "white.3set.online — редакционная политика",
+      "source_scope": "official",
+      "snapshot_ref": "knowledge/sources/white-editorial-policy.html",
+      "original_ref": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/editorial-policy.html",
+      "sha256": "d61f12936080974df6a5d219a6d3c7fa4d78661fe14348cb526ae441f654c095",
+      "size_bytes": 25509,
+      "format": "html",
+      "tags": [
+        "policy",
+        "reference-site",
+        "style-sample"
+      ],
+      "indexed_at": "2026-12-11T05:38:27.444329+00:00"
+    },
+    {
+      "source_id": "white-home",
+      "title": "white.3set.online — главная (лендинг VPN-сервиса)",
+      "source_scope": "official",
+      "snapshot_ref": "knowledge/sources/white-home.html",
+      "original_ref": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/home.html",
+      "sha256": "38a1dc088bd8d180947d78f2fa3b77eb56070abd4bdeaafe66924bd5233594b1",
+      "size_bytes": 110529,
+      "format": "html",
+      "tags": [
+        "landing",
+        "product-facts",
+        "reference-site",
+        "style-sample"
+      ],
+      "indexed_at": "2026-12-11T05:38:27.444329+00:00"
+    },
+    {
+      "source_id": "white-methodology",
+      "title": "white.3set.online — методология проверки",
+      "source_scope": "official",
+      "snapshot_ref": "knowledge/sources/white-methodology.html",
+      "original_ref": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/methodology.html",
+      "sha256": "086aa503116ae01c79940c1d727b4c824694d08b888bea6fb3d6ab27ffb71f16",
+      "size_bytes": 26264,
+      "format": "html",
+      "tags": [
+        "methodology",
+        "reference-site",
+        "style-sample"
+      ],
+      "indexed_at": "2026-12-11T05:38:27.444329+00:00"
+    },
+    {
+      "source_id": "white-vless-reality",
+      "title": "white.3set.online — VLESS Reality",
+      "source_scope": "official",
+      "snapshot_ref": "knowledge/sources/white-vless-reality.html",
+      "original_ref": "/Users/alekseimikhalkin/Documents/3set-tech/sources/white-3set-online/vless-reality.html",
+      "sha256": "b978cb5d82e63b80e66bae7ed5558917602f86ed3234d7355c727c9c9be71eb0",
+      "size_bytes": 64922,
+      "format": "html",
+      "tags": [
+        "protocol",
+        "reference-site",
+        "style-sample"
+      ],
+      "indexed_at": "2026-12-11T05:38:27.444329+00:00"
+    }
+  ],
+  "index_sha256": "750a9db0bc3583af85b85e11d4cd7b020f9b473240c2cf60e2f2329855f006cd"
+}

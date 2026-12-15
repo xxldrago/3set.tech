@@ -1,0 +1,6 @@
+schema_version: 1
+profile_version: 2
+allowed_authors:
+- 3set
+first_person_policy: requires_author_confirmation
+composite_policy: neutral_or_disclosed_composite

@@ -1,0 +1,47 @@
+schema_version: 1
+profile_version: 2
+status: configured
+discovery:
+  strategy: dual_lane_relevance_first
+  general_web:
+    required: true
+    domain_pinning: forbidden
+  official_or_primary:
+    required: true
+    domain_pinning: direct_relevance_only
+    direct_relation_required: true
+  source_selection_priority:
+  - claim_relevance
+  - evidence_strength
+  - independence
+  - freshness
+  - source_class
+  official_source_default_priority: false
+  platform_vendor_default: false
+project_preferences:
+  preferred_domains: []
+  excluded_domains: []
+  required_domains_by_claim_type: {}
+  max_age_days: null
+  search_languages: []
+  search_regions: []
+  research_policy:
+    evidence_rules: []
+    knowledge_search:
+      query_strategy: semantic_information_need
+      exact_keyword_only: false
+      topical_similarity_only: false
+      information_needs: []
+      gap_policy: preserve_unknown
+public_projection:
+  enabled: false
+  format: none
+  selection_status: explicit_user_choice
+  scope: material_claims_only
+pdf_sources:
+  mode: ask
+  selection_status: default
+evidence:
+  internal_ledger: required
+  fact_checking: required
+  contradiction_check: required

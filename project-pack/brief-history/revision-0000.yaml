@@ -1,0 +1,69 @@
+schema_version: 1
+artifact_type: super_uk_project_brief_history
+archived_revision: 0
+archived_at: '2026-12-11T05:39:03+00:00'
+project:
+  schema_version: 1
+  project_id: 3set-tech
+  name: 3set.tech
+  default_mode: standard
+  primary_language: ru
+  created_at: '2026-12-11T05:37:23+00:00'
+  updated_at: '2026-12-11T05:37:23+00:00'
+  status: needs_context
+  brief_revision: 0
+  canonical_brief_ref: project-pack/PROJECT_BRIEF.md
+  allowed_content_families:
+  - article
+  - commercial
+  - rating
+  auto_publish: false
+business:
+  schema_version: 1
+  profile_version: 1
+  company: {}
+  products_and_services: []
+  audiences: []
+  offers: []
+  proof: []
+  restrictions: []
+  competitors: []
+  conversion_actions: []
+  source_map: []
+  inferences: []
+  unresolved_questions: []
+  editorial_intents: []
+  field_statuses:
+    audiences: empty
+    company: empty
+    competitors: empty
+    conversion_actions: empty
+    editorial_intents: empty
+    inferences: empty
+    offers: empty
+    products_and_services: empty
+    proof: empty
+    restrictions: empty
+    source_map: empty
+    unresolved_questions: empty
+  status: draft
+  brief_revision: 0
+  updated_at: '2026-12-11T05:37:23+00:00'
+authors:
+  schema_version: 1
+  profile_version: 1
+  allowed_authors: []
+  first_person_policy: requires_author_confirmation
+  composite_policy: neutral_or_disclosed_composite
+onboarding:
+  schema_version: 1
+  artifact_type: project_onboarding_state
+  status: in_progress
+  checkpoint_revision: 0
+  facts: []
+  pending_question_groups: []
+  blocking_unknown_ids: []
+  last_completed_batch: null
+  paused_reason: null
+  production_readiness: needs_context
+  state_sha256: 4febc09fd8048ee7dc1d3e8931e74ff9b5d7bf2838a12e5d21d1ae15b743e576

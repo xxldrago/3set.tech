@@ -1,0 +1,31 @@
+schema_version: 1
+profile_version: 2
+status: trained
+palette:
+- '#b7ff45 — основной акцент: кнопки действий, ключевые цифры, активные элементы'
+- '#0e1512 — основной тёмный фон страницы'
+- '#101a05 — фон верхних секций и консольных блоков'
+- '#18231d — фон карточек и вложенных панелей'
+- '#0c4f36 — глубокий зелёный для подложек и границ'
+- '#63d7c8 — вторичный акцент (метрики, статусы)'
+- '#6b7b70 — приглушённый текст и подписи'
+- '#d4ff85 — светлый оттенок акцента для hover/выделения'
+- '#ffd166 — предупреждения'
+- '#ff7a6b — ошибки и критичные статусы'
+typography: {}
+raster: {}
+svg: {}
+charts: {}
+logo_rules: {}
+good_examples: []
+bad_examples: []
+training_sources:
+- source_type: user_feedback
+  source_ref: training/intakes/visuals/learning-intake-431cc5d47593d496840a.json#feedback
+  content_sha256: e7ad334694a84d15451443e70fdae2b85fc15fa61036f469b309b4c4f5a6f94e
+  size_bytes: 245
+  learning_intake_ref: training/intakes/visuals/learning-intake-431cc5d47593d496840a.json
+  learning_intake_sha256: 15cb1df3ec33d2197873b3fb3c8549feae28290db52040deccd1e1b283a0f0f3
+  review_receipt_id: training-review-e56dc784c10a61aba234
+  review_receipt_sha256: c420ff79e929b1231113138bbaa3a0fca51e3ceac3d56182a673000fb473d532
+  reviewed_at: '2026-12-11T05:52:47Z'

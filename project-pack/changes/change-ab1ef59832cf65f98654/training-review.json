@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "artifact_type": "training_review_receipt",
+  "receipt_id": "training-review-b849267aff2c96035328",
+  "training_scope": "research_citations",
+  "producer_id": "seomeat-director-3set-tech",
+  "reviewer_id": "host-subagent:training_review_9e277df0f92455b7bbd0",
+  "independent_review": true,
+  "reviewed_at": "2026-12-11T15:51:29+10:00",
+  "verdict": "pass",
+  "candidate_sha256": "dc935cd5595935b7e2ff382aa0803c41387c67d9d4d29e5411a61861b2f7ed70",
+  "source_sha256s": [
+    "cf816baf07350a123bf8f20a0d69a6638390b569d0ba0c5db9df434abc2cd0d6"
+  ],
+  "profile_sha256": "f96519112298ca664e2c8cab07011b66ef2a412b77369136774f6e5aaab8c0fe",
+  "proposal_sha256": "7df19e896b2e8556f850bf0e7245782722304ba13f535a624529d708dfcfe72a",
+  "blockers": [],
+  "findings": [
+    "github.com is a broad platform: preference may surface non-primary third-party content alongside official protocol repos; relevance gates in the profile still apply.",
+    "Candidate list is not exhaustive: official OpenVPN and Amnezia sources are absent, though the preference list is extensible and non-exhaustiveness is not a correctness failure."
+  ],
+  "receipt_sha256": "5d5388fe8f031b25556b6ec415cfe1ec8f96e81d77d095b3eacf01c0c0520c88"
+}

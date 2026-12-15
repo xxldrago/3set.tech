@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "artifact_type": "training_review_receipt",
+  "receipt_id": "training-review-74e7bdbff7e5c0945c59",
+  "training_scope": "humanization",
+  "producer_id": "seomeat-director-3set-tech",
+  "reviewer_id": "host-subagent:training_review_1d5dfe01ea97a17e7c8d",
+  "independent_review": true,
+  "reviewed_at": "2026-12-11T15:49:56+10:00",
+  "verdict": "pass",
+  "candidate_sha256": "56300cac8a4f97fe7a6b97c3efb2d1b828738a49477d745b1c0a2897f61f54ed",
+  "source_sha256s": [
+    "08e837a0f0c6d2152e8c2fb1d9854e659e7776c317d65471068939557cefdc54"
+  ],
+  "profile_sha256": "49092f326a775ebcfa2537666c025bcac208d15e081ebf1bc20ef048fc36d166",
+  "proposal_sha256": "bc1e0415f698b0e570e0a77bc256767ce5cbe4eb3765fe2c0cf0dee329656323",
+  "blockers": [],
+  "findings": [
+    "Hash check passed for intake, baseline, candidate, proposal, feedback and source bindings. Scope is confined to the humanization profile watchlist derived solely from the intake's own feedback locator; feedback text is 262 UTF-8 bytes as declared. Activation remains gated by independent pass and explicit consent. Behavior preview is an honest subjective style change with facts, semantics and volume declared unchanged. No open blockers."
+  ],
+  "receipt_sha256": "7e39db3881bd87162f7c2af021ffb58963c1e8f4e7f8e14574155e4679345047"
+}

@@ -1,0 +1,7 @@
+{
+  "actor": "user",
+  "decided_at": "2026-12-11T06:00:20Z",
+  "receipt": "chat: user chose Активировать visual profile 2026-12-11",
+  "decision": "approve",
+  "consent_sha256": "02a88ad256a3ec455ae3f15d6e088a59119933983c0a0b7faa5123859c68114b"
+}

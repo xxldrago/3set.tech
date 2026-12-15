@@ -1,0 +1,116 @@
+{
+  "schema_version": 3,
+  "proposal_id": "change-3ff119b18c99e95a2683",
+  "status": "awaiting_consent",
+  "target_file": "profiles/language/default.yaml",
+  "field": "punctuation_usage",
+  "field_class": "configurable",
+  "training_scope": null,
+  "field_policy_rule_id": "configure-language-punctuation-usage-descendants",
+  "field_policy_sha256": "a1d2cd87e934c0740f8dedf7ef1245f26aabefd93ce362f6db9bfd0967330c27",
+  "changed_leaf_fields": [
+    "punctuation_usage.mode",
+    "punctuation_usage.selection_status"
+  ],
+  "target_profile_sha256": "71c6e825e5f8b546a8081644a7771f0acc53ee222c6a378796e0c9de2a6df5a2",
+  "profile_version_before": 1,
+  "profile_version_after": 2,
+  "old_value": {
+    "mode": "strict",
+    "selection_status": "default_recommended"
+  },
+  "new_value": {
+    "mode": "soft",
+    "selection_status": "explicit_user_choice"
+  },
+  "behavior_preview": {
+    "before": "strict",
+    "after": "soft",
+    "effect": "базовые знаки плюс уместные тире, двоеточия и кавычки"
+  },
+  "impact": {
+    "rule_id": "language-profile",
+    "registry_sha256": "f5b9e08a4ee15ad7777659659ef10fb6b2bf8b9d75e0a02a6de10c8cdb555297",
+    "root_steps": [
+      "compile-writer-policy-bundle"
+    ],
+    "invalidated_steps": [
+      "compile-writer-policy-bundle",
+      "build-content-blueprint",
+      "develop-author-layer",
+      "write-content",
+      "plan-content-series",
+      "plan-content-visuals",
+      "edit-content",
+      "verify-semantic-output",
+      "manage-series-reuse",
+      "select-visual-format",
+      "verify-commercial-page",
+      "optimize-semantic-coverage",
+      "final-quality-check",
+      "verify-content-series",
+      "generate-raster-visuals",
+      "create-svg-or-chart",
+      "build-material-report",
+      "verify-content-visuals",
+      "reflect-on-run",
+      "propose-improvement"
+    ],
+    "affected_skills": [
+      "content-writing",
+      "content-author-layer",
+      "content-series-batch",
+      "content-visuals",
+      "content-language-humanization",
+      "content-semantic-analysis",
+      "content-quality-control",
+      "content-reporting-learning"
+    ],
+    "source": "registry_dependency_closure"
+  },
+  "affected_skills": [
+    "content-writing",
+    "content-author-layer",
+    "content-series-batch",
+    "content-visuals",
+    "content-language-humanization",
+    "content-semantic-analysis",
+    "content-quality-control",
+    "content-reporting-learning"
+  ],
+  "invalidated_steps": [
+    "compile-writer-policy-bundle",
+    "build-content-blueprint",
+    "develop-author-layer",
+    "write-content",
+    "plan-content-series",
+    "plan-content-visuals",
+    "edit-content",
+    "verify-semantic-output",
+    "manage-series-reuse",
+    "select-visual-format",
+    "verify-commercial-page",
+    "optimize-semantic-coverage",
+    "final-quality-check",
+    "verify-content-series",
+    "generate-raster-visuals",
+    "create-svg-or-chart",
+    "build-material-report",
+    "verify-content-visuals",
+    "reflect-on-run",
+    "propose-improvement"
+  ],
+  "rerun_options": [
+    "none",
+    "step",
+    "downstream",
+    "full"
+  ],
+  "rollback": {
+    "available": true,
+    "strategy": "new_version_restoring_previous_value"
+  },
+  "optional_ab_recommended": false,
+  "created_at": "2026-12-11T05:41:05+00:00",
+  "proposal_sha256": "e891424d873a4cecd36f3816c5326c2110ab1791e9f3ef029930c25e58f8258b"
+}

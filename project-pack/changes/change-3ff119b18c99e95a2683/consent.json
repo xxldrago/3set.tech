@@ -1,0 +1,7 @@
+{
+  "actor": "user",
+  "decided_at": "2026-12-11T05:41:08Z",
+  "receipt": "chat: explicit answer 2026-12-11 (punctuation_usage)",
+  "decision": "approve",
+  "consent_sha256": "e6b34de20a0bfc5e29ab6c3b317e8fc3746cf50f95e9b37c87d5d1c9c19c9586"
+}
