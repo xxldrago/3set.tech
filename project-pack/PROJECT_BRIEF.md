@@ -2,18 +2,18 @@
 artifact_type: super_uk_project_brief
 schema_version: 1
 project_id: 3set-tech
-brief_revision: 10
+brief_revision: 11
 brief_status: draft
 project_status: needs_context
 onboarding_status: in_progress
 production_readiness: needs_context
-updated_at: 2026-12-11T12:27:32+00:00
+updated_at: 2026-12-17T11:17:46+00:00
 canonical: true
 ---
 
 # Бриф проекта: 3set.tech
 
-Каноническая ревизия: **10**. Статус проекта: **needs_context**. Онбординг: **in_progress**, готовность: **needs_context**.
+Каноническая ревизия: **11**. Статус проекта: **needs_context**. Онбординг: **in_progress**, готовность: **needs_context**.
 
 ## Статус онбординга
 
@@ -107,6 +107,15 @@ _Пока не зафиксировано._
   status: active, scope: {operations: [create, optimize], routes: [bar, bar-optimize]},
   notes: 'Отчёт БАР регистрируется через --source /abs/task-report.xlsx; маршрут bar
     для новой страницы, bar-optimize для дожима с --baseline.'}
+- {id: commercial-pages-converter-prompt, instruction: 'Коммерческие страницы 3set.tech
+    собирать по спеке prompts/COMMERCIAL-PAGE-CONVERTER.md: после SEOMEAT-статьи по
+    отчёту БАР конвертировать её в коммерческий лендинг в дизайн-системе 3set Dark
+    с обязательными блоками и работающим интерактивом. Сохранять все дисклеймеры статьи
+    и не выдумывать метрики.', intent_type: other, execution_policy: adapt_flexibly,
+  evidence_policy: verify_factual_payload_only, blocking_policy: facts_safety_or_impossibility_only,
+  status: active, scope: {operations: [create], routes: [bar]}, notes: 'Спека в репозитории
+    3set.tech: prompts/COMMERCIAL-PAGE-CONVERTER.md. Применять к коммерческим запросам
+    после приёмки статьи.'}
 
 ## Авторы
 
@@ -161,6 +170,8 @@ _Пока не зафиксировано._
   brief_revision: 9, captured_at: '2026-12-11T06:00:21+00:00'}
 - {kind: conversation_checkpoint, source_ref: 'chat: user decision 2026-12-11 (BAR TZ
     is the only SEO source)', brief_revision: 10, captured_at: '2026-12-11T12:27:32+00:00'}
+- {kind: conversation_checkpoint, source_ref: 'user instruction 2026-12-17: commercial
+    pages follow prompts/COMMERCIAL-PAGE-CONVERTER.md', brief_revision: 11, captured_at: '2026-12-17T11:17:46+00:00'}
 
 ## Машиночитаемый снимок
 
@@ -176,9 +187,9 @@ project:
   default_mode: standard
   primary_language: ru
   created_at: '2026-12-11T05:37:23+00:00'
-  updated_at: '2026-12-11T12:27:32+00:00'
+  updated_at: '2026-12-17T11:17:46+00:00'
   status: needs_context
-  brief_revision: 10
+  brief_revision: 11
   canonical_brief_ref: project-pack/PROJECT_BRIEF.md
   allowed_content_families:
   - article
@@ -187,7 +198,7 @@ project:
   auto_publish: false
 business:
   schema_version: 1
-  profile_version: 4
+  profile_version: 5
   company:
     name: 3set
     website: https://3set.tech
@@ -301,6 +312,10 @@ business:
     source_ref: 'chat: user decision 2026-12-11 (BAR TZ is the only SEO source)'
     brief_revision: 10
     captured_at: '2026-12-11T12:27:32+00:00'
+  - kind: conversation_checkpoint
+    source_ref: 'user instruction 2026-12-17: commercial pages follow prompts/COMMERCIAL-PAGE-CONVERTER.md'
+    brief_revision: 11
+    captured_at: '2026-12-17T11:17:46+00:00'
   inferences:
   - 3set.tech будет копией white.3set.online по структуре и содержанию (заявление
     пользователя)
@@ -333,6 +348,23 @@ business:
       - bar-optimize
     notes: Отчёт БАР регистрируется через --source /abs/task-report.xlsx; маршрут
       bar для новой страницы, bar-optimize для дожима с --baseline.
+  - id: commercial-pages-converter-prompt
+    instruction: 'Коммерческие страницы 3set.tech собирать по спеке prompts/COMMERCIAL-PAGE-CONVERTER.md:
+      после SEOMEAT-статьи по отчёту БАР конвертировать её в коммерческий лендинг
+      в дизайн-системе 3set Dark с обязательными блоками и работающим интерактивом.
+      Сохранять все дисклеймеры статьи и не выдумывать метрики.'
+    intent_type: other
+    execution_policy: adapt_flexibly
+    evidence_policy: verify_factual_payload_only
+    blocking_policy: facts_safety_or_impossibility_only
+    status: active
+    scope:
+      operations:
+      - create
+      routes:
+      - bar
+    notes: 'Спека в репозитории 3set.tech: prompts/COMMERCIAL-PAGE-CONVERTER.md. Применять
+      к коммерческим запросам после приёмки статьи.'
   field_statuses:
     audiences: filled
     company: filled
@@ -347,8 +379,8 @@ business:
     source_map: filled
     unresolved_questions: empty
   status: draft
-  brief_revision: 10
-  updated_at: '2026-12-11T12:27:32+00:00'
+  brief_revision: 11
+  updated_at: '2026-12-17T11:17:46+00:00'
 authors:
   schema_version: 1
   profile_version: 2

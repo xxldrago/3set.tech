@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T12:27:32+00:00",
+  "generated_at": "2026-12-17T11:17:46+00:00",
   "state_model": "project-pack",
   "files": [
     {
       "path": "PROJECT_BRIEF.md",
-      "sha256": "d5600842bec798fd753ced91613d59045a5efd3b022f5ba431df1be1a261815c",
-      "size": 19315
+      "sha256": "aee8cd09d47488fe9f694c0e2dbb53e23167a87546163ae8795171c01fd00651",
+      "size": 21773
     },
     {
       "path": "authors.yaml",
@@ -64,14 +64,19 @@
       "size": 8565
     },
     {
+      "path": "brief-history/revision-0010.yaml",
+      "sha256": "ba8cd40db04a17c9b3f434398bd4d15e33f60264f884ecc390c952369248b376",
+      "size": 9785
+    },
+    {
       "path": "brief-index.yaml",
-      "sha256": "f7e1128b3ef340dfdde5426e07999f8538c0fe7fcf40ed0acfaf849f92d2400d",
+      "sha256": "730eded583d3d0d7bc9e2cff9ec67f9b828d14e1092d14bed2ffd22326c0dac9",
       "size": 629
     },
     {
       "path": "business-profile.yaml",
-      "sha256": "14643a108c66f6d0763f37aabb818dd36b4147b31c506d1dcaae0b68a96eab72",
-      "size": 8390
+      "sha256": "40348e4ceb3090d115b477a8ce25068a568b243a8c2c1374cd7c47e163a5dcb6",
+      "size": 9600
     },
     {
       "path": "changes/change-07e5969db400652ddb27/after.yaml",
@@ -340,7 +345,7 @@
     },
     {
       "path": "project.yaml",
-      "sha256": "69fd7c5cc1d799ad76be9b902942a8317b44e06b46b5fc722391a3ecce1a647a",
+      "sha256": "ca2d31581766b2b627b49aa6bb111bb01199e1fca1b487f604dcd73283c0ac6d",
       "size": 350
     },
     {
@@ -350,7 +355,7 @@
     },
     {
       "path": "storage.yaml",
-      "sha256": "c2b051aad7fe196088f1a395c0f578d1e4711d939ec72a623228891f7959a2d6",
+      "sha256": "491c3d7db6331c3b378768a5da4976abc57ad91fb2fd2fdda9071a9fe53cf3b9",
       "size": 409
     },
     {
@@ -409,5 +414,5 @@
       "size": 15431
     }
   ],
-  "pack_sha256": "08e7bd145d43f0b16c302ad7aad8b3a4b9e9e17d1a34de66719b4e710bb52dea"
+  "pack_sha256": "ff48bc5453c6feef7da19e4a475f1f873e4c4dc260ea5689922ce406a49f63a8"
 }
