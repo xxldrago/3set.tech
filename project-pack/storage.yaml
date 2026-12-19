@@ -3,8 +3,8 @@ storage_scope: local_project_root
 canonical_brief_ref: project-pack/PROJECT_BRIEF.md
 shared_source_ref: null
 cross_chat_ready: true
-attested_brief_sha256: aee8cd09d47488fe9f694c0e2dbb53e23167a87546163ae8795171c01fd00651
-attested_at: '2026-12-17T11:17:46+00:00'
+attested_brief_sha256: 2c8ba9908bd5277d9f82b9deb9aaa1122df1e621ae7806d3716bd6367f2d8159
+attested_at: '2026-12-19T07:28:58+00:00'
 attestation_actor: deterministic-runtime
 attestation_receipt: local-project-root
 host_receipt_sha256: null

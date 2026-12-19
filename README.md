@@ -46,6 +46,9 @@ plugins/suk-catalogs/  СУК Каталоги 0.2.4 (отдельный пла�
 
 ## Статус
 
-10 страниц готовы: лендинг, YouTube, диагностика «VPN не работает», iPhone, Android,
-Windows, macOS, Smart TV, роутер и VLESS Reality. Все Run Pack завершены как
-`publication_ready_with_limits`. Следующая страница по очереди — из `NEXT-PAGES.md`.
+11 страниц готовы: лендинг, YouTube, диагностика «VPN не работает», iPhone, Android,
+Windows, macOS, Smart TV, роутер, VLESS Reality и Telegram (статья + коммерческий
+лендинг). Все Run Pack завершены как `publication_ready_with_limits`.
+
+Подробный статус, правило производства (статья → коммерческий лендинг по промпту →
+аудит SEOMEAT) и очередь следующих страниц: `STATUS.md` и `NEXT-PAGES.md`.

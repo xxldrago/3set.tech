@@ -2,7 +2,7 @@ schema_version: 1
 artifact_type: super_uk_project_brief_index
 project_id: 3set-tech
 project_name: 3set.tech
-brief_revision: 11
+brief_revision: 12
 brief_status: draft
 project_status: needs_context
 onboarding_status: in_progress
@@ -10,8 +10,8 @@ onboarding_checkpoint_revision: 0
 production_readiness: needs_context
 onboarding_state_sha256: 4febc09fd8048ee7dc1d3e8931e74ff9b5d7bf2838a12e5d21d1ae15b743e576
 canonical_brief_ref: project-pack/PROJECT_BRIEF.md
-canonical_brief_sha256: aee8cd09d47488fe9f694c0e2dbb53e23167a87546163ae8795171c01fd00651
+canonical_brief_sha256: 2c8ba9908bd5277d9f82b9deb9aaa1122df1e621ae7806d3716bd6367f2d8159
 storage_scope: local_project_root
 shared_source_ref: null
 cross_chat_ready: true
-updated_at: '2026-12-17T11:17:46+00:00'
+updated_at: '2026-12-19T07:28:58+00:00'

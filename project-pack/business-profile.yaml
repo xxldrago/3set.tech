@@ -1,5 +1,5 @@
 schema_version: 1
-profile_version: 5
+profile_version: 6
 company:
   name: 3set
   website: https://3set.tech
@@ -117,6 +117,11 @@ source_map:
   source_ref: 'user instruction 2026-12-17: commercial pages follow prompts/COMMERCIAL-PAGE-CONVERTER.md'
   brief_revision: 11
   captured_at: '2026-12-17T11:17:46+00:00'
+- kind: conversation_checkpoint
+  source_ref: 'user instruction 2026-12-19: commercial pages go through the converter
+    prompt and then a SEOMEAT audit'
+  brief_revision: 12
+  captured_at: '2026-12-19T07:28:58+00:00'
 inferences:
 - 3set.tech будет копией white.3set.online по структуре и содержанию (заявление пользователя)
 - Домен 3set.tech принадлежит тому же сервису 3set, поэтому факты о тарифах, протоколах
@@ -150,9 +155,10 @@ editorial_intents:
     для новой страницы, bar-optimize для дожима с --baseline.
 - id: commercial-pages-converter-prompt
   instruction: 'Коммерческие страницы 3set.tech собирать по спеке prompts/COMMERCIAL-PAGE-CONVERTER.md:
-    после SEOMEAT-статьи по отчёту БАР конвертировать её в коммерческий лендинг в
-    дизайн-системе 3set Dark с обязательными блоками и работающим интерактивом. Сохранять
-    все дисклеймеры статьи и не выдумывать метрики.'
+    после приёмки SEOMEAT-статьи по отчёту БАР конвертировать её в коммерческий лендинг
+    в дизайн-системе 3set Dark с обязательными блоками и работающим интерактивом,
+    затем провести отдельный аудит лендинга в SEOMEAT (маршрут audit-existing) и исправить
+    найденные замечания. Сохранять все дисклеймеры статьи и не выдумывать метрики.'
   intent_type: other
   execution_policy: adapt_flexibly
   evidence_policy: verify_factual_payload_only
@@ -163,8 +169,8 @@ editorial_intents:
     - create
     routes:
     - bar
-  notes: 'Спека в репозитории 3set.tech: prompts/COMMERCIAL-PAGE-CONVERTER.md. Применять
-    к коммерческим запросам после приёмки статьи.'
+  notes: Промпт и порядок шагов описаны в prompts/COMMERCIAL-PAGE-CONVERTER.md и STATUS.md;
+    аудит выполняется по неизменяемому снимку финального HTML.
 field_statuses:
   audiences: filled
   company: filled
@@ -179,5 +185,5 @@ field_statuses:
   source_map: filled
   unresolved_questions: empty
 status: draft
-brief_revision: 11
-updated_at: '2026-12-17T11:17:46+00:00'
+brief_revision: 12
+updated_at: '2026-12-19T07:28:58+00:00'

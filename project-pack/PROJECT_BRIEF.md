@@ -2,18 +2,18 @@
 artifact_type: super_uk_project_brief
 schema_version: 1
 project_id: 3set-tech
-brief_revision: 11
+brief_revision: 12
 brief_status: draft
 project_status: needs_context
 onboarding_status: in_progress
 production_readiness: needs_context
-updated_at: 2026-12-17T11:17:46+00:00
+updated_at: 2026-12-19T07:28:58+00:00
 canonical: true
 ---
 
 # Бриф проекта: 3set.tech
 
-Каноническая ревизия: **11**. Статус проекта: **needs_context**. Онбординг: **in_progress**, готовность: **needs_context**.
+Каноническая ревизия: **12**. Статус проекта: **needs_context**. Онбординг: **in_progress**, готовность: **needs_context**.
 
 ## Статус онбординга
 
@@ -108,14 +108,15 @@ _Пока не зафиксировано._
   notes: 'Отчёт БАР регистрируется через --source /abs/task-report.xlsx; маршрут bar
     для новой страницы, bar-optimize для дожима с --baseline.'}
 - {id: commercial-pages-converter-prompt, instruction: 'Коммерческие страницы 3set.tech
-    собирать по спеке prompts/COMMERCIAL-PAGE-CONVERTER.md: после SEOMEAT-статьи по
-    отчёту БАР конвертировать её в коммерческий лендинг в дизайн-системе 3set Dark
-    с обязательными блоками и работающим интерактивом. Сохранять все дисклеймеры статьи
-    и не выдумывать метрики.', intent_type: other, execution_policy: adapt_flexibly,
+    собирать по спеке prompts/COMMERCIAL-PAGE-CONVERTER.md: после приёмки SEOMEAT-статьи
+    по отчёту БАР конвертировать её в коммерческий лендинг в дизайн-системе 3set Dark
+    с обязательными блоками и работающим интерактивом, затем провести отдельный аудит
+    лендинга в SEOMEAT (маршрут audit-existing) и исправить найденные замечания. Сохранять
+    все дисклеймеры статьи и не выдумывать метрики.', intent_type: other, execution_policy: adapt_flexibly,
   evidence_policy: verify_factual_payload_only, blocking_policy: facts_safety_or_impossibility_only,
-  status: active, scope: {operations: [create], routes: [bar]}, notes: 'Спека в репозитории
-    3set.tech: prompts/COMMERCIAL-PAGE-CONVERTER.md. Применять к коммерческим запросам
-    после приёмки статьи.'}
+  status: active, scope: {operations: [create], routes: [bar]}, notes: Промпт и порядок
+    шагов описаны в prompts/COMMERCIAL-PAGE-CONVERTER.md и STATUS.md; аудит выполняется
+    по неизменяемому снимку финального HTML.}
 
 ## Авторы
 
@@ -172,6 +173,9 @@ _Пока не зафиксировано._
     is the only SEO source)', brief_revision: 10, captured_at: '2026-12-11T12:27:32+00:00'}
 - {kind: conversation_checkpoint, source_ref: 'user instruction 2026-12-17: commercial
     pages follow prompts/COMMERCIAL-PAGE-CONVERTER.md', brief_revision: 11, captured_at: '2026-12-17T11:17:46+00:00'}
+- {kind: conversation_checkpoint, source_ref: 'user instruction 2026-12-19: commercial
+    pages go through the converter prompt and then a SEOMEAT audit', brief_revision: 12,
+  captured_at: '2026-12-19T07:28:58+00:00'}
 
 ## Машиночитаемый снимок
 
@@ -187,9 +191,9 @@ project:
   default_mode: standard
   primary_language: ru
   created_at: '2026-12-11T05:37:23+00:00'
-  updated_at: '2026-12-17T11:17:46+00:00'
+  updated_at: '2026-12-19T07:28:58+00:00'
   status: needs_context
-  brief_revision: 11
+  brief_revision: 12
   canonical_brief_ref: project-pack/PROJECT_BRIEF.md
   allowed_content_families:
   - article
@@ -198,7 +202,7 @@ project:
   auto_publish: false
 business:
   schema_version: 1
-  profile_version: 5
+  profile_version: 6
   company:
     name: 3set
     website: https://3set.tech
@@ -316,6 +320,11 @@ business:
     source_ref: 'user instruction 2026-12-17: commercial pages follow prompts/COMMERCIAL-PAGE-CONVERTER.md'
     brief_revision: 11
     captured_at: '2026-12-17T11:17:46+00:00'
+  - kind: conversation_checkpoint
+    source_ref: 'user instruction 2026-12-19: commercial pages go through the converter
+      prompt and then a SEOMEAT audit'
+    brief_revision: 12
+    captured_at: '2026-12-19T07:28:58+00:00'
   inferences:
   - 3set.tech будет копией white.3set.online по структуре и содержанию (заявление
     пользователя)
@@ -350,9 +359,11 @@ business:
       bar для новой страницы, bar-optimize для дожима с --baseline.
   - id: commercial-pages-converter-prompt
     instruction: 'Коммерческие страницы 3set.tech собирать по спеке prompts/COMMERCIAL-PAGE-CONVERTER.md:
-      после SEOMEAT-статьи по отчёту БАР конвертировать её в коммерческий лендинг
-      в дизайн-системе 3set Dark с обязательными блоками и работающим интерактивом.
-      Сохранять все дисклеймеры статьи и не выдумывать метрики.'
+      после приёмки SEOMEAT-статьи по отчёту БАР конвертировать её в коммерческий
+      лендинг в дизайн-системе 3set Dark с обязательными блоками и работающим интерактивом,
+      затем провести отдельный аудит лендинга в SEOMEAT (маршрут audit-existing) и
+      исправить найденные замечания. Сохранять все дисклеймеры статьи и не выдумывать
+      метрики.'
     intent_type: other
     execution_policy: adapt_flexibly
     evidence_policy: verify_factual_payload_only
@@ -363,8 +374,8 @@ business:
       - create
       routes:
       - bar
-    notes: 'Спека в репозитории 3set.tech: prompts/COMMERCIAL-PAGE-CONVERTER.md. Применять
-      к коммерческим запросам после приёмки статьи.'
+    notes: Промпт и порядок шагов описаны в prompts/COMMERCIAL-PAGE-CONVERTER.md и
+      STATUS.md; аудит выполняется по неизменяемому снимку финального HTML.
   field_statuses:
     audiences: filled
     company: filled
@@ -379,8 +390,8 @@ business:
     source_map: filled
     unresolved_questions: empty
   status: draft
-  brief_revision: 11
-  updated_at: '2026-12-17T11:17:46+00:00'
+  brief_revision: 12
+  updated_at: '2026-12-19T07:28:58+00:00'
 authors:
   schema_version: 1
   profile_version: 2
