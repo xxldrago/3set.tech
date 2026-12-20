@@ -709,7 +709,7 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 46px 0 34
         <span class="pill">2 устройства</span>
         <h3>Старт</h3>
         <p class="sub">Телефон и ноутбук или планшет и телевизор</p>
-        <div class="price-line"><b class="num" data-price-month="400" data-price-quarter="332">400</b><span>₽/мес</span></div>
+        <div class="price-line"><b class="num" data-price-month="400" data-price-quarter="333" data-quarter-total="1000">400</b><span>₽/мес</span></div>
         <p class="price-calc" data-calc>Цена за месяц</p>
         <div class="device-bars" aria-hidden="true"><div class="device-bar"><span>2</span><div class="track"><div class="fill" data-width="20"></div></div><span>устройства</span></div></div>
         <ul class="price-features">
@@ -724,7 +724,7 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 46px 0 34
         <span class="pill ok"><i></i>Выбор 78% пользователей</span>
         <h3>Оптимум</h3>
         <p class="sub">Телефон + ноутбук + планшет</p>
-        <div class="price-line"><b class="num" data-price-month="600" data-price-quarter="498">600</b><span>₽/мес</span></div>
+        <div class="price-line"><b class="num" data-price-month="600" data-price-quarter="500" data-quarter-total="1500">600</b><span>₽/мес</span></div>
         <p class="price-calc" data-calc>Цена за месяц</p>
         <div class="device-bars" aria-hidden="true"><div class="device-bar"><span>3</span><div class="track"><div class="fill" data-width="30"></div></div><span>устройства</span></div></div>
         <ul class="price-features">
@@ -740,7 +740,7 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 46px 0 34
         <span class="pill info">10 устройств + роутер</span>
         <h3>Максимум</h3>
         <p class="sub">Вся семья и домашняя сеть</p>
-        <div class="price-line"><b class="num" data-price-month="2000" data-price-quarter="1660">2 000</b><span>₽/мес</span></div>
+        <div class="price-line"><b class="num" data-price-month="2000" data-price-quarter="1667" data-quarter-total="5000">2 000</b><span>₽/мес</span></div>
         <p class="price-calc" data-calc>Цена за месяц</p>
         <div class="device-bars" aria-hidden="true"><div class="device-bar"><span>10</span><div class="track"><div class="fill" data-width="100"></div></div><span>устройств</span></div></div>
         <ul class="price-features">
@@ -1147,8 +1147,11 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 46px 0 34
       price.textContent = value.toLocaleString("ru-RU");
     });
     document.querySelectorAll("[data-calc]").forEach(function (calc) {
-      calc.textContent = period === "quarter"
-        ? "≈ расчёт: цена месяца − 17%, оплата за 3 месяца"
+      var card = calc.closest(".price-card");
+      var priceEl = card ? card.querySelector("[data-price-month]") : null;
+      var total = priceEl ? priceEl.getAttribute("data-quarter-total") : null;
+      calc.textContent = period === "quarter" && total
+        ? "Итого " + parseInt(total, 10).toLocaleString("ru-RU") + " ₽ за 3 месяца"
         : "Цена за месяц";
     });
   }
