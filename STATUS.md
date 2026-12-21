@@ -13,7 +13,7 @@
 | 5 | впн на андроид | `pages/3set-tech-android-article.html` + коммерческий лендинг `pages/3set-tech-android-landing.html` | `materials/05-vpn-na-android/` |
 | 6 | впн на виндовс | `pages/3set-tech-windows-article.html` + коммерческий лендинг `pages/3set-tech-windows-landing.html` | `materials/06-vpn-na-windows/` |
 | 7 | впн на мак | `pages/3set-tech-macos-article.html` + коммерческий лендинг `pages/3set-tech-macos-landing.html` | `materials/07-vpn-na-macos/` |
-| 8 | впн на телевизор | `pages/3set-tech-smart-tv-article.html` | `materials/08-vpn-na-smart-tv/` |
+| 8 | впн на телевизор | `pages/3set-tech-smart-tv-article.html` + коммерческий лендинг `pages/3set-tech-smart-tv-landing.html` | `materials/08-vpn-na-smart-tv/` |
 | 9 | впн на роутер | `pages/3set-tech-router-article.html` | `materials/09-vpn-na-router/` |
 | 10 | vless reality | `pages/3set-tech-vless-reality-article.html` | `materials/10-vless-reality/` |
 | 11 | впн для телеграмма | `pages/3set-tech-telegram-article.html` + коммерческий лендинг `pages/3set-tech-telegram-landing.html` | `materials/11-vpn-dlya-telegram/` |
@@ -23,11 +23,10 @@
 ### Пересборка внедрённых страниц в коммерческие лендинги
 
 Идёт пакетная пересборка уже внедрённых страниц по правилу выше. Готовы:
-Telegram, YouTube, «VPN не работает», iPhone, Android, Windows и macOS;
+Telegram, YouTube, «VPN не работает», iPhone, Android, Windows, macOS и Smart TV;
 у каждого лендинга проведён отдельный SEOMEAT-аудит и проверка BAR. Каждый аудит
 закрыт как `requested_deliverable_ready_with_limits`: находки исправлены после
-неизменяемого снимка baseline. Осталось пересобрать: Smart TV, роутер и
-VLESS Reality.
+неизменяемого снимка baseline. Осталось пересобрать: роутер и VLESS Reality.
 
 Актуальные цены для всех лендингов: 400/600/2 000 ₽/мес; при оплате на 3 месяца
 1 000/1 500/5 000 ₽ (по white.3set.online).
