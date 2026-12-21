@@ -9,7 +9,7 @@
 | 1 | купить впн | `pages/3set-tech-landing.html` | `materials/01-landing/` |
 | 2 | впн для ютуба | `pages/3set-tech-youtube-article.html` + коммерческий лендинг `pages/3set-tech-youtube-landing.html` | `materials/02-vpn-dlya-youtube/` |
 | 3 | впн не работает | `pages/3set-tech-vpn-not-working-article.html` + коммерческий лендинг `pages/3set-tech-vpn-not-working-landing.html` | `materials/03-vpn-ne-rabotaet/` |
-| 4 | впн на айфон | `pages/3set-tech-iphone-article.html` | `materials/04-vpn-na-iphone/` |
+| 4 | впн на айфон | `pages/3set-tech-iphone-article.html` + коммерческий лендинг `pages/3set-tech-iphone-landing.html` | `materials/04-vpn-na-iphone/` |
 | 5 | впн на андроид | `pages/3set-tech-android-article.html` | `materials/05-vpn-na-android/` |
 | 6 | впн на виндовс | `pages/3set-tech-windows-article.html` | `materials/06-vpn-na-windows/` |
 | 7 | впн на мак | `pages/3set-tech-macos-article.html` | `materials/07-vpn-na-macos/` |
@@ -23,10 +23,10 @@
 ### Пересборка внедрённых страниц в коммерческие лендинги
 
 Идёт пакетная пересборка уже внедрённых страниц по правилу выше. Готовы:
-Telegram, YouTube и «VPN не работает»; у каждого лендинга проведён отдельный
-SEOMEAT-аудит и проверка BAR. Каждый аудит закрыт как
+Telegram, YouTube, «VPN не работает» и iPhone; у каждого лендинга проведён
+отдельный SEOMEAT-аудит и проверка BAR. Каждый аудит закрыт как
 `requested_deliverable_ready_with_limits`: находки исправлены после неизменяемого
-снимка baseline. Осталось пересобрать: iPhone, Android, Windows, macOS, Smart TV,
+снимка baseline. Осталось пересобрать: Android, Windows, macOS, Smart TV,
 роутер и VLESS Reality.
 
 Актуальные цены для всех лендингов: 400/600/2 000 ₽/мес; при оплате на 3 месяца
