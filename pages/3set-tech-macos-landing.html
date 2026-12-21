@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN на macOS — настройка и диагностика | 3set.tech</title>
+<meta name="description" content="VPN на Mac не подключается или пишет «подключено» без интернета? → Клиенты INCY, Happ и V2rayU, профиль в настройках, диагностика: 41 сервер, 14 стран, 7 дней возврата.">
+<meta property="og:title" content="VPN на macOS — настройка и диагностика | 3set.tech">
+<meta property="og:description" content="41 сервер, 14 стран, 99.98% аптайм, VLESS Reality. Подключение за 2 минуты, 7 дней гарантии возврата.">
+<link rel="canonical" href="https://3set.tech/blog/vpn-na-mac">
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono/index.css');
+
+:root{
+  --bg:#0e1512; --bg-2:#0b110e; --panel:#131c17; --panel-2:#18231d; --panel-3:#1e2b23;
+  --line:rgba(233,255,214,.09); --line-2:rgba(233,255,214,.16);
+  --fg:#eef5ea; --muted:#9daba1; --dim:#6b7b70;
+  --lime:#b7ff45; --lime-2:#d4ff85; --green:#8fdc2c; --deep:#0c4f36;
+  --cyan:#63d7c8; --amber:#ffd166; --red:#ff7a6b; --cream:#e4dfd1;
+  --r-lg:20px; --r-md:15px; --r-sm:11px;
+  --shadow:0 24px 60px -34px rgba(0,0,0,.95);
+  --glow:0 10px 30px -14px rgba(183,255,69,.55);
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Manrope Variable',sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Unbounded Variable',sans-serif;letter-spacing:-.02em;line-height:1.16;margin:0}
+p{margin:0}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:var(--lime)}
+button{font-family:inherit}
+::selection{background:rgba(183,255,69,.28);color:#fff}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+.mono,code,.num{font-family:'JetBrains Mono Variable',monospace;font-variant-numeric:tabular-nums}
+.micro{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:800}
+.muted{color:var(--muted)}
+.container{width:min(1240px,100% - 44px);margin-inline:auto;position:relative;z-index:2}
+
+/* ---------- background ---------- */
+.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-fx .grid{position:absolute;inset:-2px;
+  background-image:linear-gradient(rgba(183,255,69,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(183,255,69,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(120% 80% at 30% 0%,#000 12%,transparent 74%);
+  -webkit-mask-image:radial-gradient(120% 80% at 30% 0%,#000 12%,transparent 74%)}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.42}
+.blob.b1{width:540px;height:540px;top:-220px;left:-160px;background:radial-gradient(circle,rgba(140,220,44,.34),transparent 65%);animation:float 28s infinite}
+.blob.b2{width:600px;height:600px;bottom:-260px;right:-220px;background:radial-gradient(circle,rgba(12,79,54,.6),transparent 65%);animation:float 34s infinite reverse}
+.blob.b3{width:420px;height:420px;top:38%;left:52%;background:radial-gradient(circle,rgba(99,215,200,.14),transparent 65%);animation:float 38s infinite}
+@keyframes float{50%{transform:translate3d(44px,48px,0) scale(1.12)}}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line);background:rgba(11,17,14,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.topbar-inner{display:flex;align-items:center;gap:22px;height:70px;width:min(1240px,100% - 44px);margin-inline:auto}
+.brand{display:inline-flex;align-items:center;gap:2px;font-family:'Unbounded Variable',sans-serif;font-weight:800;font-size:19px;color:var(--fg);letter-spacing:-.03em;flex:none}
+.brand:hover{color:var(--fg)}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:10px;background:linear-gradient(135deg,var(--lime-2),var(--green));color:#101a05;font-size:17px;box-shadow:var(--glow)}
+.brand-suffix{color:var(--dim);font-weight:500}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav a{padding:8px 12px;border-radius:9px;color:var(--muted);font-size:13px;font-weight:700;transition:.2s var(--ease)}
+.nav a:hover,.nav a.active{color:var(--fg);background:rgba(255,255,255,.04)}
+.topbar-actions{display:flex;align-items:center;gap:10px;flex:none}
+.progress-track{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime),var(--cyan))}
+
+/* ---------- buttons / pills ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:0 20px;height:46px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:all .2s var(--ease);border:1px solid transparent;background:none;color:var(--fg)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{background:linear-gradient(135deg,var(--lime-2),var(--green));color:#101a05;box-shadow:var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -14px rgba(183,255,69,.75);color:#101a05}
+.btn-ghost{border-color:var(--line-2);background:rgba(255,255,255,.02);color:var(--fg)}
+.btn-ghost:hover{border-color:rgba(183,255,69,.45);background:rgba(183,255,69,.09);color:var(--fg)}
+.btn-dark{background:var(--panel-2);border-color:var(--line-2)}
+.btn-dark:hover{border-color:rgba(183,255,69,.35)}
+.btn-sm{height:37px;padding:0 14px;font-size:12px;border-radius:10px}
+.btn-lg{height:54px;padding:0 26px;font-size:15px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none}
+
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--muted)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor;display:block;flex:none}
+.pill.ok{color:var(--lime);background:rgba(183,255,69,.11);border-color:rgba(183,255,69,.28)}
+.pill.warn{color:var(--amber);background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.28)}
+.pill.info{color:var(--cyan);background:rgba(99,215,200,.1);border-color:rgba(99,215,200,.28)}
+.pill.bad{color:var(--red);background:rgba(255,122,107,.1);border-color:rgba(255,122,107,.3)}
+.pill.live i{animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(183,255,69,.6)}70%{box-shadow:0 0 0 8px rgba(183,255,69,0)}100%{box-shadow:0 0 0 0 rgba(183,255,69,0)}}
+
+.card{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0) 46%),var(--panel);
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(440px 170px at 88% -12%,rgba(183,255,69,.1),transparent 70%)}
+.card-hover{transition:transform .3s var(--ease),border-color .3s}
+.card-hover:hover{transform:translateY(-5px);border-color:rgba(183,255,69,.34)}
+
+section{padding:clamp(64px,8vw,104px) 0}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--green)}
+.section-head{max-width:760px;margin-bottom:38px}
+.section-head h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:12px}
+.section-head p{color:var(--muted);font-size:15.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(54px,7vw,96px) 0 clamp(40px,5vw,64px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,56px);letter-spacing:-.03em;margin:14px 0 18px;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero-sub{color:var(--muted);font-size:16.5px;max-width:56ch;margin-bottom:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.hero-metrics{display:flex;flex-wrap:wrap;gap:28px;border-top:1px solid var(--line);padding-top:22px}
+.metric b{display:block;font-family:'Unbounded Variable',sans-serif;font-size:26px;color:var(--fg);letter-spacing:-.02em}
+.metric span{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+
+/* demo widget */
+.demo{position:relative}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.demo-phone{background:linear-gradient(170deg,var(--panel-2),var(--panel));border:1px solid var(--line-2);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
+.demo-screen{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:250px;display:flex;flex-direction:column;gap:10px}
+.demo-top{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.demo-avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--deep));display:grid;place-items:center;font-size:11px;font-weight:800;color:#08221d}
+.demo-name{font-weight:800;font-size:12.5px}
+.demo-status{margin-left:auto;font-size:10.5px;color:var(--dim);font-family:'JetBrains Mono Variable',monospace}
+.msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.45;position:relative;transition:.3s var(--ease)}
+.msg.out{align-self:flex-end;background:rgba(99,215,200,.14);border:1px solid rgba(99,215,200,.25);border-bottom-right-radius:4px}
+.msg.in{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .tick{font-family:'JetBrains Mono Variable',monospace;font-size:10px;color:var(--dim);margin-left:6px}
+.msg.pending{opacity:.45;filter:grayscale(.5)}
+.msg.pending .tick{color:var(--amber)}
+.msg.sent .tick{color:var(--lime)}
+.demo-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.demo-switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;color:var(--fg);font-weight:800;font-size:12.5px}
+.switch{width:46px;height:26px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel-3);position:relative;transition:.25s var(--ease);flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:.25s var(--ease)}
+.demo-switch[aria-checked="true"] .switch{background:rgba(183,255,69,.18);border-color:rgba(183,255,69,.45)}
+.demo-switch[aria-checked="true"] .switch::after{left:22px;background:var(--lime)}
+.demo-metric{font-family:'JetBrains Mono Variable',monospace;font-size:11px;color:var(--dim);text-align:right}
+.demo-metric b{color:var(--cyan);font-weight:600}
+.demo-note{margin-top:10px;font-size:10.5px;color:var(--dim);text-align:center}
+
+/* ---------- ticker ---------- */
+.ticker{border-block:1px solid var(--line);background:rgba(11,17,14,.5);overflow:hidden;padding:14px 0}
+.ticker-track{display:flex;gap:38px;width:max-content;animation:ticker 30s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono Variable',monospace;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ticker-item i{width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* ---------- pain ---------- */
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain-card{padding:26px}
+.pain-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,122,107,.1);border:1px solid rgba(255,122,107,.25);color:var(--red);margin-bottom:16px}
+.pain-icon svg{width:20px;height:20px}
+.pain-card h3{font-size:17px;margin-bottom:8px}
+.pain-card p{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.pain-fix{display:flex;gap:9px;padding-top:14px;border-top:1px dashed var(--line-2);font-size:12.5px;color:var(--lime-2)}
+.pain-fix svg{width:15px;height:15px;flex:none;margin-top:2px}
+
+/* ---------- mechanism ---------- */
+.mech-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:center}
+.mech-svg{width:100%;height:auto;display:block}
+.mech-legend{display:grid;gap:12px}
+.legend-item{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.legend-dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
+.mech-note{font-size:11.5px;color:var(--dim);margin-top:6px}
+.flow-line{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.node-pulse{animation:nodePulse 3s ease-in-out infinite}
+@keyframes nodePulse{50%{opacity:.55}}
+
+/* ---------- calculator ---------- */
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:stretch}
+.calc-controls{display:grid;gap:22px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:800;margin-bottom:10px}
+.field label b{font-family:'JetBrains Mono Variable',monospace;color:var(--lime)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--lime));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--lime-2);border:3px solid #101a05;box-shadow:var(--glow);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--lime-2);border:3px solid #101a05;cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:11px;overflow:hidden}
+.seg button{padding:9px 16px;font-size:12.5px;font-weight:800;background:none;border:0;color:var(--muted);cursor:pointer;transition:.2s}
+.seg button[aria-pressed="true"]{background:rgba(183,255,69,.14);color:var(--lime)}
+.calc-result{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.gauge-wrap{display:flex;align-items:center;gap:22px}
+.gauge{width:132px;height:132px;flex:none}
+.gauge circle{fill:none;stroke-width:10}
+.gauge .track{stroke:rgba(233,255,214,.08)}
+.gauge .value{stroke:url(#gaugeGrad);stroke-linecap:round;transition:stroke-dashoffset .5s var(--ease)}
+.gauge-label{font-family:'Unbounded Variable',sans-serif;font-size:22px;letter-spacing:-.02em}
+.calc-reco .micro{display:block;margin-bottom:6px}
+.calc-reco strong{font-size:18px;font-family:'Unbounded Variable',sans-serif;display:block;margin-bottom:4px}
+.calc-reco span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- pricing ---------- */
+.period-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.period-toggle{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:4px;gap:4px;background:rgba(0,0,0,.2)}
+.period-toggle button{border:0;background:none;color:var(--muted);padding:9px 18px;border-radius:999px;font-weight:800;font-size:12.5px;cursor:pointer;transition:.2s var(--ease)}
+.period-toggle button[aria-pressed="true"]{background:rgba(183,255,69,.16);color:var(--lime)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price-card{display:flex;flex-direction:column;gap:14px;transition:transform .3s var(--ease),border-color .3s;cursor:pointer}
+.price-card:hover{transform:translateY(-5px);border-color:rgba(183,255,69,.34)}
+.price-card.popular{border-color:rgba(183,255,69,.5);box-shadow:0 0 0 1px rgba(183,255,69,.25),var(--shadow)}
+.price-card.selected{border-color:var(--lime);box-shadow:0 0 0 2px rgba(183,255,69,.45),var(--shadow)}
+.price-card h3{font-size:19px}
+.price-badge{position:absolute;top:18px;right:18px}
+.price-value{font-family:'Unbounded Variable',sans-serif;font-size:38px;letter-spacing:-.03em;line-height:1}
+.price-value .cur{font-size:16px;color:var(--muted)}
+.price-old{font-size:13px;color:var(--dim);text-decoration:line-through;min-height:18px}
+.price-total{font-family:'JetBrains Mono Variable',monospace;font-size:11.5px;color:var(--dim)}
+.price-feats{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13px;color:var(--muted);flex:1}
+.price-feats li{display:flex;gap:8px;align-items:flex-start}
+.price-feats svg{width:15px;height:15px;color:var(--lime);flex:none;margin-top:2px}
+.price-guarantee{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:12.5px;color:var(--muted)}
+.price-guarantee svg{width:16px;height:16px;color:var(--lime);flex:none}
+
+/* ---------- catalog ---------- */
+.cat-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+.chip[aria-pressed="true"]{background:rgba(183,255,69,.14);border-color:rgba(183,255,69,.4);color:var(--lime)}
+select{background:var(--panel-2);border:1px solid var(--line-2);color:var(--fg);border-radius:10px;padding:9px 12px;font-size:12.5px;font-family:'Manrope Variable',sans-serif;cursor:pointer}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.server-card{text-align:left;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;color:var(--fg);cursor:pointer;transition:.2s var(--ease);position:relative}
+.server-card:hover{border-color:rgba(183,255,69,.35)}
+.server-card[aria-pressed="true"]{border-color:var(--lime);background:rgba(183,255,69,.07)}
+.server-card .city{font-weight:800;font-size:13.5px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.server-card .city svg{width:13px;height:13px;color:var(--lime);flex:none}
+.server-card .meta{display:flex;justify-content:space-between;font-family:'JetBrains Mono Variable',monospace;font-size:10.5px;color:var(--dim);margin-top:8px}
+.server-card .bar{height:4px;border-radius:999px;background:rgba(233,255,214,.08);margin-top:8px;overflow:hidden}
+.server-card .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--lime));transition:width .6s var(--ease)}
+.server-card .ping{color:var(--cyan)}
+.cat-note{margin-top:14px;font-size:11px;color:var(--dim)}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:var(--muted);border-radius:10px;padding:10px 16px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.2s}
+.tab svg{width:14px;height:14px}
+.tab[aria-selected="true"]{background:rgba(183,255,69,.14);border-color:rgba(183,255,69,.4);color:var(--lime)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .3s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.step b{display:block;font-family:'JetBrains Mono Variable',monospace;font-size:10.5px;color:var(--lime);letter-spacing:.14em;margin-bottom:8px}
+.step h4{font-size:14.5px;margin-bottom:6px}
+.step p{font-size:12.5px;color:var(--muted)}
+.setup-cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ---------- comparison ---------- */
+.cmp-wrap{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--panel)}
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+table.cmp th{text-align:left;padding:14px 16px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);background:rgba(0,0,0,.3)}
+table.cmp th.best,table.cmp td.best{background:rgba(183,255,69,.07);color:var(--fg)}
+table.cmp th.best{color:var(--lime)}
+table.cmp td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+table.cmp td:first-child{color:var(--fg);font-weight:700}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td.best{font-weight:700}
+.mark{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
+.mark svg{width:14px;height:14px}
+.mark.yes{color:var(--lime)}
+.mark.no{color:var(--red)}
+.mark.neutral{color:var(--dim)}
+
+/* ---------- reviews ---------- */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{padding:22px;display:flex;flex-direction:column;gap:12px}
+.review-head{display:flex;align-items:center;gap:12px}
+.review-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#101a05;background:linear-gradient(135deg,var(--lime-2),var(--green));flex:none}
+.review-name{font-weight:800;font-size:13.5px}
+.review-device{font-size:11px;color:var(--dim)}
+.stars{display:flex;gap:3px;color:var(--lime);margin-left:auto}
+.stars svg{width:13px;height:13px}
+.review p{font-size:13px;color:var(--muted)}
+.review .pill{align-self:flex-start}
+
+/* ---------- quiz ---------- */
+.quiz{max-width:760px}
+.quiz-progress{height:6px;border-radius:999px;background:rgba(233,255,214,.08);overflow:hidden;margin-bottom:22px}
+.quiz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));transition:width .35s var(--ease)}
+.quiz-q{display:none}
+.quiz-q.active{display:block;animation:fadeIn .3s var(--ease)}
+.quiz-q h3{font-size:18px;margin-bottom:14px}
+.quiz-opts{display:grid;gap:10px}
+.quiz-opt{text-align:left;border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:var(--fg);border-radius:12px;padding:14px 16px;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.2s}
+.quiz-opt:hover{border-color:rgba(183,255,69,.4)}
+.quiz-opt[aria-pressed="true"]{border-color:var(--lime);background:rgba(183,255,69,.09)}
+.quiz-opt .num-badge{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-family:'JetBrains Mono Variable',monospace;font-size:10.5px;color:var(--lime);background:rgba(183,255,69,.1);border:1px solid rgba(183,255,69,.25);flex:none}
+.quiz-nav{display:flex;gap:10px;margin-top:16px}
+.quiz-result{display:none;border:1px solid rgba(183,255,69,.3);background:rgba(183,255,69,.05);border-radius:var(--r-md);padding:22px;margin-top:18px}
+.quiz-result.show{display:block;animation:fadeIn .3s var(--ease)}
+.quiz-result h3{font-size:19px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.quiz-result h3 svg{width:20px;height:20px;color:var(--lime);flex:none}
+.quiz-result p{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.quiz-reset{border:0;background:none;color:var(--dim);font-size:12px;cursor:pointer;margin-top:10px;text-decoration:underline}
+.quiz-reset:hover{color:var(--fg)}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:10px;max-width:820px}
+.faq-item{border:1px solid var(--line);border-radius:var(--r-md);background:rgba(19,28,23,.7);overflow:hidden;transition:border-color .25s}
+.faq-item[open]{border-color:rgba(183,255,69,.3)}
+.faq-item summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:14px;color:var(--fg)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .plus{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:.25s var(--ease);color:var(--muted)}
+.faq-item summary .plus svg{width:12px;height:12px;transition:.25s var(--ease)}
+.faq-item[open] summary .plus{background:rgba(183,255,69,.12);border-color:rgba(183,255,69,.4);color:var(--lime)}
+.faq-item[open] summary .plus svg{transform:rotate(45deg)}
+.faq-body{padding:0 18px 16px;color:var(--muted);font-size:13.5px;max-width:70ch}
+
+/* ---------- final cta ---------- */
+.final-cta{padding:0 0 clamp(64px,8vw,104px)}
+.final-card{padding:clamp(28px,4vw,48px);text-align:center;background:
+  radial-gradient(600px 260px at 50% -20%,rgba(183,255,69,.18),transparent 70%),
+  linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0) 46%),var(--panel)}
+.final-card h2{font-size:clamp(26px,3.6vw,42px);margin:12px auto 14px;max-width:18ch}
+.final-card p{color:var(--muted);max-width:60ch;margin:0 auto 22px}
+.final-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.countdown{display:inline-flex;gap:10px;align-items:center;font-family:'JetBrains Mono Variable',monospace;font-size:12.5px;color:var(--muted)}
+.countdown b{display:inline-grid;place-items:center;min-width:44px;padding:6px 8px;border-radius:9px;background:rgba(0,0,0,.3);border:1px solid var(--line-2);color:var(--lime);font-size:15px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:52px 0 34px;background:rgba(11,17,14,.5);position:relative;z-index:1}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;margin-bottom:34px}
+.footer-brand p{color:var(--dim);font-size:12.5px;max-width:34ch;margin-top:12px}
+.footer-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:14px;font-family:'Manrope Variable',sans-serif;font-weight:800}
+.footer-col a{display:block;color:var(--muted);font-size:13px;padding:5px 0}
+.footer-col a:hover{color:var(--lime)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--dim);font-size:11.5px}
+.footer-disclaimer{color:var(--dim);font-size:11.5px;max-width:72ch;margin-bottom:18px}
+
+/* ---------- buy bar ---------- */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;align-items:center;gap:12px;padding:12px 16px;background:rgba(11,17,14,.97);border-top:1px solid var(--line-2);backdrop-filter:blur(14px)}
+.buybar.show{display:flex;animation:slideUp .3s var(--ease)}
+@keyframes slideUp{from{transform:translateY(100%)}}
+.buybar .price{font-family:'Unbounded Variable',sans-serif;font-size:17px}
+.buybar .btn{flex:1}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(5,8,6,.72);backdrop-filter:blur(6px)}
+.modal-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:26px;animation:modalIn .3s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.modal-head h3{font-size:19px}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:Var(--fg);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{border-color:rgba(183,255,69,.4)}
+.icon-btn svg{width:16px;height:16px}
+.stepper{display:flex;gap:8px;margin-bottom:20px}
+.stepper span{flex:1;height:4px;border-radius:999px;background:rgba(233,255,214,.1)}
+.stepper span.done{background:var(--lime)}
+.modal-step{display:none}
+.modal-step.active{display:block;animation:fadeIn .25s var(--ease)}
+.mini-tariffs{display:grid;gap:8px;margin-bottom:16px}
+.mini-tariff{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line-2);border-radius:12px;background:rgba(255,255,255,.02);padding:12px 14px;cursor:pointer;color:var(--fg);font-size:13px;text-align:left}
+.mini-tariff[aria-pressed="true"]{border-color:var(--lime);background:rgba(183,255,69,.08)}
+.mini-tariff b{font-family:'Unbounded Variable',sans-serif;font-size:14px}
+.mini-tariff small{color:var(--dim);display:block;margin-top:2px}
+.checkout-summary{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--muted);display:grid;gap:6px;margin-bottom:16px}
+.checkout-summary div{display:flex;justify-content:space-between;gap:10px}
+.checkout-summary b{color:var(--fg)}
+.field-input{width:100%;background:var(--bg-2);border:1px solid var(--line-2);color:var(--fg);border-radius:11px;padding:12px 14px;font-size:13.5px;font-family:'Manrope Variable',sans-serif;margin-bottom:12px}
+.field-input:focus{outline:none;border-color:rgba(183,255,69,.5)}
+.field-input.error{border-color:var(--red)}
+.field-label{font-size:11.5px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;display:block}
+.promo-row{display:flex;gap:8px;margin-bottom:12px}
+.promo-row .field-input{margin:0}
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pay-method{border:1px solid var(--line-2);background:rgba(255,255,255,.02);border-radius:11px;padding:12px 6px;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;display:grid;justify-items:center;gap:5px}
+.pay-method svg{width:17px;height:17px}
+.pay-method[aria-pressed="true"]{border-color:var(--lime);color:var(--lime);background:rgba(183,255,69,.08)}
+.modal-total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0;padding-top:14px;border-top:1px dashed var(--line-2)}
+.modal-total b{font-family:'Unbounded Variable',sans-serif;font-size:24px}
+.modal-note{font-size:10.5px;color:var(--dim);text-align:center;margin-top:10px}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(16,26,5,.3);border-top-color:#101a05;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-key{font-family:'JetBrains Mono Variable',monospace;font-size:12px;word-break:break-all;background:var(--bg-2);border:1px dashed rgba(183,255,69,.4);border-radius:11px;padding:12px;color:var(--lime-2);margin:12px 0}
+.success-actions{display:grid;gap:8px}
+
+/* ---------- toasts ---------- */
+.toasts{position:fixed;right:18px;bottom:18px;z-index:100;display:grid;gap:10px;width:min(360px,calc(100vw - 36px))}
+.toast{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:13px;border:1px solid rgba(183,255,69,.28);background:rgba(19,28,23,.97);box-shadow:var(--shadow);font-size:12.5px;color:var(--fg);animation:toastIn .3s var(--ease)}
+.toast svg{width:15px;height:15px;color:var(--lime);flex:none;margin-top:2px}
+.toast.warn{border-color:rgba(255,209,102,.4)}
+.toast.warn svg{color:var(--amber)}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}}
+
+/* ---------- cw-box ---------- */
+.cw-box{border:2px dashed rgba(255,209,102,.55);background:rgba(255,209,102,.06);
+  border-radius:15px;padding:18px 20px;font-family:'JetBrains Mono Variable',monospace;
+  font-size:12.5px;color:#ffd98a;position:relative;margin:18px 0}
+.cw-box ul{margin:8px 0 0;padding-left:18px}
+.cw-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.4);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+
+/* ---------- responsive ---------- */
+@media (max-width:1140px){
+  .hero-grid,.mech-grid,.calc-grid{grid-template-columns:1fr}
+  .mech-grid{gap:24px}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav{position:fixed;inset:70px 0 auto 0;flex-direction:column;align-items:stretch;gap:4px;padding:16px 22px 22px;background:rgba(11,17,14,.98);border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s var(--ease);margin:0;backdrop-filter:blur(18px)}
+  body.menu-open .nav{transform:none;opacity:1;pointer-events:auto}
+  .nav a{padding:12px;font-size:15px}
+  .burger{display:grid}
+  .topbar-actions .btn-ghost{display:none}
+}
+@media (max-width:860px){
+  .pain-grid,.pricing-grid,.reviews-grid,.steps{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{max-width:none}
+  .pay-methods{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .buybar.show{display:flex}
+  body{padding-bottom:0}
+  .footer-grid{grid-template-columns:1fr}
+  .topbar-inner{height:62px}
+  .nav{inset:62px 0 auto 0}
+}
+@media (max-width:560px){
+  .cat-grid{grid-template-columns:1fr}
+  .hero-metrics{gap:18px}
+  .metric b{font-size:22px}
+  .period-row{align-items:stretch}
+  .period-toggle{width:100%;justify-content:space-between}
+  .period-toggle button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .ticker-track{animation:none}
+  .flow-line{animation:none}
+}
+.burger{display:none;place-items:center;width:42px;height:42px;border-radius:11px;border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:var(--fg);cursor:pointer}
+.burger svg{width:18px;height:18px}
+
+/* diagnostic rows (VPN demo) */
+.diag-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;font-size:13px;background:rgba(255,255,255,.02);transition:.3s var(--ease)}
+.diag-row .tick{font-family:'JetBrains Mono Variable',monospace;font-size:12px;color:var(--amber)}
+.diag-row.pending{opacity:.55}
+.diag-row.sent{border-color:rgba(183,255,69,.28);background:rgba(183,255,69,.04)}
+.diag-row.sent .tick{color:var(--lime)}
+</style>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="grid"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" aria-label="3set.tech">
+      <span class="brand-mark">3</span>set<span class="brand-suffix">.tech</span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Навигация">
+      <a href="#pricing">Тарифы</a>
+      <a href="#servers">Серверы</a>
+      <a href="#setup">Настройка</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" data-checkout type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v6h-6"/></svg>
+        Подключить
+      </button>
+      <button class="btn btn-primary btn-sm" data-checkout type="button">От 400 ₽/мес</button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="pill live"><i></i>VPN на macOS · 3set</span>
+      <h1>VPN на Mac <em>настраивается и чинится</em></h1>
+      <p class="hero-sub">Один ключ на все устройства: 41 сервер в 14 странах, VLESS Reality, безопасность соединения и поддержка 24/7. Клиенты INCY, Happ или V2rayU, ключ в личный кабинет за минуту после оплаты, 7 дней возврата.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" data-checkout type="button">
+          Подключить от 400 ₽/мес
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-lg" href="#calculator">Подобрать тариф</a>
+      </div>
+      <div class="hero-badges">
+        <span class="pill ok"><i></i>7 дней возврата</span>
+        <span class="pill info"><i></i>Поддержка 24/7</span>
+        <span class="pill"><i></i>41 сервер · 14 стран</span>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><b class="countup" data-count="41">41</b><span>сервер</span></div>
+        <div class="metric"><b class="countup" data-count="14">14</b><span>стран</span></div>
+        <div class="metric"><b class="countup" data-count="99.98" data-decimals="2">99.98</b><span>% аптайм*</span></div>
+      </div>
+      <p class="micro" style="margin-top:10px;text-transform:none;letter-spacing:0;color:var(--dim)">* метрики по данным сервиса 3set; аптайм 99.98% за 90 дней.</p>
+    </div>
+
+    <div class="demo reveal d1">
+      <div class="demo-phone card">
+        <div class="demo-head">
+          <span class="pill info"><i></i>Демо: macOS + VPN</span>
+          <span class="mono" style="font-size:10.5px;color:var(--dim)">mock</span>
+        </div>
+        <div class="demo-screen">
+          <div class="demo-top">
+            <span class="demo-avatar">3</span>
+            <span class="demo-name">3set VPN</span>
+            <span class="demo-status" id="demoStatus">VPN выключен</span>
+          </div>
+          <div class="diag-row pending" data-msg><span>Клиент из App Store</span><span class="tick">⏳</span></div>
+          <div class="diag-row pending" data-msg><span>Ключ подписки</span><span class="tick">⏳</span></div>
+          <div class="diag-row pending" data-msg><span>Разрешение macOS</span><span class="tick">⏳</span></div>
+          <div class="diag-row pending" data-msg><span>Туннель и IP-адрес</span><span class="tick">⏳</span></div>
+        </div>
+        <div class="demo-controls">
+          <button class="demo-switch" id="demoSwitch" type="button" role="switch" aria-checked="false">
+            <span class="switch" aria-hidden="true"></span>
+            <span id="demoSwitchLabel">Включить VPN</span>
+          </button>
+          <div class="demo-metric">IP <b id="demoPing">—</b></div>
+        </div>
+        <p class="demo-note">Демонстрация интерфейса: реальное подключение настраивается в клиенте, настройки зависят от версии macOS.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item"><i></i>41 сервер</span>
+    <span class="ticker-item"><i></i>14 стран</span>
+    <span class="ticker-item"><i></i>аптайм по данным 3set</span>
+    <span class="ticker-item"><i></i>VLESS Reality</span>
+    <span class="ticker-item"><i></i>до 1 Гбит/с</span>
+    <span class="ticker-item"><i></i>VPN-подключение за минуту</span>
+    <span class="ticker-item"><i></i>7 дней возврата</span>
+    <span class="ticker-item"><i></i>−17% на 3 месяца</span>
+    <span class="ticker-item"><i></i>Поддержка 24/7</span>
+    <span class="ticker-item"><i></i>Оплата из РФ</span>
+    <span class="ticker-item"><i></i>41 сервер</span>
+    <span class="ticker-item"><i></i>14 стран</span>
+    <span class="ticker-item"><i></i>аптайм по данным 3set</span>
+    <span class="ticker-item"><i></i>VLESS Reality</span>
+    <span class="ticker-item"><i></i>до 1 Гбит/с</span>
+    <span class="ticker-item"><i></i>VPN-подключение за минуту</span>
+    <span class="ticker-item"><i></i>7 дней возврата</span>
+    <span class="ticker-item"><i></i>−17% на 3 месяца</span>
+    <span class="ticker-item"><i></i>Поддержка 24/7</span>
+    <span class="ticker-item"><i></i>Оплата из РФ</span>
+  </div>
+</div>
+
+<!-- ============ PAIN → FIX ============ -->
+<section id="pain">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Почему это бесит</span>
+      <h2>Три типовые проблемы на macOS</h2>
+      <p>Клиент, профиль и сеть: каждая поломка решается своим слоем.</p>
+    </div>
+    <div class="pain-grid">
+      <article class="card pain-card card-hover reveal">
+        <div class="pain-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><circle cx="12" cy="20" r="1"/></svg>
+        </div>
+        <h3>Не подключается</h3>
+        <p>Второй VPN, прокси или истёкшая подписка мешают клиенту поднять туннель.</p>
+        <div class="pain-fix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Проверьте интернет без VPN, срок подписки и отключите второй VPN; попробуйте другой сервер и другую сеть.</span>
+        </div>
+      </article>
+      <article class="card pain-card card-hover reveal d1">
+        <div class="pain-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>
+        </div>
+        <h3>Подключено без интернета</h3>
+        <p>Статус «подключено» не значит, что DNS и маршрут пропускают трафик.</p>
+        <div class="pain-fix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Сравните IP-адрес до и после, проверьте DNS и split tunneling; это эвристика, а не точный диагноз.</span>
+        </div>
+      </article>
+      <article class="card pain-card card-hover reveal d2">
+        <div class="pain-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6"/><path d="m4.93 10.93 4.24 4.24"/><path d="M2 18h6"/><path d="m19.07 10.93-4.24 4.24"/><path d="M22 18h-6"/><circle cx="12" cy="18" r="4"/></svg>
+        </div>
+        <h3>Соединение обрывается</h3>
+        <p>Смена сети, второй VPN и перегруженный сервер рвут туннель.</p>
+        <div class="pain-fix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Смените сервер и протокол по очереди, уберите второй VPN и проверьте кабель вместо Wi-Fi.</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MECHANISM ============ -->
+<section id="mechanism">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Как это работает</span>
+      <h2>Трафик идёт по туннелю, а не напрямую</h2>
+      <p>Сайт отвечает VPN-серверу 3set, а не вашему провайдеру напрямую.</p>
+    </div>
+    <div class="mech-grid">
+      <div class="card reveal d1" style="padding:18px 18px 8px">
+        <svg class="mech-svg" viewBox="0 0 720 280" role="img" aria-labelledby="mechTitle">
+          <title id="mechTitle">Схема: устройство, VPN-туннель, сервер 3set и сайт</title>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#63d7c8"/></marker>
+            <linearGradient id="flowGrad" x1="0" x2="1"><stop offset="0" stop-color="#8fdc2c"/><stop offset="1" stop-color="#63d7c8"/></linearGradient>
+          </defs>
+          <!-- links -->
+          <path class="flow-line" d="M150 140 H260" stroke="url(#flowGrad)" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+          <path class="flow-line" d="M370 140 H480" stroke="url(#flowGrad)" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+          <path class="flow-line" d="M590 140 H690" stroke="url(#flowGrad)" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+          <!-- nodes -->
+          <g>
+            <rect x="30" y="100" width="120" height="80" rx="16" fill="#18231d" stroke="rgba(233,255,214,.16)"/>
+            <g transform="translate(78,124)" fill="none" stroke="#b7ff45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="0" y="2" width="24" height="18" rx="2"/><path d="M4 24h16"/>
+            </g>
+            <text x="90" y="168" text-anchor="middle" fill="#eef5ea" font-size="12" font-weight="700" font-family="Manrope, sans-serif">Устройство</text>
+          </g>
+          <g>
+            <rect x="260" y="100" width="110" height="80" rx="16" fill="#18231d" stroke="rgba(183,255,69,.4)"/>
+            <g transform="translate(303,124)" fill="none" stroke="#b7ff45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="0" y="0" width="22" height="14" rx="7"/><circle cx="15" cy="7" r="3" fill="#b7ff45" stroke="none"/>
+            </g>
+            <text x="315" y="168" text-anchor="middle" fill="#eef5ea" font-size="12" font-weight="700" font-family="Manrope, sans-serif">Туннель</text>
+          </g>
+          <g>
+            <rect x="480" y="100" width="110" height="80" rx="16" fill="#18231d" stroke="rgba(99,215,200,.45)"/>
+            <g transform="translate(521,122)" fill="none" stroke="#63d7c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="0" y="0" width="26" height="10" rx="2"/><rect x="0" y="14" width="26" height="10" rx="2"/><path d="M6 5h.01M6 19h.01"/>
+            </g>
+            <text x="535" y="168" text-anchor="middle" fill="#eef5ea" font-size="12" font-weight="700" font-family="Manrope, sans-serif">Сервер 3set</text>
+          </g>
+          <g>
+            <rect x="620" y="100" width="80" height="80" rx="16" fill="#18231d" stroke="rgba(233,255,214,.16)"/>
+            <g transform="translate(648,126)" fill="none" stroke="#eef5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/>
+            </g>
+            <text x="660" y="168" text-anchor="middle" fill="#eef5ea" font-size="12" font-weight="700" font-family="Manrope, sans-serif">Сайт</text>
+          </g>
+          <circle class="node-pulse" cx="150" cy="140" r="3" fill="#b7ff45"/>
+          <circle class="node-pulse" cx="480" cy="140" r="3" fill="#63d7c8"/>
+          <text x="360" y="236" text-anchor="middle" fill="#6b7b70" font-size="11" font-family="'JetBrains Mono Variable', monospace">VLESS Reality · шифрование до сервера</text>
+        </svg>
+      </div>
+      <div class="card reveal d2">
+        <div class="mech-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:var(--lime)"></span><div><b style="color:var(--fg)">Устройство → туннель.</b> Клиент создаёт локальный интерфейс подключения и шифрует исходящий трафик.</div></div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span><div><b style="color:var(--fg)">Туннель → сервер.</b> Соединение выглядит как обычный HTTPS-визит на чужой сайт (VLESS Reality).</div></div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--green)"></span><div><b style="color:var(--fg)">Сервер → сайт.</b> Сайт видит IP сервера, а не ваш.</div></div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--dim)"></span><div><b style="color:var(--fg)">Обратно.</b> Ответ приходит на сервер и через туннель возвращается устройству.</div></div>
+        </div>
+        <p class="mech-note">Маскировка меняет то, как выглядит соединение, но не гарантирует обход любых блокировок и не даёт анонимности.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calculator">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Подбор тарифа</span>
+      <h2>Сколько устройств и нужен ли роутер?</h2>
+      <p>Двиньте ползунок — подскажем тариф и цену.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card calc-controls reveal d1">
+        <div class="field">
+          <label for="deviceRange">Устройств одновременно <b id="deviceValue">3</b></label>
+          <input id="deviceRange" type="range" min="1" max="10" value="3" step="1">
+          <p class="micro" style="margin-top:8px;text-transform:none;letter-spacing:0;color:var(--dim)">«Максимум» покрывает 10 устройств и роутер. Нужно больше — напишите в поддержку.</p>
+        </div>
+        <div class="field">
+          <label>Нужен VPN на роутер или ТВ?</label>
+          <div class="seg" role="group" aria-label="Роутер">
+            <button type="button" data-router="0" aria-pressed="true">Нет</button>
+            <button type="button" data-router="1" aria-pressed="false">Да</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Сколько устройств уже подключено к подписке?</label>
+          <div class="seg" role="group" aria-label="Уже подключено">
+            <button type="button" data-used="0" aria-pressed="true">0</button>
+            <button type="button" data-used="1" aria-pressed="false">1</button>
+            <button type="button" data-used="2" aria-pressed="false">2</button>
+          </div>
+          <p class="micro" style="margin-top:8px;text-transform:none;letter-spacing:0;color:var(--dim)">Если подключено больше устройств, ориентируйтесь на тариф с запасом.
+          </div>
+        </div>
+      </div>
+      <div class="card calc-result reveal d2">
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 140 140" aria-hidden="true">
+            <defs><linearGradient id="gaugeGrad" x1="0" x2="1"><stop offset="0" stop-color="#8fdc2c"/><stop offset="1" stop-color="#b7ff45"/></linearGradient></defs>
+            <circle class="track" cx="70" cy="70" r="58"></circle>
+            <circle class="value" id="gaugeValue" cx="70" cy="70" r="58" pathLength="100" stroke-dasharray="100" stroke-dashoffset="72" transform="rotate(-90 70 70)"></circle>
+          </svg>
+          <div>
+            <span class="micro">Нужно слотов</span>
+            <div class="gauge-label" id="gaugeLabel">3</div>
+            <span class="micro" style="text-transform:none;letter-spacing:0;color:var(--dim)">одновременных устройств</span>
+          </div>
+        </div>
+        <div class="calc-reco">
+          <span class="micro">Рекомендация</span>
+          <strong id="calcTariff">Оптимум</strong>
+          <span id="calcReason">3 устройства, роутер не нужен.</span>
+        </div>
+        <button class="btn btn-primary btn-block" id="calcCta" data-checkout type="button">Подключить «Оптимум» за 600 ₽/мес</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Тарифы</span>
+      <h2>Один ключ — все ваши устройства</h2>
+      <p>Без скрытых доплат. Скидка 17% при оплате на 3 месяца.</p>
+    </div>
+    <div class="period-row reveal d1">
+      <div class="period-toggle" role="group" aria-label="Период оплаты">
+        <button type="button" data-period="1" aria-pressed="true">1 месяц</button>
+        <button type="button" data-period="3" aria-pressed="false">3 месяца · −17%</button>
+      </div>
+      <span class="pill warn"><i></i>Цены по данным сайта 3set.online</span>
+    </div>
+
+    <div class="pricing-grid" id="pricingGrid">
+      <article class="card price-card reveal" data-tariff="start" tabindex="0" role="button" aria-pressed="false" aria-label="Выбрать тариф Старт">
+        <h3>Старт</h3>
+        <div class="price-value"><span class="val-month">400</span> <span class="cur">₽/мес</span></div>
+        <div class="price-old"></div>
+        <div class="price-total">оплата ежемесячно</div>
+        <ul class="price-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>2 устройства</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>До 500 Мбит/с</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>VLESS Reality и Shadowsocks</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Поддержка 24/7</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" data-checkout data-tariff-btn="start" type="button">Выбрать «Старт»</button>
+      </article>
+
+      <article class="card price-card popular reveal d1" data-tariff="optimum" tabindex="0" role="button" aria-pressed="false" aria-label="Выбрать тариф Оптимум">
+        <span class="pill ok price-badge"><i></i>Популярный выбор</span>
+        <h3>Оптимум</h3>
+        <div class="price-value"><span class="val-month">600</span> <span class="cur">₽/мес</span></div>
+        <div class="price-old"></div>
+        <div class="price-total">оплата ежемесячно</div>
+        <ul class="price-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 устройства</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>До 1 Гбит/с</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>VLESS Reality, Shadowsocks, WireGuard</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Авто-ротация серверов</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kill Switch</li>
+        </ul>
+        <button class="btn btn-primary btn-block" data-checkout data-tariff-btn="optimum" type="button">Выбрать «Оптимум»</button>
+      </article>
+
+      <article class="card price-card reveal d2" data-tariff="maximum" tabindex="0" role="button" aria-pressed="false" aria-label="Выбрать тариф Максимум">
+        <h3>Максимум</h3>
+        <div class="price-value"><span class="val-month">2 000</span> <span class="cur">₽/мес</span></div>
+        <div class="price-old"></div>
+        <div class="price-total">оплата ежемесячно</div>
+        <ul class="price-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10 устройств + роутер</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>До 1 Гбит/с</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Настройка роутера</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Для дома и офиса</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" data-checkout data-tariff-btn="maximum" type="button">Выбрать «Максимум»</button>
+      </article>
+    </div>
+
+    <div class="price-guarantee reveal d2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+      7 дней гарантии возврата, если сервис не подошёл. Условия возврата уточняются в поддержке.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVERS ============ -->
+<section id="servers">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Серверы</span>
+      <h2>41 сервер, 14 стран — выберите выход</h2>
+      <p>Фильтр по региону, сортировка по пингу или загрузке. Выбор сохраняется в заказ.</p>
+    </div>
+    <div class="cat-toolbar reveal d1">
+      <div class="chips" id="regionChips" role="group" aria-label="Фильтр по региону">
+        <button class="chip" type="button" data-region="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-region="Европа" aria-pressed="false">Европа</button>
+        <button class="chip" type="button" data-region="Азия" aria-pressed="false">Азия</button>
+        <button class="chip" type="button" data-region="Ближний Восток" aria-pressed="false">Ближний Восток</button>
+        <button class="chip" type="button" data-region="Америка" aria-pressed="false">Америка</button>
+      </div>
+      <label class="micro" style="display:flex;align-items:center;gap:8px">Сортировка
+        <select id="serverSort" aria-label="Сортировка серверов">
+          <option value="ping">по пингу</option>
+          <option value="load">по загрузке</option>
+          <option value="name">по названию</option>
+        </select>
+      </label>
+    </div>
+    <div class="cat-grid" id="serverGrid"></div>
+    <p class="cat-note">Демо-каталог для выбора локации: 14 расположений и 41 сервер по данным сервиса. Пинг и загрузка здесь имитируются для интерфейса; реальные значения видны в клиенте и кабинете dash.3set.online.</p>
+  </div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section id="setup">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Настройка</span>
+      <h2>Три шага на любой платформе</h2>
+      <p>Ключ один: вставляете его в клиент своей ОС. Как настроить VPN на Mac — три шага ниже.</p>
+    </div>
+    <div class="reveal d1">
+      <div class="tabs" role="tablist" aria-label="Платформы">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-mac" id="tab-mac" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS
+        </button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-win" id="tab-win" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Windows
+        </button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-android" id="tab-android" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Android
+        </button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-ios" id="tab-ios" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>iPhone
+        </button>
+        
+        
+      </div>
+
+      <div class="tab-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
+        <div class="steps">
+          <div class="step"><b>ШАГ 01</b><h4>Оформите подписку</h4><p>Оплатите тариф на dash.3set.online или через бота — ключ придёт за минуту.</p></div>
+          <div class="step"><b>ШАГ 02</b><h4>Импортируйте ключ</h4><p>Установите VPN-клиент из App Store (Shadowrocket или Hiddify), нажмите «Добавить подписку» и введите ключ или отсканируйте QR.</p></div>
+          <div class="step"><b>ШАГ 03</b><h4>Разрешите профиль</h4><p>Подтвердите системный запрос VPN (код-пароль или Face ID) в настройках iOS и проверьте IP на сервисе «мой IP».</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
+        <div class="steps">
+          <div class="step"><b>ШАГ 01</b><h4>Оформите подписку</h4><p>Оплатите тариф на dash.3set.online или через бота — ключ придёт за минуту.</p></div>
+          <div class="step"><b>ШАГ 02</b><h4>Импортируйте ключ</h4><p>Откройте Play Store, сверьте разработчика с официальным сайтом и установите VPN-клиент (например, v2rayNG или Hiddify). Для APK-файла разрешите установку только этому приложению.</p></div>
+          <div class="step"><b>ШАГ 03</b><h4>Подтвердите VPN</h4><p>Разрешите системный диалог подключения VPN, проверьте IP и при необходимости включите always-on.</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win">
+        <div class="steps">
+          <div class="step"><b>ШАГ 01</b><h4>Оформите подписку</h4><p>Оплатите тариф на dash.3set.online или через бота.</p></div>
+          <div class="step"><b>ШАГ 02</b><h4>Установите клиент</h4><p>Скачайте установщик с официального сайта или из кабинета, подтвердите запрос UAC и завершите установку.</p></div>
+          <div class="step"><b>ШАГ 03</b><h4>Подключите профиль</h4><p>Вставьте ключ подписки, выберите сервер и подключитесь; проверьте IP-адрес.</p></div>
+        </div>
+      </div>
+      <div class="tab-panel active" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
+        <div class="steps">
+          <div class="step"><b>ШАГ 01</b><h4>Оформите подписку</h4><p>Оплатите тариф на dash.3set.online или через бота.</p></div>
+          <div class="step"><b>ШАГ 02</b><h4>Импортируйте ключ</h4><p>Поставьте INCY или Happ из App Store либо V2rayU из официального релиза на GitHub: нужна macOS 12 или новее. Клиент, который не обновлялся, может не подключиться.</p></div>
+          <div class="step"><b>ШАГ 03</b><h4>Разрешите конфигурацию</h4><p>Перейдите в «Системные настройки → Сеть», подтвердите VPN-конфигурацию паролем или Touch ID и проверьте IP.</p></div>
+        </div>
+      </div>
+      <div class="setup-cta">
+        <button class="btn btn-primary" data-checkout type="button">Получить ключ</button>
+        <a class="btn btn-ghost" href="https://t.me/threeSet_bot" target="_blank" rel="noopener">@threeSet_bot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section id="compare">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Сравнение</span>
+      <h2>Почему подписка, а не «бесплатный VPN»</h2>
+      <p>Бесплатные сервисы не обязаны быть быстрыми, стабильными или приватными.</p>
+    </div>
+    <div class="cmp-wrap reveal d1">
+      <table class="cmp">
+        <thead>
+          <tr><th>Критерий</th><th class="best">3set.tech</th><th>Бесплатный VPN</th><th>Прокси в браузере</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Охват</td><td class="best"><span class="mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Всё устройство</span></td><td><span class="mark neutral">Обычно одно приложение</span></td><td><span class="mark neutral">Только браузер</span></td></tr>
+          <tr><td>Серверы</td><td class="best"><span class="mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>41 в 14 странах</span></td><td><span class="mark neutral">Очереди и лимиты</span></td><td><span class="mark neutral">Зависит от узла</span></td></tr>
+          <tr><td>Скорость</td><td class="best">До 1 Гбит/с по тарифу</td><td><span class="mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Ограничена</span></td><td><span class="mark neutral">Как у узла</span></td></tr>
+          <tr><td>Поддержка</td><td class="best"><span class="mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>24/7 в Telegram и чате</span></td><td><span class="mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Обычно нет</span></td><td><span class="mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Нет</span></td></tr>
+          <tr><td>Политика логов</td><td class="best">Заявлено: без истории и метаданных</td><td><span class="mark no">Часто монетизация данных</span></td><td><span class="mark neutral">Узел видит IP</span></td></tr>
+          <tr><td>Возврат</td><td class="best"><span class="mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>7 дней</span></td><td><span class="mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Нет</span></td><td><span class="mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Нет</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Отзывы · демонстрационные</span>
+      <h2>С чем чаще всего приходят</h2>
+      <p>Примеры типовых сценариев: имена и устройства обезличены.</p>
+    </div>
+    <div class="reviews-grid">
+      <article class="card review reveal">
+        <div class="review-head">
+          <span class="review-avatar">М</span>
+          <div><div class="review-name">Мария С.</div><div class="review-device">macOS · Оптимум</div></div>
+          <span class="stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+          </span>
+        </div>
+        <p>«Ключ не добавлялся: ссылка обрезалась при копировании. Вставила целиком заново — подключилось».</p>
+        <span class="pill info"><i></i>Ключ и подписка</span>
+      </article>
+      <article class="card review reveal d1">
+        <div class="review-head">
+          <span class="review-avatar">А</span>
+          <div><div class="review-name">Алексей К.</div><div class="review-device">macOS · Старт</div></div>
+          <span class="stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+          </span>
+        </div>
+        <p>«Обрывалось соединение. Сменил сервер и протокол по очереди, убрал второй VPN — держится».</p>
+        <span class="pill info"><i></i>Фон и батарея</span>
+      </article>
+      <article class="card review reveal d2">
+        <div class="review-head">
+          <span class="review-avatar">И</span>
+          <div><div class="review-name">Ирина П.</div><div class="review-device">macOS · Максимум</div></div>
+          <span class="stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+          </span>
+        </div>
+        <p>«Поддержка ответила за пару минут: по скриншоту ошибки нашли, что лимит устройств был исчерпан».</p>
+        <span class="pill info"><i></i>Поддержка</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">Диагностика</span>
+      <h2>4 вопроса — и понятно, поможет ли VPN</h2>
+      <p>Честный ответ важнее продажи: иногда проблема не в VPN.</p>
+    </div>
+    <div class="card quiz reveal d1">
+      <div class="quiz-progress" aria-hidden="true"><i id="quizProgress"></i></div>
+
+      <div class="quiz-q active" data-q="0">
+        <h3>1. Что не так на Mac?</h3>
+        <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-answer="key"><span class="num-badge">01</span>Ключ не добавляется или подписка не активна</button>
+          <button class="quiz-opt" type="button" data-answer="no-traffic"><span class="num-badge">02</span>Подключено, но интернета нет</button>
+          <button class="quiz-opt" type="button" data-answer="background"><span class="num-badge">03</span>Обрывается в фоне или при выключенном экране</button>
+          <button class="quiz-opt" type="button" data-answer="slow"><span class="num-badge">04</span>Медленно</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="1">
+        <h3>2. Интернет без VPN работает?</h3>
+        <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-answer="yes"><span class="num-badge">01</span>Да, обычные сайты открываются</button>
+          <button class="quiz-opt" type="button" data-answer="no"><span class="num-badge">02</span>Нет, без VPN тоже не грузит</button>
+          <button class="quiz-opt" type="button" data-answer="other-network"><span class="num-badge">03</span>В другой сети всё работает</button>
+          <button class="quiz-opt" type="button" data-answer="unknown"><span class="num-badge">04</span>Не проверял</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="2">
+        <h3>3. Сколько устройств нужно подключить?</h3>
+        <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-answer="d1"><span class="num-badge">01</span>Одно</button>
+          <button class="quiz-opt" type="button" data-answer="d2"><span class="num-badge">02</span>2–3</button>
+          <button class="quiz-opt" type="button" data-answer="d4"><span class="num-badge">03</span>4–10</button>
+          <button class="quiz-opt" type="button" data-answer="d10"><span class="num-badge">04</span>Больше 10 или нужен роутер</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q="3">
+        <h3>4. Где не работает?</h3>
+        <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-answer="phone"><span class="num-badge">01</span>На телефоне</button>
+          <button class="quiz-opt" type="button" data-answer="pc"><span class="num-badge">02</span>На компьютере</button>
+          <button class="quiz-opt" type="button" data-answer="tv"><span class="num-badge">03</span>На телевизоре или роутере</button>
+          <button class="quiz-opt" type="button" data-answer="all"><span class="num-badge">04</span>Везде сразу</button>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><span id="quizVerdict">Вердикт</span></h3>
+        <p id="quizReason"></p>
+        <button class="btn btn-primary" id="quizCta" data-checkout type="button" disabled>Подключить</button>
+        <div><button class="quiz-reset" id="quizReset" type="button">Пройти заново</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker micro">FAQ</span>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq reveal d1">
+      <details class="faq-item" open>
+        <summary>Нужен ли отдельный клиент на macOS?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">Да: системный профиль macOS поддерживает только L2TP, IKEv2 и IPSec, а ключ 3set выглядит как vless://…, поэтому нужен совместимый VPN-клиент: он хранит ключ доступа к подписке.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Где искать настройки VPN в разных версиях macOS?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">На Mojave 10.14: System Preferences → Network → «+» → Interface: VPN → VPN Type. На Sequoia 15, Tahoe 26 и 27 Golden Gate: «Системные настройки» → «Сеть» → кнопка действий (⋯) → «Добавить VPN-конфигурацию».</div>
+      </details>
+      <details class="faq-item">
+        <summary>Какие клиенты рекомендуются?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">3set рекомендует INCY и Happ из App Store и V2rayU из официального релиза на GitHub. Все три работают на Intel и Apple Silicon, но требуют macOS 12 или новее. Автозапуск: «Системные настройки» → «Основные» → «Объекты входа и расширения» → «Открывать при входе».</div>
+      </details>
+      <details class="faq-item">
+        <summary>Нужно ли удалять старый VPN?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">Два клиента могут конфликтовать: Apple предупреждает, что VPN и сторонние программы безопасности могут блокировать соединения, а 3set советует отключить второй VPN.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Почему с VPN медленнее?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">Скорость зависит от сети, сервера, устройства и условий; гарантий нет. Сравните несколько серверов и сетей. Потолок зависит от тарифа: до 500 Мбит/с на «Старте», до 1 Гбит/с на «Оптимуме» и «Максимуме».</div>
+      </details>
+      <details class="faq-item">
+        <summary>Как хранить ключ?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">Как пароль: не публиковать и не пересылать в открытые чаты. В Sequoia и новее есть приложение Passwords для паролей и ключей доступа, но отдельной политики хранения ключа у 3set нет.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Можно ли вернуть деньги?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">Действует 7-дневная гарантия возврата, если сервис не подошёл. Сроки и способ возврата уточняйте в поддержке support@3set.online.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Хранятся ли логи?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">3set заявляет, что не хранит историю трафика, DNS-запросы, реальный IP и метаданные сессий. Это заявление компании, а не независимый аудит, и оно не гарантирует полной анонимности или безопасности данных пользователя.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Законно ли использовать VPN?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="faq-body">Зависит от страны. По данным 3set, в России использовать VPN не запрещено; ответственность наступает за действия и контент, за рекламу VPN предусмотрены штрафы. Это не юридическая консультация.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta" id="final">
+  <div class="container">
+    <div class="card final-card reveal">
+      <span class="pill live"><i></i>Осталось до конца дня</span>
+      <h2>VPN на Mac, который просто работает</h2>
+      <p>Ключ за минуту после оплаты, 41 сервер и 7 дней на возврат. Если туннель не поднимается, начните с проверок выше или напишите в поддержку: подскажем, как настроить клиент.</p>
+      <div class="final-actions">
+        <button class="btn btn-primary btn-lg" data-checkout type="button">Подключить от 400 ₽/мес</button>
+        <a class="btn btn-ghost btn-lg" href="https://t.me/threeSet_bot" target="_blank" rel="noopener">Написать в бот</a>
+      </div>
+      <div class="countdown" aria-label="Таймер до конца дня">
+        <span>до конца дня</span>
+        <b id="cdH">00</b>:<b id="cdM">00</b>:<b id="cdS">00</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#">
+          <span class="brand-mark">3</span>set<span class="brand-suffix">.tech</span>
+        </a>
+        <p>VPN-подписка 3set: 41 сервер в 14 странах, VLESS Reality, поддержка 24/7.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Продукт</h4>
+        <a href="#pricing">Тарифы</a>
+        <a href="#servers">Серверы</a>
+        <a href="#setup">Настройка</a>
+        <a href="#compare">Сравнение</a>
+      </div>
+      <div class="footer-col">
+        <h4>Поддержка</h4>
+        <a href="https://t.me/threeSet_bot" target="_blank" rel="noopener">@threeSet_bot</a>
+        <a href="mailto:support@3set.online">support@3set.online</a>
+        <a href="https://dash.3set.online" target="_blank" rel="noopener">dash.3set.online</a>
+      </div>
+      <div class="footer-col">
+        <h4>Документы</h4>
+        <a href="#faq">Ограничения</a>
+        <a href="#faq">Ответственное использование</a>
+        <a href="#pricing">Условия возврата</a>
+      </div>
+    </div>
+    <p class="footer-disclaimer">VPN не гарантирует обход любых блокировок, конкретную скорость или полную анонимность. Политика отсутствия логов — заявление 3set, независимого аудита нет. Используйте только в законных целях; это не юридическая консультация. Цены и лимиты указаны по данным сайта и могут меняться. Настройки зависят от версии macOS и клиента; инструкция не заменяет поддержку. Число серверов, стран и аптайм указаны по данным сервиса 3set; аптайм 99.98% за 90 дней.</p>
+    <div class="footer-bottom">
+      <span>© 2026 3set.tech · Приватный VPN для России</span>
+      <span class="mono">демо-интерфейс · оплата не списывается</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ BUY BAR ============ -->
+<div class="buybar" id="buyBar" aria-hidden="true">
+  <div>
+    <div class="price" id="buybarPrice">400 ₽/мес</div>
+    <div class="micro" id="buybarTariff">Старт · 2 устройства</div>
+  </div>
+  <button class="btn btn-primary" data-checkout type="button">Подключить</button>
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card card">
+    <div class="modal-head">
+      <h3 id="checkoutTitle">Оформление подписки</h3>
+      <button class="icon-btn" type="button" aria-label="Закрыть" data-close-modal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="stepper" aria-hidden="true"><span class="done"></span><span></span><span></span></div>
+
+    <!-- step 1 -->
+    <div class="modal-step active" data-step="1">
+      <span class="field-label">Тариф</span>
+      <div class="mini-tariffs">
+        <button class="mini-tariff" type="button" data-mini-tariff="start" aria-pressed="false"><span>Старт<small>2 устройства · до 500 Мбит/с</small></span><b data-mini-price="start">400 ₽/мес</b></button>
+        <button class="mini-tariff" type="button" data-mini-tariff="optimum" aria-pressed="true"><span>Оптимум<small>3 устройства · до 1 Гбит/с</small></span><b data-mini-price="optimum">600 ₽/мес</b></button>
+        <button class="mini-tariff" type="button" data-mini-tariff="maximum" aria-pressed="false"><span>Максимум<small>10 + роутер · до 1 Гбит/с</small></span><b data-mini-price="maximum">2 000 ₽/мес</b></button>
+      </div>
+      <span class="field-label">Период</span>
+      <div class="seg" style="margin-bottom:16px" role="group" aria-label="Период в оформлении">
+        <button type="button" data-modal-period="1" aria-pressed="true">1 месяц</button>
+        <button type="button" data-modal-period="3" aria-pressed="false">3 месяца · −17%</button>
+      </div>
+      <div class="checkout-summary">
+        <div><span>Сервер</span><b id="summaryServer">Франкфурт</b></div>
+        <div><span>Период</span><b id="summaryPeriod">1 месяц</b></div>
+        <div><span>Итого</span><b id="summaryTotal">600 ₽</b></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="toStep2" type="button">Продолжить</button>
+      <p class="modal-note">Демо-оформление: реального списания нет.</p>
+    </div>
+
+    <!-- step 2 -->
+    <div class="modal-step" data-step="2">
+      <label class="field-label" for="checkoutEmail">Email для ключа</label>
+      <input class="field-input" id="checkoutEmail" type="email" placeholder="you@example.com" autocomplete="email">
+      <span class="field-label">Способ оплаты</span>
+      <div class="pay-methods" role="group" aria-label="Способ оплаты">
+        <button class="pay-method" type="button" data-pay="sbp" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          СБП
+        </button>
+        <button class="pay-method" type="button" data-pay="card" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          Карта
+        </button>
+        <button class="pay-method" type="button" data-pay="crypto" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 8h4a2.5 2.5 0 0 1 0 5H9Zm0 5h4.5a2.5 2.5 0 0 1 0 5H9Zm2-7v14"/></svg>
+          Крипта
+        </button>
+      </div>
+      <span class="field-label" for="promoInput">Промокод</span>
+      <div class="promo-row">
+        <input class="field-input" id="promoInput" type="text" placeholder="Например, TG17">
+        <button class="btn btn-ghost" id="promoApply" type="button">Применить</button>
+      </div>
+      <div class="modal-total"><span>К оплате</span><b id="modalTotal">600 ₽</b></div>
+      <button class="btn btn-primary btn-block" id="payBtn" type="button">Оплатить</button>
+      <p class="modal-note">Демо-оплата: деньги не списываются, ключ генерируется на странице.</p>
+    </div>
+
+    <!-- step 3 -->
+    <div class="modal-step" data-step="3">
+      <div class="pill ok" style="margin-bottom:12px"><i></i>Оплата прошла (демо)</div>
+      <h3 style="font-size:18px;margin-bottom:6px">Ключ готов</h3>
+      <p class="muted" style="font-size:13px">Вставьте его в клиент как подписку.</p>
+      <div class="success-key" id="successKey">vless://…</div>
+      <div class="success-actions">
+        <button class="btn btn-primary btn-block" id="copyKey" type="button">Скопировать ключ</button>
+        <button class="btn btn-ghost btn-block" id="downloadConf" type="button">Скачать .conf</button>
+        <a class="btn btn-dark btn-block" href="https://t.me/threeSet_bot" target="_blank" rel="noopener">Открыть в боте</a>
+        <a class="btn btn-ghost btn-block" href="https://dash.3set.online/signup" target="_blank" rel="noopener">Оформить на dash.3set.online</a>
+      </div>
+      <p class="modal-note">Демо-оформление, реального списания нет.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var fmt = function (n) { return new Intl.NumberFormat("ru-RU").format(Math.round(n)); };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- toasts ---------- */
+  var toastHost = $("#toasts");
+  function toast(message, kind) {
+    if (!toastHost) return;
+    var node = document.createElement("div");
+    node.className = "toast" + (kind === "warn" ? " warn" : "");
+    node.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span></span>';
+    node.querySelector("span").textContent = message;
+    toastHost.appendChild(node);
+    setTimeout(function () { node.remove(); }, 3200);
+  }
+
+  /* ---------- state ---------- */
+  var TARIFFS = {
+    start:   { name: "Старт",    monthly: 400,  devices: "2 устройства",        servers: "41 сервер" },
+    optimum: { name: "Оптимум",  monthly: 600,  devices: "3 устройства",        servers: "41 сервер" },
+    maximum: { name: "Максимум", monthly: 2000, devices: "10 устройств + роутер", servers: "41 сервер" }
+  };
+  var state = { tariff: "optimum", period: 1, server: "fra", promo: null, devices: 3, router: false, used: 0 };
+  /* Actual totals from white.3set.online (checked 2026-12-16): 1 month 400/600/2000,
+     3 months 1000/1500/5000 (about -17%). */
+  var PERIOD_TOTALS = {
+    1: { start: 400, optimum: 600, maximum: 2000 },
+    3: { start: 1000, optimum: 1500, maximum: 5000 }
+  };
+  function totalPrice(tariff, period) {
+    return PERIOD_TOTALS[period][tariff];
+  }
+  function pricePerMonth(tariff, period) {
+    return Math.round(totalPrice(tariff, period) / period);
+  }
+
+  /* ---------- reveal ---------- */
+  var revealItems = $$(".reveal");
+  if (!("IntersectionObserver" in window) || reduceMotion) {
+    revealItems.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); revealObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08 });
+    revealItems.forEach(function (el) { revealObs.observe(el); });
+  }
+
+  /* ---------- countup ---------- */
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if (reduceMotion) { el.textContent = target.toFixed(decimals); return; }
+    var start = performance.now();
+    function tick(now) {
+      var p = Math.min((now - start) / 1400, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = $$(".countup");
+  if ("IntersectionObserver" in window) {
+    var countObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { animateCount(entry.target); countObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { countObs.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* ---------- progress ---------- */
+  var progressFill = $("#progressFill");
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var value = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    if (progressFill) progressFill.style.width = value.toFixed(2) + "%";
+    var buyBar = $("#buyBar");
+    if (buyBar) {
+      var show = window.innerWidth <= 768 && doc.scrollTop > 600;
+      buyBar.classList.toggle("show", show);
+      buyBar.setAttribute("aria-hidden", show ? "false" : "true");
+    }
+  }
+  document.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+
+  /* ---------- scroll spy ---------- */
+  var navLinks = $$("#mainNav a");
+  var spySections = navLinks.map(function (link) { return $(link.getAttribute("href")); }).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    var spyObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
+    spySections.forEach(function (sec) { spyObs.observe(sec); });
+  }
+
+  /* ---------- burger ---------- */
+  var burger = $("#burger");
+  if (burger) {
+    burger.addEventListener("click", function () {
+      var open = document.body.classList.toggle("menu-open");
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    });
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        document.body.classList.remove("menu-open");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* ---------- demo widget ---------- */
+  var demoTimer = null;
+  var demoSwitch = $("#demoSwitch");
+  var demoStatus = $("#demoStatus");
+  var demoPing = $("#demoPing");
+  var demoSwitchLabel = $("#demoSwitchLabel");
+  var demoMsgs = $$("[data-msg]");
+  var demoOn = false;
+  function setDemo(on, step) {
+    demoOn = on;
+    if (demoSwitch) demoSwitch.setAttribute("aria-checked", String(on));
+    if (demoSwitchLabel) demoSwitchLabel.textContent = on ? "Выключить VPN" : "Включить VPN";
+    if (demoStatus) demoStatus.textContent = on ? "VPN подключён" : "VPN выключен";
+    if (demoPing) demoPing.textContent = on ? "сменён" : "—";
+    demoMsgs.forEach(function (msg, i) {
+      var sent = on && (step === undefined || i <= step);
+      msg.classList.toggle("pending", !sent);
+      msg.classList.toggle("sent", sent);
+      var tick = msg.querySelector(".tick");
+      if (tick) tick.textContent = sent ? "✓" : "⏳";
+    });
+  }
+  function runDemoSequence(on) {
+    if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+    if (reduceMotion) { setDemo(on); return; }
+    var step = -1;
+    setDemo(on, step);
+    demoTimer = setInterval(function () {
+      step += 1;
+      setDemo(on, step);
+      if (step >= demoMsgs.length - 1) { clearInterval(demoTimer); demoTimer = null; }
+    }, 500);
+  }
+  if (demoSwitch) {
+    demoSwitch.addEventListener("click", function () {
+      runDemoSequence(!demoOn);
+      toast(demoOn ? "Демо: VPN включён" : "Демо: VPN выключен");
+    });
+  }
+  setDemo(false);
+
+  /* ---------- pricing ---------- */
+  var periodButtons = $$("[data-period]");
+  var modalPeriodButtons = $$("[data-modal-period]");
+  function renderPrices() {
+    $$(".price-card").forEach(function (card) {
+      var id = card.getAttribute("data-tariff");
+      var month = pricePerMonth(id, state.period);
+      var total = totalPrice(id, state.period);
+      var valEl = card.querySelector(".val-month");
+      var oldEl = card.querySelector(".price-old");
+      var totalEl = card.querySelector(".price-total");
+      var monthlyBase = TARIFFS[id].monthly;
+      if (valEl) valEl.textContent = (state.period === 3 ? "≈" : "") + fmt(month);
+      if (oldEl) oldEl.textContent = state.period === 3 ? fmt(monthlyBase) + " ₽/мес без скидки" : "";
+      if (totalEl) {
+        totalEl.textContent = state.period === 3 ? fmt(total) + " ₽ за 3 месяца" : "оплата ежемесячно";
+      }
+      card.classList.toggle("selected", id === state.tariff);
+      card.setAttribute("aria-pressed", String(id === state.tariff));
+    });
+    $$("[data-mini-price]").forEach(function (el) {
+      var id = el.getAttribute("data-mini-price");
+      el.textContent = (state.period === 3 ? "≈" : "") + fmt(pricePerMonth(id, state.period)) + " ₽/мес";
+    });
+    $$("[data-mini-tariff]").forEach(function (el) {
+      el.setAttribute("aria-pressed", String(el.getAttribute("data-mini-tariff") === state.tariff));
+    });
+    var buy = $("#calcCta");
+    if (buy) buy.textContent = "Подключить «" + TARIFFS[state.tariff].name + "» за " + (state.period === 3 ? "≈" : "") + fmt(pricePerMonth(state.tariff, state.period)) + " ₽/мес";
+    var bbPrice = $("#buybarPrice");
+    var bbTariff = $("#buybarTariff");
+    if (bbPrice) bbPrice.textContent = (state.period === 3 ? "≈" : "") + fmt(pricePerMonth(state.tariff, state.period)) + " ₽/мес";
+    if (bbTariff) bbTariff.textContent = TARIFFS[state.tariff].name + " · " + TARIFFS[state.tariff].devices;
+    var summaryTotal = $("#summaryTotal");
+    if (summaryTotal) summaryTotal.textContent = fmt(totalPrice(state.tariff, state.period)) + " ₽";
+    var summaryPeriod = $("#summaryPeriod");
+    if (summaryPeriod) summaryPeriod.textContent = state.period === 3 ? "3 месяца" : "1 месяц";
+    var modalTotal = $("#modalTotal");
+    if (modalTotal) modalTotal.textContent = fmt(finalTotal()) + " ₽";
+    periodButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(parseInt(b.getAttribute("data-period"), 10) === state.period)); });
+    modalPeriodButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(parseInt(b.getAttribute("data-modal-period"), 10) === state.period)); });
+  }
+  function selectTariff(id, silent) {
+    if (!TARIFFS[id]) return;
+    state.tariff = id;
+    renderPrices();
+    if (!silent) toast("Тариф: " + TARIFFS[id].name);
+  }
+  periodButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.period = parseInt(b.getAttribute("data-period"), 10);
+      renderPrices();
+      toast(state.period === 3 ? "Период: 3 месяца, скидка 17%" : "Период: 1 месяц");
+    });
+  });
+  modalPeriodButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.period = parseInt(b.getAttribute("data-modal-period"), 10);
+      renderPrices();
+    });
+  });
+  $$(".price-card").forEach(function (card) {
+    var pick = function () { selectTariff(card.getAttribute("data-tariff")); };
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("[data-checkout]")) return;
+      pick();
+    });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+    });
+  });
+  $$("[data-tariff-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () { selectTariff(btn.getAttribute("data-tariff-btn"), true); });
+  });
+
+  /* ---------- servers ---------- */
+  var SERVERS = [
+    { id: "fra", city: "Франкфурт", country: "Германия", region: "Европа", count: 5 },
+    { id: "ams", city: "Амстердам", country: "Нидерланды", region: "Европа", count: 4 },
+    { id: "lon", city: "Лондон", country: "Великобритания", region: "Европа", count: 3 },
+    { id: "par", city: "Париж", country: "Франция", region: "Европа", count: 3 },
+    { id: "waw", city: "Варшава", country: "Польша", region: "Европа", count: 3 },
+    { id: "sto", city: "Стокгольм", country: "Швеция", region: "Европа", count: 2 },
+    { id: "hel", city: "Хельсинки", country: "Финляндия", region: "Европа", count: 2 },
+    { id: "ist", city: "Стамбул", country: "Турция", region: "Ближний Восток", count: 3 },
+    { id: "dxb", city: "Дубай", country: "ОАЭ", region: "Ближний Восток", count: 3 },
+    { id: "sin", city: "Сингапур", country: "Сингапур", region: "Азия", count: 3 },
+    { id: "hkg", city: "Гонконг", country: "Гонконг", region: "Азия", count: 2 },
+    { id: "tyo", city: "Токио", country: "Япония", region: "Азия", count: 3 },
+    { id: "nyc", city: "Нью-Йорк", country: "США", region: "Америка", count: 3 },
+    { id: "yyz", city: "Торонто", country: "Канада", region: "Америка", count: 2 }
+  ];
+  SERVERS.forEach(function (s) {
+    s.ping = 20 + Math.round(Math.random() * 70);
+    s.load = 25 + Math.round(Math.random() * 55);
+  });
+  var currentRegion = "all";
+  var currentSort = "ping";
+  var serverGrid = $("#serverGrid");
+  function renderServers() {
+    if (!serverGrid) return;
+    var list = SERVERS.filter(function (s) { return currentRegion === "all" || s.region === currentRegion; });
+    list.sort(function (a, b) {
+      if (currentSort === "name") return a.city.localeCompare(b.city, "ru");
+      if (currentSort === "load") return a.load - b.load;
+      return a.ping - b.ping;
+    });
+    serverGrid.innerHTML = "";
+    list.forEach(function (s) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "server-card";
+      btn.setAttribute("aria-pressed", String(s.id === state.server));
+      btn.setAttribute("data-server", s.id);
+      btn.innerHTML =
+        '<div class="city"><span>' + s.city + '</span>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></div>' +
+        '<div class="meta"><span>' + s.country + ' · ' + s.count + ' серв.</span><span class="ping">' + s.ping + ' мс</span></div>' +
+        '<div class="bar"><i style="width:' + s.load + '%"></i></div>' +
+        '<div class="meta"><span>загрузка</span><span>' + s.load + '%</span></div>';
+      btn.addEventListener("click", function () {
+        state.server = s.id;
+        renderServers();
+        var summary = $("#summaryServer");
+        if (summary) summary.textContent = s.city;
+        toast("Локация: " + s.city);
+      });
+      serverGrid.appendChild(btn);
+    });
+  }
+  renderServers();
+  $$("#regionChips .chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      currentRegion = chip.getAttribute("data-region");
+      $$("#regionChips .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      renderServers();
+    });
+  });
+  var serverSort = $("#serverSort");
+  if (serverSort) serverSort.addEventListener("change", function () { currentSort = serverSort.value; renderServers(); });
+  setInterval(function () {
+    SERVERS.forEach(function (s) {
+      s.ping = Math.max(12, Math.min(140, s.ping + Math.round((Math.random() - 0.5) * 8)));
+      s.load = Math.max(10, Math.min(92, s.load + Math.round((Math.random() - 0.5) * 10)));
+    });
+    if (document.visibilityState === "visible") renderServers();
+  }, 5000);
+
+  /* ---------- calculator ---------- */
+  var deviceRange = $("#deviceRange");
+  var deviceValue = $("#deviceValue");
+  var gaugeValue = $("#gaugeValue");
+  var gaugeLabel = $("#gaugeLabel");
+  var calcTariff = $("#calcTariff");
+  var calcReason = $("#calcReason");
+  var routerChoice = false;
+  function renderCalculator() {
+    var devices = parseInt(deviceRange ? deviceRange.value : "3", 10);
+    state.devices = devices;
+    state.router = routerChoice;
+    if (deviceValue) deviceValue.textContent = devices;
+    var slots = devices + state.used;
+    if (gaugeLabel) gaugeLabel.textContent = slots;
+    if (gaugeValue) {
+      var pct = Math.min(100, (slots / 12) * 100);
+      gaugeValue.setAttribute("stroke-dashoffset", String(100 - pct));
+    }
+    var plural = function (n, one, few, many) {
+      var m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return one;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+      return many;
+    };
+    var usedNote = state.used > 0 ? " (уже подключено: " + state.used + ")" : "";
+    var reco, why;
+    if (slots > 10 || (routerChoice && slots > 10)) {
+      reco = "maximum";
+      why = slots + " " + plural(slots, "слот", "слота", "слотов") + usedNote + ": «Максимум» покрывает 10 устройств + роутер, для остальных уточните в поддержке.";
+    } else if (routerChoice) {
+      reco = "maximum";
+      why = "Нужен роутер: настройка роутера входит в «Максимум».";
+    } else if (slots <= 2) {
+      reco = "start";
+      why = slots + " " + plural(slots, "слот", "слота", "слотов") + usedNote + ": хватает «Старта».";
+    } else if (slots <= 3) {
+      reco = "optimum";
+      why = slots + " " + plural(slots, "слот", "слота", "слотов") + usedNote + ": «Оптимум» с запасом.";
+    } else {
+      reco = "maximum";
+      why = slots + " " + plural(slots, "слот", "слота", "слотов") + usedNote + ": «Максимум» на 10 + роутер.";
+    }
+    if (calcTariff) calcTariff.textContent = "«" + TARIFFS[reco].name + "»";
+    if (calcReason) calcReason.textContent = why;
+    $$(".price-card").forEach(function (card) { card.classList.toggle("selected", card.getAttribute("data-tariff") === reco); });
+    selectTariff(reco, true);
+  }
+  if (deviceRange) deviceRange.addEventListener("input", renderCalculator);
+  $$("[data-router]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      routerChoice = btn.getAttribute("data-router") === "1";
+      $$("[data-router]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      renderCalculator();
+    });
+  });
+  $$("[data-used]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.used = parseInt(btn.getAttribute("data-used"), 10);
+      $$("[data-used]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      renderCalculator();
+      toast("Уже подключено устройств: " + state.used);
+    });
+  });
+  renderCalculator();
+
+  /* ---------- tabs ---------- */
+  var tabs = $$(".tab");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
+      $$(".tab-panel").forEach(function (p) {
+        p.classList.toggle("active", p.id === tab.getAttribute("aria-controls"));
+      });
+    });
+  });
+
+  /* ---------- FAQ single-open ---------- */
+  var faqItems = $$(".faq-item");
+  faqItems.forEach(function (item) {
+    item.addEventListener("toggle", function () {
+      if (!item.open) return;
+      faqItems.forEach(function (other) { if (other !== item) other.open = false; });
+    });
+  });
+
+  /* ---------- quiz ---------- */
+  var quizAnswers = {};
+  var quizIndex = 0;
+  var quizQuestions = $$(".quiz-q");
+  var quizProgress = $("#quizProgress");
+  var quizResult = $("#quizResult");
+  var quizCta = $("#quizCta");
+  var quizVerdict = $("#quizVerdict");
+  var quizReason = $("#quizReason");
+  function verdict() {
+    var a = quizAnswers;
+    var devices = a[2] === "d10" ? "maximum" : a[2] === "d4" ? "maximum" : a[2] === "d2" ? "optimum" : "start";
+    var where = a[3] === "all"
+      ? " Если сбой на всех устройствах, дело скорее в подписке или сети."
+      : a[3] === "tv" ? " На ТВ и роутере настройка идёт через приложение и кабинет." : "";
+    if (a[1] === "no") {
+      return { title: "Сначала интернет, потом VPN", text: "Если без VPN сайты тоже не открываются, туннель ни при чём: проверьте роутер и провайдера. VPN понадобится после." + where, tariff: null };
+    }
+    if (a[0] === "key") {
+      return { title: "Проверьте ключ и лимит устройств", text: "Вставьте ссылку целиком, обновите приложение и проверьте срок подписки. «Старт» — 2 устройства, «Оптимум» — 3, «Максимум» — 10 + роутер." + where, tariff: devices };
+    }
+    if (a[0] === "no-traffic") {
+      return { title: "Подключено, а трафика нет", text: "Сравните IP-адрес до и после, проверьте DNS и split tunneling. Если IP не меняется, дело в сервере или маршруте." + where, tariff: devices };
+    }
+    if (a[0] === "background") {
+      return { title: "Сервер, протокол или второй VPN", text: "Смените сервер и протокол по очереди, уберите второй VPN. Если обрывы на одном сервере и не на другом, дело вероятно в сервере." + where, tariff: devices };
+    }
+    return { title: "Сервер, сеть или протокол", text: "Сравните несколько серверов и сетей: скорость зависит от сети, сервера и устройства, гарантий нет." + where, tariff: devices };
+  }
+  function updateQuiz() {
+    var done = Object.keys(quizAnswers).length;
+    if (quizProgress) quizProgress.style.width = (done / 4) * 100 + "%";
+    quizQuestions.forEach(function (q, i) { q.classList.toggle("active", i === quizIndex); });
+    if (done === 4 && quizResult) {
+      var v = verdict();
+      quizResult.classList.add("show");
+      if (quizVerdict) quizVerdict.textContent = v.title;
+      if (quizReason) quizReason.textContent = v.text;
+      if (quizCta) {
+        quizCta.disabled = !v.tariff;
+        if (v.tariff) {
+          selectTariff(v.tariff, true);
+          quizCta.textContent = "Подключить «" + TARIFFS[v.tariff].name + "» за " + fmt(pricePerMonth(v.tariff, state.period)) + " ₽/мес";
+        } else {
+          quizCta.textContent = "Сначала почините интернет";
+        }
+      }
+    }
+  }
+  $$(".quiz-opt").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var q = parseInt(btn.closest(".quiz-q").getAttribute("data-q"), 10);
+      quizAnswers[q] = btn.getAttribute("data-answer");
+      $$(".quiz-q[data-q='" + q + "'] .quiz-opt").forEach(function (o) { o.setAttribute("aria-pressed", String(o === btn)); });
+      if (quizIndex < 3) quizIndex += 1;
+      updateQuiz();
+    });
+  });
+  var quizReset = $("#quizReset");
+  if (quizReset) {
+    quizReset.addEventListener("click", function () {
+      quizAnswers = {};
+      quizIndex = 0;
+      if (quizResult) quizResult.classList.remove("show");
+      $$(".quiz-opt").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      updateQuiz();
+    });
+  }
+  updateQuiz();
+
+  /* ---------- countdown ---------- */
+  function tickCountdown() {
+    var now = new Date();
+    var end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+    var diff = Math.max(0, end - now);
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    var hEl = $("#cdH"), mEl = $("#cdM"), sEl = $("#cdS");
+    if (hEl) hEl.textContent = pad(h);
+    if (mEl) mEl.textContent = pad(m);
+    if (sEl) sEl.textContent = pad(s);
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  /* ---------- checkout ---------- */
+  var modal = $("#checkoutModal");
+  var modalStep = 1;
+  var PROMOS = { "TG17": 17, "SET10": 10 };
+  function finalTotal() {
+    var total = totalPrice(state.tariff, state.period);
+    if (state.promo) total = total * (1 - state.promo.percent / 100);
+    return Math.round(total);
+  }
+  function openModal() {
+    if (!modal) return;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    modalStep = 1;
+    renderModal();
+  }
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function renderModal() {
+    $$(".modal-step").forEach(function (step) {
+      step.classList.toggle("active", parseInt(step.getAttribute("data-step"), 10) === modalStep);
+    });
+    $$(".stepper span").forEach(function (span, i) {
+      span.classList.toggle("done", i < modalStep - 1);
+    });
+    renderPrices();
+  }
+  $$("[data-checkout]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openModal(); });
+  });
+  $$("[data-close-modal]").forEach(function (el) {
+    el.addEventListener("click", closeModal);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+  });
+  $$("[data-mini-tariff]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectTariff(btn.getAttribute("data-mini-tariff"), true);
+      renderPrices();
+    });
+  });
+  var toStep2 = $("#toStep2");
+  if (toStep2) {
+    toStep2.addEventListener("click", function () {
+      modalStep = 2;
+      renderModal();
+    });
+  }
+  $$("[data-pay]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      $$("[data-pay]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    });
+  });
+  var promoApply = $("#promoApply");
+  var promoInput = $("#promoInput");
+  if (promoApply && promoInput) {
+    promoApply.addEventListener("click", function () {
+      var code = promoInput.value.trim().toUpperCase();
+      if (PROMOS[code]) {
+        state.promo = { code: code, percent: PROMOS[code] };
+        toast("Промокод " + code + " применён: −" + PROMOS[code] + "%");
+      } else {
+        state.promo = null;
+        toast("Промокод не найден", "warn");
+      }
+      renderPrices();
+    });
+  }
+  var emailInput = $("#checkoutEmail");
+  var payBtn = $("#payBtn");
+  if (payBtn) {
+    payBtn.addEventListener("click", function () {
+      var email = emailInput ? emailInput.value.trim() : "";
+      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      if (!valid) {
+        if (emailInput) emailInput.classList.add("error");
+        toast("Укажите корректный email", "warn");
+        return;
+      }
+      if (emailInput) emailInput.classList.remove("error");
+      payBtn.disabled = true;
+      payBtn.innerHTML = '<span class="spinner"></span> Оплата…';
+      setTimeout(function () {
+        var key = "vless://" + "demo-" + Math.random().toString(36).slice(2, 10) + "-" + Date.now().toString(36) + "@fra.3set.demo:443?security=reality&sni=www.example.com&type=tcp#3set-demo";
+        var keyEl = $("#successKey");
+        if (keyEl) keyEl.textContent = key;
+        payBtn.disabled = false;
+        payBtn.textContent = "Оплатить";
+        modalStep = 3;
+        renderModal();
+        toast("Ключ выпущен (демо)");
+      }, 1400);
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast("Ключ скопирован"); }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); toast("Ключ скопирован"); } catch (e) { toast("Не удалось скопировать", "warn"); }
+    area.remove();
+  }
+  var copyKey = $("#copyKey");
+  if (copyKey) {
+    copyKey.addEventListener("click", function () {
+      var keyEl = $("#successKey");
+      if (keyEl) copyText(keyEl.textContent);
+    });
+  }
+  var downloadConf = $("#downloadConf");
+  if (downloadConf) {
+    downloadConf.addEventListener("click", function () {
+      var keyEl = $("#successKey");
+      var content = "# 3set WireGuard-style demo config\n[Interface]\nPrivateKey = DEMO_PRIVATE_KEY\nAddress = 10.8.0.2/32\nDNS = 1.1.1.1\n\n[Peer]\nPublicKey = DEMO_PUBLIC_KEY\nEndpoint = fra.3set.demo:443\nAllowedIPs = 0.0.0.0/0\n# subscription: " + (keyEl ? keyEl.textContent : "") + "\n";
+      var blob = new Blob([content], { type: "text/plain" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "3set-demo.conf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast("Файл .conf скачан (демо)");
+    });
+  }
+
+  /* ---------- initial render ---------- */
+  renderPrices();
+  renderServers();
+  var summaryServer = $("#summaryServer");
+  var initialServer = SERVERS.filter(function (s) { return s.id === state.server; })[0];
+  if (summaryServer && initialServer) summaryServer.textContent = initialServer.city;
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "VPN-подписка 3set для macOS",
+  "brand": {
+    "@type": "Brand",
+    "name": "3set.tech"
+  },
+  "description": "VPN-подписка 3set: 41 сервер в 14 странах, VLESS Reality, до 1 Гбит/с, 7 дней гарантии возврата.",
+  "offers": [
+    {
+      "@type": "AggregateOffer",
+      "name": "Оплата за 1 месяц",
+      "description": "Старт 400, Оптимум 600, Максимум 2 000 ₽ за месяц",
+      "lowPrice": "400",
+      "highPrice": "2000",
+      "offerCount": "3",
+      "priceCurrency": "RUB",
+      "availability": "https://schema.org/InStock",
+      "url": "https://dash.3set.online/signup"
+    },
+    {
+      "@type": "AggregateOffer",
+      "name": "Оплата за 3 месяца",
+      "description": "Старт 1 000, Оптимум 1 500, Максимум 5 000 ₽ за 3 месяца",
+      "lowPrice": "1000",
+      "highPrice": "5000",
+      "offerCount": "3",
+      "priceCurrency": "RUB",
+      "availability": "https://schema.org/InStock",
+      "url": "https://dash.3set.online/signup"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Нужен ли отдельный клиент на macOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да: системный профиль macOS поддерживает только L2TP, IKEv2 и IPSec, а ключ 3set выглядит как vless://…, поэтому нужен совместимый VPN-клиент: он хранит ключ доступа к подписке."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Где искать настройки VPN в разных версиях macOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На Mojave 10.14: System Preferences → Network → «+» → Interface: VPN → VPN Type. На Sequoia 15, Tahoe 26 и 27 Golden Gate: «Системные настройки» → «Сеть» → кнопка действий (⋯) → «Добавить VPN-конфигурацию»."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие клиенты рекомендуются?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3set рекомендует INCY и Happ из App Store и V2rayU из официального релиза на GitHub. Все три работают на Intel и Apple Silicon, но требуют macOS 12 или новее. Автозапуск: «Системные настройки» → «Основные» → «Объекты входа и расширения» → «Открывать при входе»."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужно ли удалять старый VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Два клиента могут конфликтовать: Apple предупреждает, что VPN и сторонние программы безопасности могут блокировать соединения, а 3set советует отключить второй VPN."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему с VPN медленнее?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Скорость зависит от сети, сервера, устройства и условий; гарантий нет. Сравните несколько серверов и сетей. Потолок зависит от тарифа: до 500 Мбит/с на «Старте», до 1 Гбит/с на «Оптимуме» и «Максимуме»."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как хранить ключ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Как пароль: не публиковать и не пересылать в открытые чаты. В Sequoia и новее есть приложение Passwords для паролей и ключей доступа, но отдельной политики хранения ключа у 3set нет."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли вернуть деньги?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Действует 7-дневная гарантия возврата, если сервис не подошёл. Сроки и способ возврата уточняйте в поддержке support@3set.online."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Хранятся ли логи?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3set заявляет, что не хранит историю трафика, DNS-запросы, реальный IP и метаданные сессий. Это заявление компании, а не независимый аудит, и оно не гарантирует полной анонимности или безопасности данных пользователя."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Законно ли использовать VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Зависит от страны. По данным 3set, в России использовать VPN не запрещено; ответственность наступает за действия и контент, за рекламу VPN предусмотрены штрафы. Это не юридическая консультация."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
