@@ -15,19 +15,19 @@
 | 7 | впн на мак | `pages/3set-tech-macos-article.html` + коммерческий лендинг `pages/3set-tech-macos-landing.html` | `materials/07-vpn-na-macos/` |
 | 8 | впн на телевизор | `pages/3set-tech-smart-tv-article.html` + коммерческий лендинг `pages/3set-tech-smart-tv-landing.html` | `materials/08-vpn-na-smart-tv/` |
 | 9 | впн на роутер | `pages/3set-tech-router-article.html` + коммерческий лендинг `pages/3set-tech-router-landing.html` | `materials/09-vpn-na-router/` |
-| 10 | vless reality | `pages/3set-tech-vless-reality-article.html` | `materials/10-vless-reality/` |
+| 10 | vless reality | `pages/3set-tech-vless-reality-article.html` + коммерческий лендинг `pages/3set-tech-vless-reality-landing.html` | `materials/10-vless-reality/` |
 | 11 | впн для телеграмма | `pages/3set-tech-telegram-article.html` + коммерческий лендинг `pages/3set-tech-telegram-landing.html` | `materials/11-vpn-dlya-telegram/` |
 
 Все Run Pack завершались как `publication_ready_with_limits`.
 
 ### Пересборка внедрённых страниц в коммерческие лендинги
 
-Идёт пакетная пересборка уже внедрённых страниц по правилу выше. Готовы:
-Telegram, YouTube, «VPN не работает», iPhone, Android, Windows, macOS, Smart TV
-и роутер; у каждого лендинга проведён отдельный SEOMEAT-аудит и проверка BAR.
-Каждый аудит закрыт как `requested_deliverable_ready_with_limits`: находки
-исправлены после неизменяемого снимка baseline. Осталось пересобрать:
-VLESS Reality.
+Пакетная пересборка завершена: коммерческие лендинги есть у всех 11 страниц
+(основной лендинг, Telegram, YouTube, «VPN не работает», iPhone, Android,
+Windows, macOS, Smart TV, роутер и VLESS Reality). У каждого пересобранного
+лендинга проведён отдельный SEOMEAT-аудит и проверка BAR; каждый аудит закрыт
+как `requested_deliverable_ready_with_limits`: находки исправлены после
+неизменяемого снимка baseline.
 
 Актуальные цены для всех лендингов: 400/600/2 000 ₽/мес; при оплате на 3 месяца
 1 000/1 500/5 000 ₽ (по white.3set.online).
